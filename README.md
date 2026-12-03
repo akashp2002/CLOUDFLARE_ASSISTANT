@@ -116,6 +116,10 @@ sequenceDiagram
 - Safe refusal behavior when the answer is not in the corpus
 - Docker-based local setup for easy running
 
+## Demo
+
+Watch the project demo: [Cloudflare Incident RAG demo video](https://drive.google.com/drive/folders/1ZdlvbeZEOKODJM73g4LGiLWx57VzAWWp?usp=sharing)
+
 ## Quick start with Docker
 
 1. Clone the repository
