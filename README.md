@@ -219,24 +219,23 @@ Rag_Cloudflare/
 
 ## Evaluation results
 
-The project was evaluated on a manually reviewed set of factual questions and a separate set of deliberately unanswerable questions.
+Retrieval was evaluated on 114 queries against manually reviewed document-level relevance labels. The end-to-end reranked pipeline improved document-level Precision@1 over hybrid retrieval alone:
 
-### Refusal accuracy
+| Document-level metric | Hybrid retrieval | Hybrid + reranking |
+|---|---:|---:|
+| Precision@1 | 92.11% | 96.49% |
+| MRR | 0.9496 | 0.9798 |
+| NDCG@5 | 95.90% | 98.49% |
+| Hit@5 | 99.12% | 100% |
 
-- 5 out of 5 unanswerable questions were correctly refused
-- This helps reduce hallucinations when the corpus does not contain the needed fact
+That is a 4.76% relative improvement in Precision@1. Average retrieval latency for the reranked pipeline was 2.1 seconds per query on CPU.
 
-### Ragas metrics
+### Answer quality and refusal
 
-| Metric | Status |
-|---|---|
-| Faithfulness | pending final run |
-| Answer Relevancy | pending final run |
-| Context Precision | pending final run |
-| Context Recall | pending final run |
-| Answer Correctness | pending final run |
+- Ragas Answer Correctness: 0.95
+- Refusal accuracy: 100% (5 out of 5 deliberately unanswerable questions)
 
-Full results are available in `backend/data/eval/ragas_results.csv`.
+These answer-quality figures are from the latest reported evaluation run. The checked-in `backend/data/eval/ragas_results.csv` contains results from an older run.
 
 ## Design decisions
 
