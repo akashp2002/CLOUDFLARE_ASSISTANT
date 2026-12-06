@@ -130,6 +130,7 @@ cp backend/.env.example backend/.env
 ```
 
 3. Fill in your API keys and environment variables for Groq and LangSmith
+   - Set `ENABLE_RERANKING=false` on Railway to skip loading the reranker model and reduce memory use. It defaults to `true`.
 4. Start the stack:
 
 ```bash
