@@ -18,6 +18,7 @@ Run with:
 
 from contextlib import asynccontextmanager
 import asyncio
+import os
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
@@ -29,6 +30,11 @@ import json
 from reranking import RerankingRetriever
 from generate_answer import build_context_block, build_citation_map, SYSTEM_PROMPT
 from llm_config import llm
+
+_reranking_setting = os.getenv("ENABLE_RERANKING", "true").strip().lower()
+if _reranking_setting not in {"true", "false"}:
+    raise ValueError("ENABLE_RERANKING must be set to 'true' or 'false'.")
+ENABLE_RERANKING = _reranking_setting == "true"
 
 # A simple in-memory holder for the retriever, so it's loaded once and reused
 # across every request instead of being rebuilt each time.
@@ -100,7 +106,10 @@ def query(request: QueryRequest):
 
         if retriever_holder["retriever"] is None:
             print("Loading RAG pipeline...")
-            retriever_holder["retriever"] = await asyncio.to_thread(RerankingRetriever)
+            retriever_holder["retriever"] = await asyncio.to_thread(
+                RerankingRetriever,
+                enabled=ENABLE_RERANKING,
+            )
 
         retriever = retriever_holder["retriever"]
         recent_user_questions = [
