@@ -41,6 +41,15 @@ llm = Groq(
     temperature=0.1,  # low temperature -- we want grounded, consistent answers, not creativity
 )
 
+# Small, fast model used only to rewrite follow-up questions into standalone
+# search queries (see query_rewriting.py). It runs before retrieval on every
+# follow-up, so latency matters more than raw capability here.
+rewrite_llm = Groq(
+    model=os.environ.get("REWRITE_MODEL", "openai/gpt-oss-20b"),
+    api_key=GROQ_API_KEY,
+    temperature=0.0,
+)
+
 # Registering this as the global default LLM means every LlamaIndex component
 # (query engines, response synthesizers, etc.) will use Groq automatically,
 # without needing to pass llm= explicitly everywhere.
