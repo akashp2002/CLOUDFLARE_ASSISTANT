@@ -267,8 +267,3 @@ The project is containerized to run efficiently on CPU-based environments, makin
 - Which incidents involved cache issues or worker failures?
 - Which postmortems mention mitigation or rollback strategies?
 
-## Notes
-
-This project is built as a portfolio-ready RAG system and is meant to show how a modern retrieval pipeline can be designed, evaluated, and deployed in a realistic application.
-
-If you want, I can also prepare a second version of the README tailored specifically for GitHub showcase style, portfolio style, or enterprise documentation style.
