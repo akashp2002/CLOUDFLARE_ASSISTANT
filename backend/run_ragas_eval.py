@@ -34,7 +34,10 @@ from langchain_groq import ChatGroq
 from langchain_huggingface import HuggingFaceEmbeddings
 
 from reranking import RerankingRetriever
-from generate_answer import build_context_block, SYSTEM_PROMPT
+# DECLINE_INDICATORS: phrases that indicate the model appropriately declined to
+# answer -- used only for the "should_decline" questions, to check the refusal
+# actually happened.
+from generate_answer import build_context_block, SYSTEM_PROMPT, DECLINE_INDICATORS
 from llm_config import llm as project_llm, GROQ_API_KEY
 
 EVAL_DATASET_PATH = Path("data/eval/eval_dataset.json")
@@ -60,14 +63,6 @@ EVAL_SAMPLE_SIZE = None
 # rather than crashing the whole eval run over one question.
 RATE_LIMIT_RETRY_WAIT_SECONDS = 300
 
-# Phrases that indicate the model appropriately declined to answer -- used only
-# for the "should_decline" questions, to check the refusal actually happened.
-DECLINE_INDICATORS = [
-    "do not have", "doesn't have", "does not contain", "not contain",
-    "cannot answer", "can't answer", "no information", "not covered",
-    "not provided", "insufficient information", "context does not",
-    "unable to answer", "not mentioned", "not available in the",
-]
 
 
 def run_pipeline(query: str, retriever: RerankingRetriever) -> dict:
@@ -176,7 +171,7 @@ def evaluate_decline_questions(rows: list[dict]) -> None:
     correct_refusals = 0
 
     for r in rows:
-        answer_lower = r["answer"].lower()
+        answer_lower = r["answer"].lower().replace("’", "'")
         declined = any(phrase in answer_lower for phrase in DECLINE_INDICATORS)
         status = "CORRECTLY DECLINED" if declined else "FAILED -- answered anyway"
         if declined:
