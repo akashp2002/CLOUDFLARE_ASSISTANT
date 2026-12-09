@@ -1,381 +1,284 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
+import { normalizeCitations } from './citations'
+import Composer from './components/Composer'
+import EmptyState from './components/EmptyState'
+import Turn from './components/Turn'
+import { BrandMark, GitHubIcon, PlusIcon } from './components/icons'
 
 const API_URL = `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/query`
+const REPO_URL = 'https://github.com/akashp2002/CLOUDFLARE_ASSISTANT'
 
-const exampleQuestions = [
-  'How long did the route leak incident last?',
-  'What caused the major Cloudflare outage?',
-  'How did Cloudflare mitigate the incident?',
-]
+const HISTORY_TURNS = 3 // earlier turns sent with a follow-up
+const SLOW_START_MS = 8000 // after this with no answer yet, explain the cold start
+
+/** Reads the backend's server-sent events and calls onEvent for each one. */
+async function readEvents(response, onEvent) {
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder('utf-8')
+  let buffer = ''
+
+  async function processLines(lines) {
+    for (const line of lines) {
+      if (!line.startsWith('data: ')) continue
+      let event
+      try {
+        event = JSON.parse(line.slice(6))
+      } catch (parseError) {
+        console.error('Error parsing SSE data', parseError)
+        continue
+      }
+      onEvent(event)
+      // Let React paint each token when several arrive in one network read.
+      if (event.type === 'content') await new Promise((resolve) => setTimeout(resolve, 0))
+    }
+  }
+
+  for (;;) {
+    const { value, done } = await reader.read()
+    if (value) {
+      buffer += decoder.decode(value, { stream: true })
+      const lines = buffer.split('\n')
+      buffer = lines.pop() || ''
+      await processLines(lines)
+    }
+    if (done) break
+  }
+  if (buffer.trim()) await processLines(buffer.split('\n'))
+}
 
 function App() {
-  const [question, setQuestion] = useState('')
-  const [answer, setAnswer] = useState('')
-  const [citations, setCitations] = useState([])
-  const [conversation, setConversation] = useState([])
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
+  const [turns, setTurns] = useState([])
+  const [draft, setDraft] = useState('')
+  const [highlightedSource, setHighlightedSource] = useState(null)
+  const abortRef = useRef(null)
+  const nextTurnId = useRef(1)
+  const lastTurnId = turns.at(-1)?.id
+  const loading = turns.some((turn) => turn.state === 'streaming')
 
-  async function submitQuestion(questionToAsk) {
-    const trimmedQuestion = questionToAsk.trim()
+  // Bring each new question to the top of the view.
+  useEffect(() => {
+    if (lastTurnId == null) return
+    document
+      .getElementById(`turn-${lastTurnId}`)
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [lastTurnId])
 
-    if (!trimmedQuestion || loading) return
+  function updateTurn(id, patch) {
+    setTurns((previous) =>
+      previous.map((turn) =>
+        turn.id === id
+          ? { ...turn, ...(typeof patch === 'function' ? patch(turn) : patch) }
+          : turn
+      )
+    )
+  }
 
-    setQuestion(trimmedQuestion)
-    setLoading(true)
-    setError('')
-    setAnswer('')
-    setCitations([])
-    let answerText = ''
-    let citationList = []
+  async function ask(rawQuestion) {
+    const question = rawQuestion.trim()
+    if (!question || loading) return
+
+    const history = turns
+      .filter((turn) => turn.state === 'done' && turn.answer)
+      .slice(-HISTORY_TURNS)
+      .flatMap((turn) => [
+        { role: 'user', content: turn.question },
+        { role: 'assistant', content: turn.answer },
+      ])
+
+    const id = nextTurnId.current++
+    const isFollowUp = history.length > 0
+    setTurns((previous) => [
+      ...previous,
+      {
+        id,
+        question,
+        isFollowUp,
+        state: 'streaming', // streaming | done | stopped | error
+        stage: isFollowUp ? 'rewrite' : 'search',
+        searchQuery: '',
+        answer: '',
+        citations: null,
+        grounded: null,
+        error: '',
+        slow: false,
+      },
+    ])
+    setDraft('')
+
+    const controller = new AbortController()
+    abortRef.current = controller
+    const slowTimer = setTimeout(
+      () => updateTurn(id, (turn) => (turn.answer ? {} : { slow: true })),
+      SLOW_START_MS
+    )
+    let answer = ''
 
     try {
       const response = await fetch(API_URL, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          question: trimmedQuestion,
-          history: conversation.slice(-3).flatMap((turn) => [
-            { role: 'user', content: turn.question },
-            { role: 'assistant', content: turn.answer },
-          ]),
-        }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question, history }),
+        signal: controller.signal,
+      })
+      if (!response.ok) throw new Error(`Server responded with status ${response.status}`)
+
+      await readEvents(response, (event) => {
+        if (event.type === 'status') {
+          updateTurn(id, { stage: event.stage || 'search' })
+        } else if (event.type === 'query') {
+          updateTurn(id, { searchQuery: event.text })
+        } else if (event.type === 'content') {
+          answer += event.text
+          updateTurn(id, { answer, stage: 'generate', slow: false })
+        } else if (event.type === 'citations') {
+          updateTurn(id, {
+            citations: event.citations || [],
+            grounded: Boolean(event.grounded),
+          })
+        }
       })
 
-      if (!response.ok) {
-        throw new Error(`Server responded with status ${response.status}`)
+      updateTurn(id, (turn) => ({
+        state: answer ? 'done' : 'error',
+        error: answer ? '' : 'The server returned an empty answer. Please try again.',
+        answer: normalizeCitations(answer),
+        citations: turn.citations ?? [],
+        grounded: turn.grounded ?? false,
+      }))
+    } catch (error) {
+      if (error.name === 'AbortError') {
+        updateTurn(id, { state: 'stopped', answer: normalizeCitations(answer), citations: [] })
+      } else {
+        console.error(error)
+        updateTurn(id, {
+          state: 'error',
+          error: answer
+            ? 'The connection dropped before the answer finished.'
+            : 'Couldn’t reach the answer service. Please try again in a moment.',
+        })
       }
-
-      const reader = response.body.getReader()
-      const decoder = new TextDecoder('utf-8')
-      let done = false
-      let buffer = ''
-
-      async function processLines(lines) {
-        for (const line of lines) {
-          if (!line.startsWith('data: ')) continue
-
-          const dataStr = line.slice(6)
-          try {
-            const parsed = JSON.parse(dataStr)
-            if (parsed.type === 'content') {
-              answerText += parsed.text
-              setAnswer(answerText)
-              // Let React paint each received token when the browser delivers
-              // several SSE events in the same network read.
-              await new Promise((resolve) => setTimeout(resolve, 0))
-            } else if (parsed.type === 'citations') {
-              citationList = parsed.citations || []
-              setCitations(citationList)
-            }
-          } catch (parseError) {
-            console.error('Error parsing SSE data', parseError)
-          }
-        }
-      }
-
-      while (!done) {
-        const { value, done: readerDone } = await reader.read()
-        done = readerDone
-        if (value) {
-          buffer += decoder.decode(value, { stream: true })
-          const lines = buffer.split('\n')
-          buffer = lines.pop() || ''
-
-          await processLines(lines)
-        }
-      }
-
-      if (buffer.trim()) await processLines(buffer.split('\n'))
-
-      setConversation((previous) => [
-        ...previous,
-        {
-          question: trimmedQuestion,
-          answer: answerText,
-          citations: citationList,
-        },
-      ])
-    } catch (err) {
-      setError(
-        'Unable to reach the RAG backend. Make sure the FastAPI server is running.'
-      )
-      console.error(err)
     } finally {
-      setLoading(false)
+      clearTimeout(slowTimer)
+      if (abortRef.current === controller) abortRef.current = null
     }
   }
 
-  async function handleSubmit(e) {
-    e.preventDefault()
-    await submitQuestion(question)
+  function stop() {
+    abortRef.current?.abort()
   }
 
-  function handleExampleClick(example) {
-    submitQuestion(example)
+  function retry(turn) {
+    setTurns((previous) => previous.filter((t) => t.id !== turn.id))
+    ask(turn.question)
   }
 
-  function startNewConversation() {
-    setQuestion('')
-    setAnswer('')
-    setCitations([])
-    setConversation([])
-    setError('')
+  function newConversation() {
+    stop()
+    setTurns([])
+    setDraft('')
+    setHighlightedSource(null)
   }
+
+  function scrollToSource(turnId, number) {
+    const card = document.getElementById(`source-${turnId}-${number}`)
+    if (!card) return
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    setHighlightedSource({ turnId, number })
+    setTimeout(() => setHighlightedSource(null), 1600)
+  }
+
+  const hasThread = turns.length > 0
 
   return (
-    <div className="app-shell">
-      <nav className="navbar">
-        <div className="nav-content">
-          <div className="brand">
-            <div className="brand-icon">CF</div>
-
-            <div>
-              <div className="brand-name">Incident Intelligence</div>
-              <div className="brand-label"> Knowledge System</div>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            className="new-conversation-button"
-            onClick={startNewConversation}
-            disabled={loading || conversation.length === 0}
+    <div className={`app ${hasThread ? 'has-thread' : ''}`}>
+      <header className="topbar">
+        <div className="topbar-inner">
+          <a
+            className="brand"
+            href="/"
+            onClick={(event) => {
+              event.preventDefault()
+              newConversation()
+            }}
           >
-            New conversation
-          </button>
-        </div>
-      </nav>
+            <span className="brand-mark">
+              <BrandMark />
+            </span>
+            <span className="brand-text">
+              <span className="brand-name">Incident Intelligence</span>
+              <span className="brand-sub">Cloudflare postmortem search</span>
+            </span>
+          </a>
 
-      <main className="main-content">
-        <section className="hero">
-          <div className="hero-badge">
-            <span className="hero-badge-dot"></span>
-            Cloudflare Incident Knowledge Base
-          </div>
-
-          <h1>
-            Ask questions about
-            <span> Cloudflare incidents</span>
-          </h1>
-
-          <p className="hero-description">
-            Search technical incident reports 
-          </p>
-        </section>
-
-        <section className="search-section">
-          <form onSubmit={handleSubmit} className="search-box">
-            <div className="search-input-wrapper">
-              <svg
-                className="search-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
+          <nav className="topbar-actions" aria-label="Main">
+            {hasThread && (
+              <button
+                type="button"
+                className="ghost-button"
+                onClick={newConversation}
+                aria-label="New chat"
               >
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-3.5-3.5" />
-              </svg>
-
-              <input
-                type="text"
-                value={question}
-                onChange={(e) => setQuestion(e.target.value)}
-                placeholder="Ask a question about an incident..."
-                disabled={loading}
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="ask-button"
-              disabled={loading || !question.trim()}
-            >
-              {loading ? (
-                <>
-                  <span className="button-spinner"></span>
-                  Searching
-                </>
-              ) : (
-                <>
-                  Ask
-                  <span className="arrow">→</span>
-                </>
-              )}
-            </button>
-          </form>
-
-          {!answer && !loading && (
-            <div className="examples">
-              <span className="examples-label">Try asking:</span>
-
-              <div className="example-list">
-                {exampleQuestions.map((example) => (
-                  <button
-                    key={example}
-                    type="button"
-                    className="example-chip"
-                    onClick={() => handleExampleClick(example)}
-                  >
-                    {example}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-        </section>
-
-        {error && (
-          <div className="error-card">
-            <div className="error-icon">!</div>
-
-            <div>
-              <strong>Connection error</strong>
-              <p>{error}</p>
-            </div>
-          </div>
-        )}
-
-        {loading && !answer && (
-          <section className="loading-card">
-            <div className="loader"></div>
-
-            <div className="loading-content">
-              <h3>Searching the knowledge base</h3>
-
-              <p>
-                Retrieving relevant chunks, reranking results, and generating
-                a grounded answer...
-              </p>
-            </div>
-          </section>
-        )}
-
-        {conversation.length > 1 && (
-          <section className="conversation-history" aria-label="Conversation history">
-            <div className="history-heading">
-              <div>
-                <span className="card-eyebrow">Earlier in this conversation</span>
-                <h2>Previous answers</h2>
-              </div>
-              <span className="history-count">{conversation.length - 1} {conversation.length === 2 ? 'turn' : 'turns'}</span>
-            </div>
-
-            <div className="history-list">
-              {conversation.slice(0, -1).map((turn, index) => (
-                <details className="history-turn" key={`${turn.question}-${index}`}>
-                  <summary>{turn.question}</summary>
-                  <div className="history-answer">
-                    <span className="history-label">Assistant</span>
-                    <p>{turn.answer}</p>
-                  </div>
-                </details>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {answer && (
-          <section className="results">
-            <article className="answer-card">
-              <div className="card-header">
-                <div>
-                  <span className="card-eyebrow">Generated response</span>
-                  <h2>{loading ? 'Answering' : 'Answer'}</h2>
-                </div>
-
-                <div className={`grounded-badge ${loading ? 'is-streaming' : ''}`}>
-                  <span>{loading ? '●' : '✓'}</span>
-                  {loading ? 'Streaming' : 'Grounded'}
-                </div>
-              </div>
-
-              <div className="active-question">
-                <span className="history-label">You asked</span>
-                <p>{question}</p>
-              </div>
-
-              <div className="answer-content">
-                <p>{answer}</p>
-              </div>
-
-              {citations.length > 0 && (
-                <div className="answer-footer">
-                  <span>
-                    Based on {citations.length}{' '}
-                    {citations.length === 1 ? 'source' : 'sources'}
-                  </span>
-
-                  <div className="citation-badges">
-                    {citations.map((citation) => (
-                      <span
-                        key={citation.number}
-                        className="mini-citation"
-                      >
-                        {citation.number}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </article>
-
-            {citations.length > 0 && (
-              <section className="sources-section">
-                <div className="section-heading">
-                  <div>
-                    <span className="card-eyebrow">Retrieved evidence</span>
-                    <h2>Sources</h2>
-                  </div>
-
-                  <span className="source-count">
-                    {citations.length}{' '}
-                    {citations.length === 1 ? 'source' : 'sources'}
-                  </span>
-                </div>
-
-                <div className="source-list">
-                  {citations.map((citation) => (
-                    <a
-                      key={citation.number}
-                      href={citation.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="source-card"
-                    >
-                      <div className="source-number">
-                        {citation.number}
-                      </div>
-
-                      <div className="source-content">
-                        <h3>{citation.title}</h3>
-
-                        {citation.section && (
-                          <p>{citation.section}</p>
-                        )}
-
-                        <span className="source-link">
-                          View incident report
-                          <span>↗</span>
-                        </span>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              </section>
+                <PlusIcon size={15} />
+                <span>New chat</span>
+              </button>
             )}
-          </section>
+            <a
+              className="ghost-button"
+              href={REPO_URL}
+              aria-label="Source code on GitHub"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <GitHubIcon size={15} />
+              <span>Source</span>
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main className="main">
+        {hasThread ? (
+          <div className="thread">
+            {turns.map((turn) => (
+              <Turn
+                key={turn.id}
+                turn={turn}
+                highlightedSource={highlightedSource}
+                onCitationClick={scrollToSource}
+                onRetry={() => retry(turn)}
+              />
+            ))}
+          </div>
+        ) : (
+          <EmptyState draft={draft} onDraftChange={setDraft} onAsk={ask} />
         )}
       </main>
 
-      <footer>
-        <p>
-          Powered by Cloudflare
-        </p>
-      </footer>
+      {hasThread ? (
+        <div className="dock">
+          <div className="dock-inner">
+            <Composer
+              value={draft}
+              onChange={setDraft}
+              onSubmit={() => ask(draft)}
+              onStop={stop}
+              loading={loading}
+              placeholder="Ask a follow-up…"
+              autoFocus
+            />
+            <p className="disclaimer">
+              Unofficial project, not affiliated with Cloudflare. Answers can be wrong;
+              check the linked sources.
+            </p>
+          </div>
+        </div>
+      ) : (
+        <footer className="footer">
+          Unofficial project, not affiliated with Cloudflare. Built on public postmortems
+          from the Cloudflare blog.
+        </footer>
+      )}
     </div>
   )
 }

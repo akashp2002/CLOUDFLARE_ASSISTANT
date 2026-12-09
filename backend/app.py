@@ -28,8 +28,15 @@ from pydantic import BaseModel
 import json
 
 from reranking import RerankingRetriever
-from generate_answer import build_context_block, build_citation_map, SYSTEM_PROMPT
+from generate_answer import (
+    SYSTEM_PROMPT,
+    build_citation_map,
+    build_context_block,
+    extract_cited_numbers,
+    is_refusal,
+)
 from llm_config import llm
+from query_rewriting import rewrite_query
 
 _reranking_setting = os.getenv("ENABLE_RERANKING", "true").strip().lower()
 if _reranking_setting not in {"true", "false"}:
@@ -78,16 +85,8 @@ class HistoryMessage(BaseModel):
     content: str
 
 
-class Citation(BaseModel):
-    number: int
-    title: str
-    section: str
-    url: str
-
-
-class QueryResponse(BaseModel):
-    answer: str
-    citations: list[Citation]
+def sse(event: dict) -> str:
+    return f"data: {json.dumps(event)}\n\n"
 
 
 @app.get("/health")
@@ -101,8 +100,21 @@ def query(request: QueryRequest):
     if not request.question or not request.question.strip():
         raise HTTPException(status_code=400, detail="Question cannot be empty.")
 
+    question = request.question.strip()
+    history = [message.model_dump() for message in request.history[-6:]]
+
     async def event_stream():
-        yield f"data: {json.dumps({'type': 'status', 'text': 'Searching the knowledge base...'})}\n\n"
+        # Follow-ups are rewritten into a standalone question before retrieval,
+        # so "how long did it last?" searches for the incident it refers to and
+        # a change of topic doesn't drag the previous topic into the search.
+        search_query = question
+        if history:
+            yield sse({"type": "status", "stage": "rewrite", "text": "Understanding your follow-up..."})
+            search_query = await rewrite_query(question, history)
+            if search_query != question:
+                yield sse({"type": "query", "text": search_query})
+
+        yield sse({"type": "status", "stage": "search", "text": "Searching the knowledge base..."})
 
         if retriever_holder["retriever"] is None:
             print("Loading RAG pipeline...")
@@ -112,28 +124,18 @@ def query(request: QueryRequest):
             )
 
         retriever = retriever_holder["retriever"]
-        recent_user_questions = [
-            message.content
-            for message in request.history[-6:]
-            if message.role == "user"
-        ]
-        retrieval_query = "\n".join([*recent_user_questions, request.question])
-        chunks = await asyncio.to_thread(
-            retriever.retrieve_and_rerank,
-            retrieval_query,
-        )
+        chunks = await asyncio.to_thread(retriever.retrieve_and_rerank, search_query)
 
         if not chunks:
-            yield f"data: {json.dumps({'type': 'content', 'text': 'No relevant information found for this question.'})}\n\n"
-            yield f"data: {json.dumps({'type': 'citations', 'citations': []})}\n\n"
+            yield sse({"type": "content", "text": "No relevant information found for this question."})
+            yield sse({"type": "citations", "citations": [], "grounded": False})
             return
 
         context_block = build_context_block(chunks)
         citation_map = build_citation_map(chunks)
 
         history_block = "\n".join(
-            f"{message.role.title()}: {message.content}"
-            for message in request.history[-6:]
+            f"{message['role'].title()}: {message['content']}" for message in history
         )
         conversation_context = (
             f"Conversation history:\n{history_block}\n\n"
@@ -146,21 +148,36 @@ def query(request: QueryRequest):
 Context:
 {context_block}
 
-{conversation_context}Question: {request.question}
+{conversation_context}Question: {search_query}
 
 Answer (remember to cite sources using [1], [2], etc.):"""
 
-        citations = [
-            {"number": num, "title": source["title"], "section": source["section"], "url": source["url"]}
-            for num, source in citation_map.items()
-        ]
+        yield sse({"type": "status", "stage": "generate", "text": "Writing the answer..."})
 
+        answer_parts: list[str] = []
         response_gen = await llm.astream_complete(prompt)
         async for chunk in response_gen:
             if chunk.delta:
-                yield f"data: {json.dumps({'type': 'content', 'text': chunk.delta})}\n\n"
-        
-        yield f"data: {json.dumps({'type': 'citations', 'citations': citations})}\n\n"
+                answer_parts.append(chunk.delta)
+                yield sse({"type": "content", "text": chunk.delta})
+
+        # Only the documents the answer actually cites are returned as sources,
+        # and a refusal returns none: listing sources under "I couldn't find
+        # this" would suggest the answer is backed by them.
+        answer = "".join(answer_parts)
+        refused = is_refusal(answer)
+        cited = [] if refused else extract_cited_numbers(answer)
+        citations = [
+            {"number": num, **citation_map[num]}
+            for num in cited
+            if num in citation_map
+        ]
+
+        yield sse({
+            "type": "citations",
+            "citations": citations,
+            "grounded": bool(citations),
+        })
 
     return StreamingResponse(
         event_stream(),
