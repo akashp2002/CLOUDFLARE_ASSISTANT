@@ -6,9 +6,10 @@
     "source_title": "Incident report on memory leak caused by Cloudflare parser bug",
     "source_url": "https://blog.cloudflare.com/incident-report-on-memory-leak-caused-by-cloudflare-parser-bug/",
     "relevant_chunk_ids": [
-      "c2750914-5b1b-46a8-8b6d-7dbd1796732b_0"
+      "incident-report-on-memory-leak-caused-by-cloudflare-parser-bug-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -18,10 +19,11 @@
     "source_title": "Incident report on memory leak caused by Cloudflare parser bug",
     "source_url": "https://blog.cloudflare.com/incident-report-on-memory-leak-caused-by-cloudflare-parser-bug/",
     "relevant_chunk_ids": [
-      "c2750914-5b1b-46a8-8b6d-7dbd1796732b_1",
-      "71f390e1-a601-4599-8536-0bc48477ca50_1"
+      "incident-report-on-memory-leak-caused-by-cloudflare-parser-bug-001",
+      "incident-report-on-memory-leak-caused-by-cloudflare-parser-bug-003"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -31,9 +33,10 @@
     "source_title": "Incident report on memory leak caused by Cloudflare parser bug",
     "source_url": "https://blog.cloudflare.com/incident-report-on-memory-leak-caused-by-cloudflare-parser-bug/",
     "relevant_chunk_ids": [
-      "c2750914-5b1b-46a8-8b6d-7dbd1796732b_1"
+      "incident-report-on-memory-leak-caused-by-cloudflare-parser-bug-001"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -43,12 +46,13 @@
     "source_title": "Incident report on memory leak caused by Cloudflare parser bug",
     "source_url": "https://blog.cloudflare.com/incident-report-on-memory-leak-caused-by-cloudflare-parser-bug/",
     "relevant_chunk_ids": [
-      "71f390e1-a601-4599-8536-0bc48477ca50_0",
-      "71f390e1-a601-4599-8536-0bc48477ca50_1",
-      "71f390e1-a601-4599-8536-0bc48477ca50_6",
-      "332f76f7-862e-47ef-8e7f-5dbba3fc81eb_1"
+      "incident-report-on-memory-leak-caused-by-cloudflare-parser-bug-002",
+      "incident-report-on-memory-leak-caused-by-cloudflare-parser-bug-003",
+      "incident-report-on-memory-leak-caused-by-cloudflare-parser-bug-008",
+      "incident-report-on-memory-leak-caused-by-cloudflare-parser-bug-013"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -58,12 +62,13 @@
     "source_title": "Incident report on memory leak caused by Cloudflare parser bug",
     "source_url": "https://blog.cloudflare.com/incident-report-on-memory-leak-caused-by-cloudflare-parser-bug/",
     "relevant_chunk_ids": [
-      "c2750914-5b1b-46a8-8b6d-7dbd1796732b_0",
-      "71f390e1-a601-4599-8536-0bc48477ca50_1",
-      "71f390e1-a601-4599-8536-0bc48477ca50_8",
-      "332f76f7-862e-47ef-8e7f-5dbba3fc81eb_1"
+      "incident-report-on-memory-leak-caused-by-cloudflare-parser-bug-000",
+      "incident-report-on-memory-leak-caused-by-cloudflare-parser-bug-003",
+      "incident-report-on-memory-leak-caused-by-cloudflare-parser-bug-010",
+      "incident-report-on-memory-leak-caused-by-cloudflare-parser-bug-013"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -73,9 +78,10 @@
     "source_title": "Incident report on memory leak caused by Cloudflare parser bug",
     "source_url": "https://blog.cloudflare.com/incident-report-on-memory-leak-caused-by-cloudflare-parser-bug/",
     "relevant_chunk_ids": [
-      "71f390e1-a601-4599-8536-0bc48477ca50_2"
+      "incident-report-on-memory-leak-caused-by-cloudflare-parser-bug-004"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -85,9 +91,10 @@
     "source_title": "Code Orange: Fail Small is complete. The result is a stronger Cloudflare network",
     "source_url": "https://blog.cloudflare.com/code-orange-fail-small-complete/",
     "relevant_chunk_ids": [
-      "3a88434c-a531-400b-a7d7-43504a5edd89"
+      "code-orange-fail-small-complete-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -97,10 +104,11 @@
     "source_title": "Code Orange: Fail Small is complete. The result is a stronger Cloudflare network",
     "source_url": "https://blog.cloudflare.com/code-orange-fail-small-complete/",
     "relevant_chunk_ids": [
-      "0318a44d-334c-4b4e-a4c4-07b427a02154_0",
-      "0318a44d-334c-4b4e-a4c4-07b427a02154_1"
+      "code-orange-fail-small-complete-001",
+      "code-orange-fail-small-complete-002"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -110,9 +118,10 @@
     "source_title": "Code Orange: Fail Small is complete. The result is a stronger Cloudflare network",
     "source_url": "https://blog.cloudflare.com/code-orange-fail-small-complete/",
     "relevant_chunk_ids": [
-      "506cd439-9815-46fa-8233-be5754db6209_1"
+      "code-orange-fail-small-complete-004"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -122,9 +131,10 @@
     "source_title": "Code Orange: Fail Small is complete. The result is a stronger Cloudflare network",
     "source_url": "https://blog.cloudflare.com/code-orange-fail-small-complete/",
     "relevant_chunk_ids": [
-      "9d3d41af-4df3-4325-a6eb-d0c0ba720243_0"
+      "code-orange-fail-small-complete-007"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -134,9 +144,10 @@
     "source_title": "Code Orange: Fail Small is complete. The result is a stronger Cloudflare network",
     "source_url": "https://blog.cloudflare.com/code-orange-fail-small-complete/",
     "relevant_chunk_ids": [
-      "9d3d41af-4df3-4325-a6eb-d0c0ba720243_0"
+      "code-orange-fail-small-complete-007"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -146,11 +157,12 @@
     "source_title": "Code Orange: Fail Small is complete. The result is a stronger Cloudflare network",
     "source_url": "https://blog.cloudflare.com/code-orange-fail-small-complete/",
     "relevant_chunk_ids": [
-      "3a88434c-a531-400b-a7d7-43504a5edd89",
-      "506cd439-9815-46fa-8233-be5754db6209_0",
-      "1d6497d8-0b89-490b-b702-2c8f3bdfd97c_0"
+      "code-orange-fail-small-complete-000",
+      "code-orange-fail-small-complete-003",
+      "code-orange-fail-small-complete-005"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -160,9 +172,10 @@
     "source_title": "Route leak incident on January 22, 2026",
     "source_url": "https://blog.cloudflare.com/route-leak-incident-january-22-2026/",
     "relevant_chunk_ids": [
-      "98297f00-7d78-481f-aff2-d46d1cff49a2_0"
+      "route-leak-incident-january-22-2026-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -172,9 +185,10 @@
     "source_title": "Route leak incident on January 22, 2026",
     "source_url": "https://blog.cloudflare.com/route-leak-incident-january-22-2026/",
     "relevant_chunk_ids": [
-      "98297f00-7d78-481f-aff2-d46d1cff49a2_2"
+      "route-leak-incident-january-22-2026-002"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -184,10 +198,11 @@
     "source_title": "Route leak incident on January 22, 2026",
     "source_url": "https://blog.cloudflare.com/route-leak-incident-january-22-2026/",
     "relevant_chunk_ids": [
-      "98297f00-7d78-481f-aff2-d46d1cff49a2_0",
-      "26190afa-ed76-4d98-bbf6-8b8b51bca840_0"
+      "route-leak-incident-january-22-2026-000",
+      "route-leak-incident-january-22-2026-003"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -197,9 +212,10 @@
     "source_title": "Route leak incident on January 22, 2026",
     "source_url": "https://blog.cloudflare.com/route-leak-incident-january-22-2026/",
     "relevant_chunk_ids": [
-      "98297f00-7d78-481f-aff2-d46d1cff49a2_0"
+      "route-leak-incident-january-22-2026-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -209,9 +225,10 @@
     "source_title": "Route leak incident on January 22, 2026",
     "source_url": "https://blog.cloudflare.com/route-leak-incident-january-22-2026/",
     "relevant_chunk_ids": [
-      "26190afa-ed76-4d98-bbf6-8b8b51bca840_2"
+      "route-leak-incident-january-22-2026-005"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -221,10 +238,11 @@
     "source_title": "Route leak incident on January 22, 2026",
     "source_url": "https://blog.cloudflare.com/route-leak-incident-january-22-2026/",
     "relevant_chunk_ids": [
-      "98297f00-7d78-481f-aff2-d46d1cff49a2_1",
-      "98297f00-7d78-481f-aff2-d46d1cff49a2_2"
+      "route-leak-incident-january-22-2026-001",
+      "route-leak-incident-january-22-2026-002"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -234,10 +252,11 @@
     "source_title": "Redesigning Workers KV for increased availability and faster performance",
     "source_url": "https://blog.cloudflare.com/rearchitecting-workers-kv-for-redundancy/",
     "relevant_chunk_ids": [
-      "a13594dd-6400-48dd-a8fe-6d0f1baa4295",
-      "a7a2040d-a13e-4d83-9a5a-f7ea1946f9cd_0"
+      "rearchitecting-workers-kv-for-redundancy-000",
+      "rearchitecting-workers-kv-for-redundancy-003"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -247,9 +266,10 @@
     "source_title": "Redesigning Workers KV for increased availability and faster performance",
     "source_url": "https://blog.cloudflare.com/rearchitecting-workers-kv-for-redundancy/",
     "relevant_chunk_ids": [
-      "a13594dd-6400-48dd-a8fe-6d0f1baa4295"
+      "rearchitecting-workers-kv-for-redundancy-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -259,9 +279,10 @@
     "source_title": "Redesigning Workers KV for increased availability and faster performance",
     "source_url": "https://blog.cloudflare.com/rearchitecting-workers-kv-for-redundancy/",
     "relevant_chunk_ids": [
-      "a13594dd-6400-48dd-a8fe-6d0f1baa4295"
+      "rearchitecting-workers-kv-for-redundancy-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -271,13 +292,14 @@
     "source_title": "Redesigning Workers KV for increased availability and faster performance",
     "source_url": "https://blog.cloudflare.com/rearchitecting-workers-kv-for-redundancy/",
     "relevant_chunk_ids": [
-      "cd0106a4-a710-4177-b7a1-37ef1d3d7ded_0",
-      "cd0106a4-a710-4177-b7a1-37ef1d3d7ded_2",
-      "97507be5-5d43-432a-a284-45b4f732920d_2",
-      "97507be5-5d43-432a-a284-45b4f732920d_4",
-      "97507be5-5d43-432a-a284-45b4f732920d_5"
+      "rearchitecting-workers-kv-for-redundancy-007",
+      "rearchitecting-workers-kv-for-redundancy-009",
+      "rearchitecting-workers-kv-for-redundancy-013",
+      "rearchitecting-workers-kv-for-redundancy-015",
+      "rearchitecting-workers-kv-for-redundancy-016"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -287,9 +309,10 @@
     "source_title": "Redesigning Workers KV for increased availability and faster performance",
     "source_url": "https://blog.cloudflare.com/rearchitecting-workers-kv-for-redundancy/",
     "relevant_chunk_ids": [
-      "a7a2040d-a13e-4d83-9a5a-f7ea1946f9cd_0"
+      "rearchitecting-workers-kv-for-redundancy-003"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -299,9 +322,10 @@
     "source_title": "Redesigning Workers KV for increased availability and faster performance",
     "source_url": "https://blog.cloudflare.com/rearchitecting-workers-kv-for-redundancy/",
     "relevant_chunk_ids": [
-      "a7a2040d-a13e-4d83-9a5a-f7ea1946f9cd_3"
+      "rearchitecting-workers-kv-for-redundancy-006"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -311,10 +335,11 @@
     "source_title": "Building a serverless, post-quantum Matrix homeserver",
     "source_url": "https://blog.cloudflare.com/serverless-matrix-homeserver-workers/",
     "relevant_chunk_ids": [
-      "fa711d01-7498-4692-b332-e5528836450b_1",
-      "93946e8e-7a45-459a-ac3c-e1479df6b8e5"
+      "serverless-matrix-homeserver-workers-001",
+      "serverless-matrix-homeserver-workers-005"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -324,13 +349,14 @@
     "source_title": "Building a serverless, post-quantum Matrix homeserver",
     "source_url": "https://blog.cloudflare.com/serverless-matrix-homeserver-workers/",
     "relevant_chunk_ids": [
-      "fa711d01-7498-4692-b332-e5528836450b_1",
-      "11d5426e-791c-465f-8100-ac96081e22c5",
-      "a04fb3ba-2b3a-48a2-ba63-501f8fcd19ea",
-      "4be8ea0f-b450-4a53-a13c-55c5a5d74243",
-      "0cc2b73d-f41c-4764-8b05-07dec6d8e2fd"
+      "serverless-matrix-homeserver-workers-001",
+      "serverless-matrix-homeserver-workers-004",
+      "serverless-matrix-homeserver-workers-007",
+      "serverless-matrix-homeserver-workers-008",
+      "serverless-matrix-homeserver-workers-011"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -340,11 +366,12 @@
     "source_title": "Building a serverless, post-quantum Matrix homeserver",
     "source_url": "https://blog.cloudflare.com/serverless-matrix-homeserver-workers/",
     "relevant_chunk_ids": [
-      "fa711d01-7498-4692-b332-e5528836450b_1",
-      "4be8ea0f-b450-4a53-a13c-55c5a5d74243",
-      "0cc2b73d-f41c-4764-8b05-07dec6d8e2fd"
+      "serverless-matrix-homeserver-workers-001",
+      "serverless-matrix-homeserver-workers-008",
+      "serverless-matrix-homeserver-workers-011"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -354,9 +381,10 @@
     "source_title": "Building a serverless, post-quantum Matrix homeserver",
     "source_url": "https://blog.cloudflare.com/serverless-matrix-homeserver-workers/",
     "relevant_chunk_ids": [
-      "fa711d01-7498-4692-b332-e5528836450b_1"
+      "serverless-matrix-homeserver-workers-001"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -366,11 +394,12 @@
     "source_title": "Building a serverless, post-quantum Matrix homeserver",
     "source_url": "https://blog.cloudflare.com/serverless-matrix-homeserver-workers/",
     "relevant_chunk_ids": [
-      "fa711d01-7498-4692-b332-e5528836450b_1",
-      "a04fb3ba-2b3a-48a2-ba63-501f8fcd19ea",
-      "0cc2b73d-f41c-4764-8b05-07dec6d8e2fd"
+      "serverless-matrix-homeserver-workers-001",
+      "serverless-matrix-homeserver-workers-007",
+      "serverless-matrix-homeserver-workers-011"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -380,10 +409,11 @@
     "source_title": "Building a serverless, post-quantum Matrix homeserver",
     "source_url": "https://blog.cloudflare.com/serverless-matrix-homeserver-workers/",
     "relevant_chunk_ids": [
-      "fa711d01-7498-4692-b332-e5528836450b_1",
-      "a04fb3ba-2b3a-48a2-ba63-501f8fcd19ea"
+      "serverless-matrix-homeserver-workers-001",
+      "serverless-matrix-homeserver-workers-007"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -393,9 +423,10 @@
     "source_title": "Your Worker can now have its own cache in front of it",
     "source_url": "https://blog.cloudflare.com/workers-cache/",
     "relevant_chunk_ids": [
-      "dc37dcba-0c7f-489d-9c72-8430ae8fa956_0"
+      "workers-cache-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -405,9 +436,10 @@
     "source_title": "Your Worker can now have its own cache in front of it",
     "source_url": "https://blog.cloudflare.com/workers-cache/",
     "relevant_chunk_ids": [
-      "dc37dcba-0c7f-489d-9c72-8430ae8fa956_0"
+      "workers-cache-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -417,10 +449,11 @@
     "source_title": "Your Worker can now have its own cache in front of it",
     "source_url": "https://blog.cloudflare.com/workers-cache/",
     "relevant_chunk_ids": [
-      "dc37dcba-0c7f-489d-9c72-8430ae8fa956_0",
-      "2549fc1b-6bd6-4802-aecf-4c25e168da23_2"
+      "workers-cache-000",
+      "workers-cache-018"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -430,10 +463,11 @@
     "source_title": "Your Worker can now have its own cache in front of it",
     "source_url": "https://blog.cloudflare.com/workers-cache/",
     "relevant_chunk_ids": [
-      "dc37dcba-0c7f-489d-9c72-8430ae8fa956_0",
-      "b8370287-ea82-4f93-8280-ef53c0306392_1"
+      "workers-cache-000",
+      "workers-cache-003"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -443,11 +477,12 @@
     "source_title": "Your Worker can now have its own cache in front of it",
     "source_url": "https://blog.cloudflare.com/workers-cache/",
     "relevant_chunk_ids": [
-      "dc37dcba-0c7f-489d-9c72-8430ae8fa956_0",
-      "2549fc1b-6bd6-4802-aecf-4c25e168da23_2",
-      "47f31cd4-c165-4f6a-a8cb-ad89b4b81094"
+      "workers-cache-000",
+      "workers-cache-018",
+      "workers-cache-022"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -457,9 +492,10 @@
     "source_title": "Your Worker can now have its own cache in front of it",
     "source_url": "https://blog.cloudflare.com/workers-cache/",
     "relevant_chunk_ids": [
-      "b8370287-ea82-4f93-8280-ef53c0306392_0"
+      "workers-cache-002"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -469,16 +505,17 @@
     "source_title": "How we found a bug in the hyper HTTP library",
     "source_url": "https://blog.cloudflare.com/hyper-bug/",
     "relevant_chunk_ids": [
-      "0f726743-b953-43a4-b381-336b14bb6a88",
-      "7296ff49-33a7-459c-a400-c400b500b0eb_0",
-      "7296ff49-33a7-459c-a400-c400b500b0eb_1",
-      "7296ff49-33a7-459c-a400-c400b500b0eb_3",
-      "7296ff49-33a7-459c-a400-c400b500b0eb_5",
-      "7296ff49-33a7-459c-a400-c400b500b0eb_6",
-      "7296ff49-33a7-459c-a400-c400b500b0eb_7",
-      "7296ff49-33a7-459c-a400-c400b500b0eb_9"
+      "hyper-bug-000",
+      "hyper-bug-001",
+      "hyper-bug-002",
+      "hyper-bug-004",
+      "hyper-bug-006",
+      "hyper-bug-007",
+      "hyper-bug-008",
+      "hyper-bug-010"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -488,10 +525,11 @@
     "source_title": "How we found a bug in the hyper HTTP library",
     "source_url": "https://blog.cloudflare.com/hyper-bug/",
     "relevant_chunk_ids": [
-      "0f726743-b953-43a4-b381-336b14bb6a88",
-      "7296ff49-33a7-459c-a400-c400b500b0eb_8"
+      "hyper-bug-000",
+      "hyper-bug-009"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -501,9 +539,10 @@
     "source_title": "How we found a bug in the hyper HTTP library",
     "source_url": "https://blog.cloudflare.com/hyper-bug/",
     "relevant_chunk_ids": [
-      "0f726743-b953-43a4-b381-336b14bb6a88"
+      "hyper-bug-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -513,9 +552,10 @@
     "source_title": "How we found a bug in the hyper HTTP library",
     "source_url": "https://blog.cloudflare.com/hyper-bug/",
     "relevant_chunk_ids": [
-      "0f726743-b953-43a4-b381-336b14bb6a88"
+      "hyper-bug-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -525,20 +565,21 @@
     "source_title": "How we found a bug in the hyper HTTP library",
     "source_url": "https://blog.cloudflare.com/hyper-bug/",
     "relevant_chunk_ids": [
-      "0f726743-b953-43a4-b381-336b14bb6a88",
-      "7296ff49-33a7-459c-a400-c400b500b0eb_0",
-      "7296ff49-33a7-459c-a400-c400b500b0eb_1",
-      "7296ff49-33a7-459c-a400-c400b500b0eb_2",
-      "7296ff49-33a7-459c-a400-c400b500b0eb_6",
-      "7296ff49-33a7-459c-a400-c400b500b0eb_7",
-      "7296ff49-33a7-459c-a400-c400b500b0eb_8",
-      "7296ff49-33a7-459c-a400-c400b500b0eb_9",
-      "7296ff49-33a7-459c-a400-c400b500b0eb_10",
-      "7296ff49-33a7-459c-a400-c400b500b0eb_11",
-      "7296ff49-33a7-459c-a400-c400b500b0eb_12",
-      "7296ff49-33a7-459c-a400-c400b500b0eb_13"
+      "hyper-bug-000",
+      "hyper-bug-001",
+      "hyper-bug-002",
+      "hyper-bug-003",
+      "hyper-bug-007",
+      "hyper-bug-008",
+      "hyper-bug-009",
+      "hyper-bug-010",
+      "hyper-bug-011",
+      "hyper-bug-012",
+      "hyper-bug-013",
+      "hyper-bug-014"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -548,9 +589,10 @@
     "source_title": "How we found a bug in the hyper HTTP library",
     "source_url": "https://blog.cloudflare.com/hyper-bug/",
     "relevant_chunk_ids": [
-      "7296ff49-33a7-459c-a400-c400b500b0eb_2"
+      "hyper-bug-003"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -560,11 +602,12 @@
     "source_title": "How we built saga rollbacks for Cloudflare Workflows",
     "source_url": "https://blog.cloudflare.com/rollbacks-for-workflows/",
     "relevant_chunk_ids": [
-      "ea8efb31-2aaa-459b-b743-4e72d7e7ba08_0",
-      "2fb270e2-8f25-4030-8d62-582578879ff0_2",
-      "dec90906-b5df-4460-aeee-4defb5b92a4e_3"
+      "rollbacks-for-workflows-000",
+      "rollbacks-for-workflows-007",
+      "rollbacks-for-workflows-012"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -574,11 +617,12 @@
     "source_title": "How we built saga rollbacks for Cloudflare Workflows",
     "source_url": "https://blog.cloudflare.com/rollbacks-for-workflows/",
     "relevant_chunk_ids": [
-      "ea8efb31-2aaa-459b-b743-4e72d7e7ba08_0",
-      "dec90906-b5df-4460-aeee-4defb5b92a4e_2",
-      "dec90906-b5df-4460-aeee-4defb5b92a4e_3"
+      "rollbacks-for-workflows-000",
+      "rollbacks-for-workflows-011",
+      "rollbacks-for-workflows-012"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -588,9 +632,10 @@
     "source_title": "How we built saga rollbacks for Cloudflare Workflows",
     "source_url": "https://blog.cloudflare.com/rollbacks-for-workflows/",
     "relevant_chunk_ids": [
-      "ea8efb31-2aaa-459b-b743-4e72d7e7ba08_0"
+      "rollbacks-for-workflows-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -600,9 +645,10 @@
     "source_title": "How we built saga rollbacks for Cloudflare Workflows",
     "source_url": "https://blog.cloudflare.com/rollbacks-for-workflows/",
     "relevant_chunk_ids": [
-      "ea8efb31-2aaa-459b-b743-4e72d7e7ba08_0"
+      "rollbacks-for-workflows-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -612,9 +658,10 @@
     "source_title": "How we built saga rollbacks for Cloudflare Workflows",
     "source_url": "https://blog.cloudflare.com/rollbacks-for-workflows/",
     "relevant_chunk_ids": [
-      "ea8efb31-2aaa-459b-b743-4e72d7e7ba08_0"
+      "rollbacks-for-workflows-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -624,9 +671,10 @@
     "source_title": "How we built saga rollbacks for Cloudflare Workflows",
     "source_url": "https://blog.cloudflare.com/rollbacks-for-workflows/",
     "relevant_chunk_ids": [
-      "ea8efb31-2aaa-459b-b743-4e72d7e7ba08_1"
+      "rollbacks-for-workflows-001"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -636,9 +684,10 @@
     "source_title": "Build your own vulnerability harness",
     "source_url": "https://blog.cloudflare.com/build-your-own-vulnerability-harness/",
     "relevant_chunk_ids": [
-      "5094f164-071e-4d66-a220-4e58f9569a96_0"
+      "build-your-own-vulnerability-harness-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -648,9 +697,10 @@
     "source_title": "Build your own vulnerability harness",
     "source_url": "https://blog.cloudflare.com/build-your-own-vulnerability-harness/",
     "relevant_chunk_ids": [
-      "5094f164-071e-4d66-a220-4e58f9569a96_1"
+      "build-your-own-vulnerability-harness-001"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -660,9 +710,10 @@
     "source_title": "Build your own vulnerability harness",
     "source_url": "https://blog.cloudflare.com/build-your-own-vulnerability-harness/",
     "relevant_chunk_ids": [
-      "5094f164-071e-4d66-a220-4e58f9569a96_0"
+      "build-your-own-vulnerability-harness-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -672,10 +723,11 @@
     "source_title": "Build your own vulnerability harness",
     "source_url": "https://blog.cloudflare.com/build-your-own-vulnerability-harness/",
     "relevant_chunk_ids": [
-      "8494912a-8f1e-488b-8cb7-73d1b994747c_0",
-      "be0dc360-543b-4fd1-91a0-569b35b39a8c_0"
+      "build-your-own-vulnerability-harness-002",
+      "build-your-own-vulnerability-harness-011"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -685,9 +737,10 @@
     "source_title": "Build your own vulnerability harness",
     "source_url": "https://blog.cloudflare.com/build-your-own-vulnerability-harness/",
     "relevant_chunk_ids": [
-      "8494912a-8f1e-488b-8cb7-73d1b994747c_0"
+      "build-your-own-vulnerability-harness-002"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -697,12 +750,13 @@
     "source_title": "Build your own vulnerability harness",
     "source_url": "https://blog.cloudflare.com/build-your-own-vulnerability-harness/",
     "relevant_chunk_ids": [
-      "5094f164-071e-4d66-a220-4e58f9569a96_0",
-      "5094f164-071e-4d66-a220-4e58f9569a96_1",
-      "941dcd26-a402-4750-9141-ee325f59eb9a",
-      "abdf4b08-48de-43a1-984f-ff94e5c0f2af"
+      "build-your-own-vulnerability-harness-000",
+      "build-your-own-vulnerability-harness-001",
+      "build-your-own-vulnerability-harness-004",
+      "build-your-own-vulnerability-harness-005"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -712,9 +766,10 @@
     "source_title": "Scaling Security Insights: how we achieved a 10x increase in global scanning capacity",
     "source_url": "https://blog.cloudflare.com/scaling-security-scans/",
     "relevant_chunk_ids": [
-      "37614372-1ea6-4fd6-ab8f-7cf1457bf305"
+      "scaling-security-scans-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -724,9 +779,10 @@
     "source_title": "Scaling Security Insights: how we achieved a 10x increase in global scanning capacity",
     "source_url": "https://blog.cloudflare.com/scaling-security-scans/",
     "relevant_chunk_ids": [
-      "f0c44375-218f-42ee-bfda-0672835f5d16"
+      "scaling-security-scans-001"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -736,15 +792,16 @@
     "source_title": "Scaling Security Insights: how we achieved a 10x increase in global scanning capacity",
     "source_url": "https://blog.cloudflare.com/scaling-security-scans/",
     "relevant_chunk_ids": [
-      "37614372-1ea6-4fd6-ab8f-7cf1457bf305",
-      "f0c44375-218f-42ee-bfda-0672835f5d16",
-      "3b17138c-4af4-4bad-a1bd-a14f5aa1b912_0",
-      "3b17138c-4af4-4bad-a1bd-a14f5aa1b912_1",
-      "3b17138c-4af4-4bad-a1bd-a14f5aa1b912_2",
-      "3b17138c-4af4-4bad-a1bd-a14f5aa1b912_3",
-      "3b17138c-4af4-4bad-a1bd-a14f5aa1b912_4"
+      "scaling-security-scans-000",
+      "scaling-security-scans-001",
+      "scaling-security-scans-005",
+      "scaling-security-scans-006",
+      "scaling-security-scans-007",
+      "scaling-security-scans-008",
+      "scaling-security-scans-009"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -754,14 +811,15 @@
     "source_title": "Scaling Security Insights: how we achieved a 10x increase in global scanning capacity",
     "source_url": "https://blog.cloudflare.com/scaling-security-scans/",
     "relevant_chunk_ids": [
-      "f0c44375-218f-42ee-bfda-0672835f5d16",
-      "8f6a02f9-4176-44e1-b131-cbfe40fdb8ce",
-      "2bbe77e7-bfb8-4e54-a6dd-b11faad12e5a",
-      "3b17138c-4af4-4bad-a1bd-a14f5aa1b912_0",
-      "3b17138c-4af4-4bad-a1bd-a14f5aa1b912_1",
-      "3b17138c-4af4-4bad-a1bd-a14f5aa1b912_4"
+      "scaling-security-scans-001",
+      "scaling-security-scans-002",
+      "scaling-security-scans-004",
+      "scaling-security-scans-005",
+      "scaling-security-scans-006",
+      "scaling-security-scans-009"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -771,9 +829,10 @@
     "source_title": "Scaling Security Insights: how we achieved a 10x increase in global scanning capacity",
     "source_url": "https://blog.cloudflare.com/scaling-security-scans/",
     "relevant_chunk_ids": [
-      "8f6a02f9-4176-44e1-b131-cbfe40fdb8ce"
+      "scaling-security-scans-002"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -783,10 +842,11 @@
     "source_title": "Scaling Security Insights: how we achieved a 10x increase in global scanning capacity",
     "source_url": "https://blog.cloudflare.com/scaling-security-scans/",
     "relevant_chunk_ids": [
-      "f0c44375-218f-42ee-bfda-0672835f5d16",
-      "2bbe77e7-bfb8-4e54-a6dd-b11faad12e5a"
+      "scaling-security-scans-001",
+      "scaling-security-scans-004"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -796,9 +856,10 @@
     "source_title": "How Cloudflare responded to the \u201cCopy Fail\u201d Linux vulnerability",
     "source_url": "https://blog.cloudflare.com/copy-fail-linux-vulnerability-mitigation/",
     "relevant_chunk_ids": [
-      "b7c73cfe-7562-43e7-a919-2d9c9a55749c"
+      "copy-fail-linux-vulnerability-mitigation-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -808,14 +869,15 @@
     "source_title": "How Cloudflare responded to the \u201cCopy Fail\u201d Linux vulnerability",
     "source_url": "https://blog.cloudflare.com/copy-fail-linux-vulnerability-mitigation/",
     "relevant_chunk_ids": [
-      "da75a9cc-4c71-44cc-862b-9101753932bc",
-      "cf10b2bf-0270-449a-937a-a72a02d52fab_0",
-      "1b2392bb-66bb-4be6-8337-8b69177d3742_1",
-      "1b2392bb-66bb-4be6-8337-8b69177d3742_2",
-      "1b2392bb-66bb-4be6-8337-8b69177d3742_3",
-      "1b2392bb-66bb-4be6-8337-8b69177d3742_4"
+      "copy-fail-linux-vulnerability-mitigation-003",
+      "copy-fail-linux-vulnerability-mitigation-006",
+      "copy-fail-linux-vulnerability-mitigation-011",
+      "copy-fail-linux-vulnerability-mitigation-012",
+      "copy-fail-linux-vulnerability-mitigation-013",
+      "copy-fail-linux-vulnerability-mitigation-014"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -825,14 +887,15 @@
     "source_title": "How Cloudflare responded to the \u201cCopy Fail\u201d Linux vulnerability",
     "source_url": "https://blog.cloudflare.com/copy-fail-linux-vulnerability-mitigation/",
     "relevant_chunk_ids": [
-      "1b2392bb-66bb-4be6-8337-8b69177d3742_1",
-      "1b2392bb-66bb-4be6-8337-8b69177d3742_2",
-      "1b2392bb-66bb-4be6-8337-8b69177d3742_3",
-      "1b2392bb-66bb-4be6-8337-8b69177d3742_4",
-      "1b2392bb-66bb-4be6-8337-8b69177d3742_5",
-      "1b2392bb-66bb-4be6-8337-8b69177d3742_6"
+      "copy-fail-linux-vulnerability-mitigation-011",
+      "copy-fail-linux-vulnerability-mitigation-012",
+      "copy-fail-linux-vulnerability-mitigation-013",
+      "copy-fail-linux-vulnerability-mitigation-014",
+      "copy-fail-linux-vulnerability-mitigation-015",
+      "copy-fail-linux-vulnerability-mitigation-016"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -842,9 +905,10 @@
     "source_title": "How Cloudflare responded to the \u201cCopy Fail\u201d Linux vulnerability",
     "source_url": "https://blog.cloudflare.com/copy-fail-linux-vulnerability-mitigation/",
     "relevant_chunk_ids": [
-      "b7c73cfe-7562-43e7-a919-2d9c9a55749c"
+      "copy-fail-linux-vulnerability-mitigation-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -854,9 +918,10 @@
     "source_title": "How Cloudflare responded to the \u201cCopy Fail\u201d Linux vulnerability",
     "source_url": "https://blog.cloudflare.com/copy-fail-linux-vulnerability-mitigation/",
     "relevant_chunk_ids": [
-      "58cc8c64-464f-442b-bf5b-308946a24a1e"
+      "copy-fail-linux-vulnerability-mitigation-001"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -866,9 +931,10 @@
     "source_title": "How Cloudflare responded to the \u201cCopy Fail\u201d Linux vulnerability",
     "source_url": "https://blog.cloudflare.com/copy-fail-linux-vulnerability-mitigation/",
     "relevant_chunk_ids": [
-      "58cc8c64-464f-442b-bf5b-308946a24a1e"
+      "copy-fail-linux-vulnerability-mitigation-001"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -878,9 +944,10 @@
     "source_title": "Cloudflare outage on February 20, 2026",
     "source_url": "https://blog.cloudflare.com/cloudflare-outage-february-20-2026/",
     "relevant_chunk_ids": [
-      "98d2ea59-b6dc-49e2-b782-b2df73b69490"
+      "cloudflare-outage-february-20-2026-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -890,9 +957,10 @@
     "source_title": "Cloudflare outage on February 20, 2026",
     "source_url": "https://blog.cloudflare.com/cloudflare-outage-february-20-2026/",
     "relevant_chunk_ids": [
-      "98d2ea59-b6dc-49e2-b782-b2df73b69490"
+      "cloudflare-outage-february-20-2026-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -902,18 +970,19 @@
     "source_title": "Cloudflare outage on February 20, 2026",
     "source_url": "https://blog.cloudflare.com/cloudflare-outage-february-20-2026/",
     "relevant_chunk_ids": [
-      "98d2ea59-b6dc-49e2-b782-b2df73b69490",
-      "40ea2a67-95f5-49a1-8225-ecf7280649d6_0",
-      "40ea2a67-95f5-49a1-8225-ecf7280649d6_2",
-      "725a94d8-362c-4880-afe2-14714632a713_0",
-      "725a94d8-362c-4880-afe2-14714632a713_1",
-      "719566c3-d2d6-4e49-8d01-f9064df46b45_0",
-      "719566c3-d2d6-4e49-8d01-f9064df46b45_1",
-      "b995d614-1ca5-4a0b-8fbf-83a4f0b66ded_0",
-      "b995d614-1ca5-4a0b-8fbf-83a4f0b66ded_1",
-      "b995d614-1ca5-4a0b-8fbf-83a4f0b66ded_2"
+      "cloudflare-outage-february-20-2026-000",
+      "cloudflare-outage-february-20-2026-001",
+      "cloudflare-outage-february-20-2026-003",
+      "cloudflare-outage-february-20-2026-005",
+      "cloudflare-outage-february-20-2026-006",
+      "cloudflare-outage-february-20-2026-007",
+      "cloudflare-outage-february-20-2026-008",
+      "cloudflare-outage-february-20-2026-013",
+      "cloudflare-outage-february-20-2026-014",
+      "cloudflare-outage-february-20-2026-015"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -923,9 +992,10 @@
     "source_title": "Cloudflare outage on February 20, 2026",
     "source_url": "https://blog.cloudflare.com/cloudflare-outage-february-20-2026/",
     "relevant_chunk_ids": [
-      "40ea2a67-95f5-49a1-8225-ecf7280649d6_0"
+      "cloudflare-outage-february-20-2026-001"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -935,9 +1005,10 @@
     "source_title": "Cloudflare outage on February 20, 2026",
     "source_url": "https://blog.cloudflare.com/cloudflare-outage-february-20-2026/",
     "relevant_chunk_ids": [
-      "40ea2a67-95f5-49a1-8225-ecf7280649d6_1"
+      "cloudflare-outage-february-20-2026-002"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -947,9 +1018,10 @@
     "source_title": "Cloudflare outage on February 20, 2026",
     "source_url": "https://blog.cloudflare.com/cloudflare-outage-february-20-2026/",
     "relevant_chunk_ids": [
-      "40ea2a67-95f5-49a1-8225-ecf7280649d6_1"
+      "cloudflare-outage-february-20-2026-002"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -959,16 +1031,13 @@
     "source_title": "When DNSSEC goes wrong: how we responded to the .de TLD outage",
     "source_url": "https://blog.cloudflare.com/de-tld-outage-dnssec/",
     "relevant_chunk_ids": [
-      "d6854bab-38be-4599-9854-30a91b1c6fce_0",
-      "d6854bab-38be-4599-9854-30a91b1c6fce_2",
-      "aed64959-f00c-4956-bea9-40cd1ce171e0_1",
-      "d0bd945c-acbf-447c-ad4d-2e202de89021",
-      "d98f2d07-3176-4850-8edd-3211dc7484b7_0",
-      "d98f2d07-3176-4850-8edd-3211dc7484b7_2",
-      "036a8419-df09-4b24-93d1-a6a62edb0281_1",
-      "feaf7c6e-8318-4e27-9426-4d8cc759e2ec"
+      "de-tld-outage-dnssec-000",
+      "de-tld-outage-dnssec-002",
+      "de-tld-outage-dnssec-009",
+      "de-tld-outage-dnssec-010"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -978,22 +1047,16 @@
     "source_title": "When DNSSEC goes wrong: how we responded to the .de TLD outage",
     "source_url": "https://blog.cloudflare.com/de-tld-outage-dnssec/",
     "relevant_chunk_ids": [
-      "d6854bab-38be-4599-9854-30a91b1c6fce_0",
-      "d6854bab-38be-4599-9854-30a91b1c6fce_1",
-      "d6854bab-38be-4599-9854-30a91b1c6fce_2",
-      "d6854bab-38be-4599-9854-30a91b1c6fce_3",
-      "d6854bab-38be-4599-9854-30a91b1c6fce_4",
-      "896f0ec9-d962-4e72-ba22-dc19dcc7a4a2",
-      "fecaeb7f-faf7-48a8-9b19-387a2b4774bd_0",
-      "d98f2d07-3176-4850-8edd-3211dc7484b7_0",
-      "d98f2d07-3176-4850-8edd-3211dc7484b7_1",
-      "d98f2d07-3176-4850-8edd-3211dc7484b7_2",
-      "d98f2d07-3176-4850-8edd-3211dc7484b7_3",
-      "d98f2d07-3176-4850-8edd-3211dc7484b7_4",
-      "7bc9123a-f7d7-4b9a-b7f8-42225b3ab474",
-      "63831683-7ac4-4e25-aefa-b90bf0de9319_0"
+      "de-tld-outage-dnssec-000",
+      "de-tld-outage-dnssec-001",
+      "de-tld-outage-dnssec-002",
+      "de-tld-outage-dnssec-003",
+      "de-tld-outage-dnssec-004",
+      "de-tld-outage-dnssec-005",
+      "de-tld-outage-dnssec-006"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1003,10 +1066,10 @@
     "source_title": "When DNSSEC goes wrong: how we responded to the .de TLD outage",
     "source_url": "https://blog.cloudflare.com/de-tld-outage-dnssec/",
     "relevant_chunk_ids": [
-      "d6854bab-38be-4599-9854-30a91b1c6fce_3",
-      "d98f2d07-3176-4850-8edd-3211dc7484b7_3"
+      "de-tld-outage-dnssec-003"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1016,10 +1079,10 @@
     "source_title": "When DNSSEC goes wrong: how we responded to the .de TLD outage",
     "source_url": "https://blog.cloudflare.com/de-tld-outage-dnssec/",
     "relevant_chunk_ids": [
-      "d6854bab-38be-4599-9854-30a91b1c6fce_4",
-      "d98f2d07-3176-4850-8edd-3211dc7484b7_4"
+      "de-tld-outage-dnssec-004"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1029,10 +1092,10 @@
     "source_title": "When DNSSEC goes wrong: how we responded to the .de TLD outage",
     "source_url": "https://blog.cloudflare.com/de-tld-outage-dnssec/",
     "relevant_chunk_ids": [
-      "d6854bab-38be-4599-9854-30a91b1c6fce_3",
-      "d98f2d07-3176-4850-8edd-3211dc7484b7_3"
+      "de-tld-outage-dnssec-003"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1042,10 +1105,10 @@
     "source_title": "When DNSSEC goes wrong: how we responded to the .de TLD outage",
     "source_url": "https://blog.cloudflare.com/de-tld-outage-dnssec/",
     "relevant_chunk_ids": [
-      "d6854bab-38be-4599-9854-30a91b1c6fce_0",
-      "d98f2d07-3176-4850-8edd-3211dc7484b7_0"
+      "de-tld-outage-dnssec-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1055,10 +1118,11 @@
     "source_title": "Shutdowns, power outages, and conflict: a review of Q1 2026 Internet disruptions",
     "source_url": "https://blog.cloudflare.com/q1-2026-internet-disruption-summary/",
     "relevant_chunk_ids": [
-      "ab74c1b8-9d58-4baf-aab5-f261c717fd5e",
-      "b9107385-74e1-403f-9633-3bc8a4df6857"
+      "q1-2026-internet-disruption-summary-000",
+      "q1-2026-internet-disruption-summary-014"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1068,9 +1132,10 @@
     "source_title": "Shutdowns, power outages, and conflict: a review of Q1 2026 Internet disruptions",
     "source_url": "https://blog.cloudflare.com/q1-2026-internet-disruption-summary/",
     "relevant_chunk_ids": [
-      "17e42fc4-aabf-4717-9c1c-5b5bb3ae975b_3"
+      "q1-2026-internet-disruption-summary-004"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1080,9 +1145,10 @@
     "source_title": "Shutdowns, power outages, and conflict: a review of Q1 2026 Internet disruptions",
     "source_url": "https://blog.cloudflare.com/q1-2026-internet-disruption-summary/",
     "relevant_chunk_ids": [
-      "17e42fc4-aabf-4717-9c1c-5b5bb3ae975b_3"
+      "q1-2026-internet-disruption-summary-004"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1092,9 +1158,10 @@
     "source_title": "Shutdowns, power outages, and conflict: a review of Q1 2026 Internet disruptions",
     "source_url": "https://blog.cloudflare.com/q1-2026-internet-disruption-summary/",
     "relevant_chunk_ids": [
-      "17e42fc4-aabf-4717-9c1c-5b5bb3ae975b_0"
+      "q1-2026-internet-disruption-summary-001"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1104,9 +1171,10 @@
     "source_title": "Shutdowns, power outages, and conflict: a review of Q1 2026 Internet disruptions",
     "source_url": "https://blog.cloudflare.com/q1-2026-internet-disruption-summary/",
     "relevant_chunk_ids": [
-      "17e42fc4-aabf-4717-9c1c-5b5bb3ae975b_1"
+      "q1-2026-internet-disruption-summary-002"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1116,9 +1184,10 @@
     "source_title": "Shutdowns, power outages, and conflict: a review of Q1 2026 Internet disruptions",
     "source_url": "https://blog.cloudflare.com/q1-2026-internet-disruption-summary/",
     "relevant_chunk_ids": [
-      "17e42fc4-aabf-4717-9c1c-5b5bb3ae975b_2"
+      "q1-2026-internet-disruption-summary-003"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1128,9 +1197,10 @@
     "source_title": "Cable cuts, storms, and DNS: a look at Internet disruptions in Q4 2025",
     "source_url": "https://blog.cloudflare.com/q4-2025-internet-disruption-summary/",
     "relevant_chunk_ids": [
-      "48ce07c4-f50d-4711-9690-107e7a67e946_2"
+      "q4-2025-internet-disruption-summary-014"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1140,9 +1210,10 @@
     "source_title": "Cable cuts, storms, and DNS: a look at Internet disruptions in Q4 2025",
     "source_url": "https://blog.cloudflare.com/q4-2025-internet-disruption-summary/",
     "relevant_chunk_ids": [
-      "48ce07c4-f50d-4711-9690-107e7a67e946_2"
+      "q4-2025-internet-disruption-summary-014"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1152,9 +1223,10 @@
     "source_title": "Cable cuts, storms, and DNS: a look at Internet disruptions in Q4 2025",
     "source_url": "https://blog.cloudflare.com/q4-2025-internet-disruption-summary/",
     "relevant_chunk_ids": [
-      "48ce07c4-f50d-4711-9690-107e7a67e946_2"
+      "q4-2025-internet-disruption-summary-014"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1164,9 +1236,10 @@
     "source_title": "Cable cuts, storms, and DNS: a look at Internet disruptions in Q4 2025",
     "source_url": "https://blog.cloudflare.com/q4-2025-internet-disruption-summary/",
     "relevant_chunk_ids": [
-      "42a861be-38b5-4c61-b94d-6d9a08826a33_0"
+      "q4-2025-internet-disruption-summary-004"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1176,10 +1249,11 @@
     "source_title": "Cable cuts, storms, and DNS: a look at Internet disruptions in Q4 2025",
     "source_url": "https://blog.cloudflare.com/q4-2025-internet-disruption-summary/",
     "relevant_chunk_ids": [
-      "48ce07c4-f50d-4711-9690-107e7a67e946_0",
-      "48ce07c4-f50d-4711-9690-107e7a67e946_1"
+      "q4-2025-internet-disruption-summary-012",
+      "q4-2025-internet-disruption-summary-013"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1189,9 +1263,10 @@
     "source_title": "Cable cuts, storms, and DNS: a look at Internet disruptions in Q4 2025",
     "source_url": "https://blog.cloudflare.com/q4-2025-internet-disruption-summary/",
     "relevant_chunk_ids": [
-      "42a861be-38b5-4c61-b94d-6d9a08826a33_3"
+      "q4-2025-internet-disruption-summary-007"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1201,11 +1276,12 @@
     "source_title": "Enforcing the First AS in BGP AS PATHs",
     "source_url": "https://blog.cloudflare.com/enforce-first-as-bgp/",
     "relevant_chunk_ids": [
-      "ed3014eb-43ca-4428-a6e0-8a6575d161c9",
-      "a163a5e4-f669-49b7-a80b-5e22514dbb17_0",
-      "a163a5e4-f669-49b7-a80b-5e22514dbb17_1"
+      "enforce-first-as-bgp-000",
+      "enforce-first-as-bgp-001",
+      "enforce-first-as-bgp-002"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1215,12 +1291,13 @@
     "source_title": "Enforcing the First AS in BGP AS PATHs",
     "source_url": "https://blog.cloudflare.com/enforce-first-as-bgp/",
     "relevant_chunk_ids": [
-      "b5f7beb8-dac5-41a1-b6eb-ba316334609f_1",
-      "b5f7beb8-dac5-41a1-b6eb-ba316334609f_2",
-      "0f609d7c-a2b7-4c73-ba80-c1b1cac360b5_2",
-      "4c0a15c3-e666-4f7a-8ba7-b4f3eb0fce96"
+      "enforce-first-as-bgp-005",
+      "enforce-first-as-bgp-006",
+      "enforce-first-as-bgp-009",
+      "enforce-first-as-bgp-011"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1230,9 +1307,10 @@
     "source_title": "Enforcing the First AS in BGP AS PATHs",
     "source_url": "https://blog.cloudflare.com/enforce-first-as-bgp/",
     "relevant_chunk_ids": [
-      "a163a5e4-f669-49b7-a80b-5e22514dbb17_0"
+      "enforce-first-as-bgp-001"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1242,9 +1320,10 @@
     "source_title": "Enforcing the First AS in BGP AS PATHs",
     "source_url": "https://blog.cloudflare.com/enforce-first-as-bgp/",
     "relevant_chunk_ids": [
-      "ed3014eb-43ca-4428-a6e0-8a6575d161c9"
+      "enforce-first-as-bgp-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1254,9 +1333,10 @@
     "source_title": "Enforcing the First AS in BGP AS PATHs",
     "source_url": "https://blog.cloudflare.com/enforce-first-as-bgp/",
     "relevant_chunk_ids": [
-      "0f609d7c-a2b7-4c73-ba80-c1b1cac360b5_2"
+      "enforce-first-as-bgp-009"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1266,9 +1346,10 @@
     "source_title": "Enforcing the First AS in BGP AS PATHs",
     "source_url": "https://blog.cloudflare.com/enforce-first-as-bgp/",
     "relevant_chunk_ids": [
-      "a163a5e4-f669-49b7-a80b-5e22514dbb17_1"
+      "enforce-first-as-bgp-002"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1278,11 +1359,12 @@
     "source_title": "Route public traffic to private applications with Cloudflare",
     "source_url": "https://blog.cloudflare.com/private-origins-dns-routing/",
     "relevant_chunk_ids": [
-      "fd33685c-3e42-4f46-a444-83b17111e740_0",
-      "ea3bd760-357f-4270-81e5-7efce95f7f42_1",
-      "ea3bd760-357f-4270-81e5-7efce95f7f42_2"
+      "private-origins-dns-routing-000",
+      "private-origins-dns-routing-003",
+      "private-origins-dns-routing-004"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1292,9 +1374,10 @@
     "source_title": "Route public traffic to private applications with Cloudflare",
     "source_url": "https://blog.cloudflare.com/private-origins-dns-routing/",
     "relevant_chunk_ids": [
-      "ea3bd760-357f-4270-81e5-7efce95f7f42_0"
+      "private-origins-dns-routing-002"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1304,9 +1387,10 @@
     "source_title": "Route public traffic to private applications with Cloudflare",
     "source_url": "https://blog.cloudflare.com/private-origins-dns-routing/",
     "relevant_chunk_ids": [
-      "ea3bd760-357f-4270-81e5-7efce95f7f42_2"
+      "private-origins-dns-routing-004"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1316,12 +1400,13 @@
     "source_title": "Route public traffic to private applications with Cloudflare",
     "source_url": "https://blog.cloudflare.com/private-origins-dns-routing/",
     "relevant_chunk_ids": [
-      "ea3bd760-357f-4270-81e5-7efce95f7f42_0",
-      "ea3bd760-357f-4270-81e5-7efce95f7f42_1",
-      "ea3bd760-357f-4270-81e5-7efce95f7f42_3",
-      "152c889d-3206-4d50-860f-b2cc155e36ae_1"
+      "private-origins-dns-routing-002",
+      "private-origins-dns-routing-003",
+      "private-origins-dns-routing-005",
+      "private-origins-dns-routing-007"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1331,10 +1416,11 @@
     "source_title": "Route public traffic to private applications with Cloudflare",
     "source_url": "https://blog.cloudflare.com/private-origins-dns-routing/",
     "relevant_chunk_ids": [
-      "fd33685c-3e42-4f46-a444-83b17111e740_0",
-      "fd33685c-3e42-4f46-a444-83b17111e740_1"
+      "private-origins-dns-routing-000",
+      "private-origins-dns-routing-001"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1344,9 +1430,10 @@
     "source_title": "Route public traffic to private applications with Cloudflare",
     "source_url": "https://blog.cloudflare.com/private-origins-dns-routing/",
     "relevant_chunk_ids": [
-      "ea3bd760-357f-4270-81e5-7efce95f7f42_2"
+      "private-origins-dns-routing-004"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1356,9 +1443,10 @@
     "source_title": "500 Tbps of capacity: 16 years of scaling our global network",
     "source_url": "https://blog.cloudflare.com/500-tbps-of-capacity/",
     "relevant_chunk_ids": [
-      "26ee236e-891d-4d64-8352-62660afdd7fe"
+      "500-tbps-of-capacity-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1368,9 +1456,10 @@
     "source_title": "500 Tbps of capacity: 16 years of scaling our global network",
     "source_url": "https://blog.cloudflare.com/500-tbps-of-capacity/",
     "relevant_chunk_ids": [
-      "e97d72e9-7080-4423-bd5e-967049c29470"
+      "500-tbps-of-capacity-001"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1380,10 +1469,11 @@
     "source_title": "500 Tbps of capacity: 16 years of scaling our global network",
     "source_url": "https://blog.cloudflare.com/500-tbps-of-capacity/",
     "relevant_chunk_ids": [
-      "8136dae8-72c4-4c9e-9252-00545f1260b8",
-      "567f876a-2262-4e27-81b2-a6ae9d8f92ba_1"
+      "500-tbps-of-capacity-002",
+      "500-tbps-of-capacity-004"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1393,10 +1483,11 @@
     "source_title": "500 Tbps of capacity: 16 years of scaling our global network",
     "source_url": "https://blog.cloudflare.com/500-tbps-of-capacity/",
     "relevant_chunk_ids": [
-      "26ee236e-891d-4d64-8352-62660afdd7fe",
-      "a79d38ce-4e45-41ee-ba3b-88a30f137d0e"
+      "500-tbps-of-capacity-000",
+      "500-tbps-of-capacity-007"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1406,10 +1497,11 @@
     "source_title": "500 Tbps of capacity: 16 years of scaling our global network",
     "source_url": "https://blog.cloudflare.com/500-tbps-of-capacity/",
     "relevant_chunk_ids": [
-      "567f876a-2262-4e27-81b2-a6ae9d8f92ba_0",
-      "567f876a-2262-4e27-81b2-a6ae9d8f92ba_1"
+      "500-tbps-of-capacity-003",
+      "500-tbps-of-capacity-004"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1419,9 +1511,10 @@
     "source_title": "500 Tbps of capacity: 16 years of scaling our global network",
     "source_url": "https://blog.cloudflare.com/500-tbps-of-capacity/",
     "relevant_chunk_ids": [
-      "567f876a-2262-4e27-81b2-a6ae9d8f92ba_0"
+      "500-tbps-of-capacity-003"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1431,9 +1524,10 @@
     "source_title": "Content Independence Day, one year on- building the business model for the agentic Internet",
     "source_url": "https://blog.cloudflare.com/agentic-internet-bot-report/",
     "relevant_chunk_ids": [
-      "3c477b6b-c2d7-4b0c-b2de-404fee74566c"
+      "agentic-internet-bot-report-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1443,9 +1537,10 @@
     "source_title": "Content Independence Day, one year on- building the business model for the agentic Internet",
     "source_url": "https://blog.cloudflare.com/agentic-internet-bot-report/",
     "relevant_chunk_ids": [
-      "07b4cbba-099a-49f9-ab5a-a3b1dcf2bc6b"
+      "agentic-internet-bot-report-002"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1455,9 +1550,10 @@
     "source_title": "Content Independence Day, one year on- building the business model for the agentic Internet",
     "source_url": "https://blog.cloudflare.com/agentic-internet-bot-report/",
     "relevant_chunk_ids": [
-      "a6297eca-f4d1-4842-9617-5ec3eb5ebe7c"
+      "agentic-internet-bot-report-004"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1467,9 +1563,10 @@
     "source_title": "Content Independence Day, one year on- building the business model for the agentic Internet",
     "source_url": "https://blog.cloudflare.com/agentic-internet-bot-report/",
     "relevant_chunk_ids": [
-      "19208a3d-beae-4f58-ab0e-a79ba5b03b6e"
+      "agentic-internet-bot-report-003"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1479,9 +1576,10 @@
     "source_title": "Content Independence Day, one year on- building the business model for the agentic Internet",
     "source_url": "https://blog.cloudflare.com/agentic-internet-bot-report/",
     "relevant_chunk_ids": [
-      "19208a3d-beae-4f58-ab0e-a79ba5b03b6e"
+      "agentic-internet-bot-report-003"
     ],
     "reviewed": true,
+    "origin": "hand_written",
     "expected_behavior": "should_answer"
   },
   {
@@ -1491,9 +1589,2719 @@
     "source_title": "Content Independence Day, one year on- building the business model for the agentic Internet",
     "source_url": "https://blog.cloudflare.com/agentic-internet-bot-report/",
     "relevant_chunk_ids": [
-      "3c477b6b-c2d7-4b0c-b2de-404fee74566c"
+      "agentic-internet-bot-report-000"
     ],
     "reviewed": true,
+    "origin": "hand_written",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What specific action caused the primary DNS database to be deleted during the February 24, 2012 DNS update incident?",
+    "ground_truth_answer": "During diagnosis of a minor issue, the primary DNS database was deleted.",
+    "source_doc_id": "post-mortem-the-ugly-the-bad-the-good",
+    "source_title": "Post Mortem: The Ugly, the Bad & the Good",
+    "source_url": "https://blog.cloudflare.com/post-mortem-the-ugly-the-bad-the-good/",
+    "relevant_chunk_ids": [
+      "post-mortem-the-ugly-the-bad-the-good-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many data centers continued to return bad DNS results until about 8:10\u202fGMT in the February 24, 2012 outage?",
+    "ground_truth_answer": "Two data centers.",
+    "source_doc_id": "post-mortem-the-ugly-the-bad-the-good",
+    "source_title": "Post Mortem: The Ugly, the Bad & the Good",
+    "source_url": "https://blog.cloudflare.com/post-mortem-the-ugly-the-bad-the-good/",
+    "relevant_chunk_ids": [
+      "post-mortem-the-ugly-the-bad-the-good-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did it take Cloudflare to recognize the issue, retrieve the backup, and push it to production after the February 24, 2012 DNS outage began?",
+    "ground_truth_answer": "About 5 minutes.",
+    "source_doc_id": "post-mortem-the-ugly-the-bad-the-good",
+    "source_title": "Post Mortem: The Ugly, the Bad & the Good",
+    "source_url": "https://blog.cloudflare.com/post-mortem-the-ugly-the-bad-the-good/",
+    "relevant_chunk_ids": [
+      "post-mortem-the-ugly-the-bad-the-good-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what time (GMT) did the May 2, 2012 Cloudflare outage begin?",
+    "ground_truth_answer": "20:19 (GMT)",
+    "source_doc_id": "todays-outage-post-mortem",
+    "source_title": "Today's Outage Post Mortem",
+    "source_url": "https://blog.cloudflare.com/todays-outage-post-mortem/",
+    "relevant_chunk_ids": [
+      "todays-outage-post-mortem-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What routing mistake caused the May 2, 2012 Cloudflare outage?",
+    "ground_truth_answer": "Outbound routes were entered into the inbound interface, causing the Hong Kong router to announce all Cloudflare IP space.",
+    "source_doc_id": "todays-outage-post-mortem",
+    "source_title": "Today's Outage Post Mortem",
+    "source_url": "https://blog.cloudflare.com/todays-outage-post-mortem/",
+    "relevant_chunk_ids": [
+      "todays-outage-post-mortem-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the maximum duration of downtime during the May 2, 2012 Cloudflare outage?",
+    "ground_truth_answer": "Approximately 15 minutes",
+    "source_doc_id": "todays-outage-post-mortem",
+    "source_title": "Today's Outage Post Mortem",
+    "source_url": "https://blog.cloudflare.com/todays-outage-post-mortem/",
+    "relevant_chunk_ids": [
+      "todays-outage-post-mortem-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many characters long was the password on the personal Gmail account that was compromised during the mid\u2011May attack on CloudFlare\u2019s email system?",
+    "ground_truth_answer": "20+ characters long",
+    "source_doc_id": "post-mortem-todays-attack-apparent-google-app",
+    "source_title": "Post Mortem: Today's Attack; Apparent Google Apps/Gmail Vulnerability; and How to Protect Yourself",
+    "source_url": "https://blog.cloudflare.com/post-mortem-todays-attack-apparent-google-app/",
+    "relevant_chunk_ids": [
+      "post-mortem-todays-attack-apparent-google-app-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What phone number did the hacker have the AT&T voicemail box redirected to during the June\u202f1,\u202f2012 attack on CloudFlare\u2019s Google Apps account?",
+    "ground_truth_answer": "(347) 291-1346",
+    "source_doc_id": "post-mortem-todays-attack-apparent-google-app",
+    "source_title": "Post Mortem: Today's Attack; Apparent Google Apps/Gmail Vulnerability; and How to Protect Yourself",
+    "source_url": "https://blog.cloudflare.com/post-mortem-todays-attack-apparent-google-app/",
+    "relevant_chunk_ids": [
+      "post-mortem-todays-attack-apparent-google-app-007"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what time did the network interruption begin during the September 16, 2012 \"Post Mortem: What Yesterday's Network Outage Looked Like\" incident?",
+    "ground_truth_answer": "around 16:36 GMT",
+    "source_doc_id": "post-mortem-what-todays-network-outage-looked",
+    "source_title": "Post Mortem: What Yesterday's Network Outage Looked Like",
+    "source_url": "https://blog.cloudflare.com/post-mortem-what-todays-network-outage-looked/",
+    "relevant_chunk_ids": [
+      "post-mortem-what-todays-network-outage-looked-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the peak traffic volume of the DDoS attack that occurred during the September 16, 2012 \"Post Mortem: What Yesterday's Network Outage Looked Like\" incident?",
+    "ground_truth_answer": "over 65 Gbps",
+    "source_doc_id": "post-mortem-what-todays-network-outage-looked",
+    "source_title": "Post Mortem: What Yesterday's Network Outage Looked Like",
+    "source_url": "https://blog.cloudflare.com/post-mortem-what-todays-network-outage-looked/",
+    "relevant_chunk_ids": [
+      "post-mortem-what-todays-network-outage-looked-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What specific operational mistake caused the widespread outage in Europe during the September 16, 2012 \"Post Mortem: What Yesterday's Network Outage Looked Like\" incident?",
+    "ground_truth_answer": "misapplying a network rate limit intended for one customer to many customers",
+    "source_doc_id": "post-mortem-what-todays-network-outage-looked",
+    "source_title": "Post Mortem: What Yesterday's Network Outage Looked Like",
+    "source_url": "https://blog.cloudflare.com/post-mortem-what-todays-network-outage-looked/",
+    "relevant_chunk_ids": [
+      "post-mortem-what-todays-network-outage-looked-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "During the March 3, 2013 \"Today's Outage\" incident, what packet\u2011length range was specified in the Flowspec rule that caused the router crashes?",
+    "ground_truth_answer": "99,971 to 99,985 bytes",
+    "source_doc_id": "todays-outage-post-mortem-82515",
+    "source_title": "Today's Outage Post Mortem",
+    "source_url": "https://blog.cloudflare.com/todays-outage-post-mortem-82515/",
+    "relevant_chunk_ids": [
+      "todays-outage-post-mortem-82515-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many CloudFlare data centers and in how many countries were impacted by the March 3, 2013 outage described in \"Today's Outage Post Mortem\"?",
+    "ground_truth_answer": "23 data centers across 14 countries",
+    "source_doc_id": "todays-outage-post-mortem-82515",
+    "source_title": "Today's Outage Post Mortem",
+    "source_url": "https://blog.cloudflare.com/todays-outage-post-mortem-82515/",
+    "relevant_chunk_ids": [
+      "todays-outage-post-mortem-82515-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time were all CloudFlare services fully restored after the March 3, 2013 outage detailed in \"Today's Outage Post Mortem\"?",
+    "ground_truth_answer": "By 10:49 UTC",
+    "source_doc_id": "todays-outage-post-mortem-82515",
+    "source_title": "Today's Outage Post Mortem",
+    "source_url": "https://blog.cloudflare.com/todays-outage-post-mortem-82515/",
+    "relevant_chunk_ids": [
+      "todays-outage-post-mortem-82515-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what time UTC did the \"Today's Network Issue\" incident on 2013-05-31 start?",
+    "ground_truth_answer": "16:13 UTC",
+    "source_doc_id": "todays-network-issue",
+    "source_title": "Today's Network Issue",
+    "source_url": "https://blog.cloudflare.com/todays-network-issue/",
+    "relevant_chunk_ids": [
+      "todays-network-issue-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "During the \"Today's Network Issue\" incident on 2013-05-31, what percentage of connections were impacted and for how long?",
+    "ground_truth_answer": "Around 10% for about 20 minutes",
+    "source_doc_id": "todays-network-issue",
+    "source_title": "Today's Network Issue",
+    "source_url": "https://blog.cloudflare.com/todays-network-issue/",
+    "relevant_chunk_ids": [
+      "todays-network-issue-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What routing change caused the \"Today's Network Issue\" incident on 2013-05-31?",
+    "ground_truth_answer": "Level3 switched a route from between Global Crossing and GTT/nLayer to between Level3 and GTT/nLayer",
+    "source_doc_id": "todays-network-issue",
+    "source_title": "Today's Network Issue",
+    "source_url": "https://blog.cloudflare.com/todays-network-issue/",
+    "relevant_chunk_ids": [
+      "todays-network-issue-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what time and on what date did the CNAME to Dyn DNS outage occur?",
+    "ground_truth_answer": "Shortly after 21:00\u202fUTC on 6\u202fJuly\u202f2015",
+    "source_doc_id": "the-internet-is-a-cooperative-system-dns-outage-of-6-july-2015",
+    "source_title": "The Internet is a cooperative system: CNAME to Dyn DNS outage of 6 July 2015",
+    "source_url": "https://blog.cloudflare.com/the-internet-is-a-cooperative-system-dns-outage-of-6-july-2015/",
+    "relevant_chunk_ids": [
+      "the-internet-is-a-cooperative-system-dns-outage-of-6-july-2015-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What error code indicated DNS resolution errors during the 6\u202fJuly\u202f2015 outage?",
+    "ground_truth_answer": "1001 errors",
+    "source_doc_id": "the-internet-is-a-cooperative-system-dns-outage-of-6-july-2015",
+    "source_title": "The Internet is a cooperative system: CNAME to Dyn DNS outage of 6 July 2015",
+    "source_url": "https://blog.cloudflare.com/the-internet-is-a-cooperative-system-dns-outage-of-6-july-2015/",
+    "relevant_chunk_ids": [
+      "the-internet-is-a-cooperative-system-dns-outage-of-6-july-2015-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Which DNS provider\u2019s configuration issues were identified as the root cause of the 6\u202fJuly\u202f2015 outage?",
+    "ground_truth_answer": "Dyn",
+    "source_doc_id": "the-internet-is-a-cooperative-system-dns-outage-of-6-july-2015",
+    "source_title": "The Internet is a cooperative system: CNAME to Dyn DNS outage of 6 July 2015",
+    "source_url": "https://blog.cloudflare.com/the-internet-is-a-cooperative-system-dns-outage-of-6-july-2015/",
+    "relevant_chunk_ids": [
+      "the-internet-is-a-cooperative-system-dns-outage-of-6-july-2015-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time did Cloudflare first detect packet loss on the June 17, 2016 incident involving Telia Carrier?",
+    "ground_truth_answer": "08:32 UTC",
+    "source_doc_id": "a-post-mortem-on-this-mornings-incident",
+    "source_title": "A Post Mortem on this Morning's Incident",
+    "source_url": "https://blog.cloudflare.com/a-post-mortem-on-this-mornings-incident/",
+    "relevant_chunk_ids": [
+      "a-post-mortem-on-this-mornings-incident-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time did Cloudflare take its ports down with Telia during the June 20, 2016 incident?",
+    "ground_truth_answer": "12:30 UTC",
+    "source_doc_id": "a-post-mortem-on-this-mornings-incident",
+    "source_title": "A Post Mortem on this Morning's Incident",
+    "source_url": "https://blog.cloudflare.com/a-post-mortem-on-this-mornings-incident/",
+    "relevant_chunk_ids": [
+      "a-post-mortem-on-this-mornings-incident-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Which HTTP error code spiked during the June 20, 2016 incident?",
+    "ground_truth_answer": "522",
+    "source_doc_id": "a-post-mortem-on-this-mornings-incident",
+    "source_title": "A Post Mortem on this Morning's Incident",
+    "source_url": "https://blog.cloudflare.com/a-post-mortem-on-this-mornings-incident/",
+    "relevant_chunk_ids": [
+      "a-post-mortem-on-this-mornings-incident-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many total times was the Cloudbleed bug triggered between its introduction on 22 September 2016 and the patch on 18 February 2017?",
+    "ground_truth_answer": "1,242,071 times",
+    "source_doc_id": "quantifying-the-impact-of-cloudbleed",
+    "source_title": "Quantifying the Impact of \"Cloudbleed\"",
+    "source_url": "https://blog.cloudflare.com/quantifying-the-impact-of-cloudbleed/",
+    "relevant_chunk_ids": [
+      "quantifying-the-impact-of-cloudbleed-004"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "On what date did Cloudflare expand the new parser's execution circumstances, increasing vulnerable sites from fewer than 180 to 6,457 for the Cloudbleed bug?",
+    "ground_truth_answer": "13 February 2017",
+    "source_doc_id": "quantifying-the-impact-of-cloudbleed",
+    "source_title": "Quantifying the Impact of \"Cloudbleed\"",
+    "source_url": "https://blog.cloudflare.com/quantifying-the-impact-of-cloudbleed/",
+    "relevant_chunk_ids": [
+      "quantifying-the-impact-of-cloudbleed-004"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many IP addresses were found to have hit a single vulnerable page more than 1,000 times during the 8\u202fFebruary\u202f2017\u202f\u2013\u202f18\u202fFebruary\u202f2017 log sample for Cloudbleed?",
+    "ground_truth_answer": "7 IP addresses",
+    "source_doc_id": "quantifying-the-impact-of-cloudbleed",
+    "source_title": "Quantifying the Impact of \"Cloudbleed\"",
+    "source_url": "https://blog.cloudflare.com/quantifying-the-impact-of-cloudbleed/",
+    "relevant_chunk_ids": [
+      "quantifying-the-impact-of-cloudbleed-010"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the cause of the May 31, 2018 1.1.1.1 resolver outage?",
+    "ground_truth_answer": "Missing manual exception for the 1.1.1.0/24 and 1.0.0.0/24 ranges during Provision API integration.",
+    "source_doc_id": "today-we-mitigated-1-1-1-1",
+    "source_title": "Today we mitigated 1.1.1.1",
+    "source_url": "https://blog.cloudflare.com/today-we-mitigated-1-1-1-1/",
+    "relevant_chunk_ids": [
+      "today-we-mitigated-1-1-1-1-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did the 1.1.1.1 DNS resolver outage last on May 31, 2018?",
+    "ground_truth_answer": "17 minutes",
+    "source_doc_id": "today-we-mitigated-1-1-1-1",
+    "source_title": "Today we mitigated 1.1.1.1",
+    "source_url": "https://blog.cloudflare.com/today-we-mitigated-1-1-1-1/",
+    "relevant_chunk_ids": [
+      "today-we-mitigated-1-1-1-1-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "During what UTC time window was the 1.1.1.1 DNS resolver inaccessible due to the May 31, 2018 incident?",
+    "ground_truth_answer": "Between 17:58 and 18:13 UTC on May 31, 2018",
+    "source_doc_id": "today-we-mitigated-1-1-1-1",
+    "source_title": "Today we mitigated 1.1.1.1",
+    "source_url": "https://blog.cloudflare.com/today-we-mitigated-1-1-1-1/",
+    "relevant_chunk_ids": [
+      "today-we-mitigated-1-1-1-1-004"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many distinct routes were identified as leaked via Verizon in the June 24, 2019 \"Verizon and a BGP Optimizer Knocked Large Parts of the Internet Offline Monday\" incident affecting Cloudflare?",
+    "ground_truth_answer": "101 routes",
+    "source_doc_id": "the-deep-dive-into-how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-in",
+    "source_title": "The deep-dive into how Verizon and a BGP Optimizer Knocked Large Parts of the Internet Offline Monday",
+    "source_url": "https://blog.cloudflare.com/the-deep-dive-into-how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-internet-offline-monday/",
+    "relevant_chunk_ids": [
+      "the-deep-dive-into-how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-in-005"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What were the UTC start and end times of the route leak that began on June 24, 2019 in the \"Verizon and a BGP Optimizer Knocked Large Parts of the Internet Offline Monday\" incident?",
+    "ground_truth_answer": "Started at 10:34:25 UTC and ended at 12:38:54 UTC",
+    "source_doc_id": "the-deep-dive-into-how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-in",
+    "source_title": "The deep-dive into how Verizon and a BGP Optimizer Knocked Large Parts of the Internet Offline Monday",
+    "source_url": "https://blog.cloudflare.com/the-deep-dive-into-how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-internet-offline-monday/",
+    "relevant_chunk_ids": [
+      "the-deep-dive-into-how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-in-010"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many ASNs did Andree Toonk report as being affected by the June 24, 2019 \"Verizon and a BGP Optimizer Knocked Large Parts of the Internet Offline Monday\" route leak?",
+    "ground_truth_answer": "about 2,400 ASNs",
+    "source_doc_id": "the-deep-dive-into-how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-in",
+    "source_title": "The deep-dive into how Verizon and a BGP Optimizer Knocked Large Parts of the Internet Offline Monday",
+    "source_url": "https://blog.cloudflare.com/the-deep-dive-into-how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-internet-offline-monday/",
+    "relevant_chunk_ids": [
+      "the-deep-dive-into-how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-in-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What specific component caused the July 2, 2019 Cloudflare outage caused by bad software deploy?",
+    "ground_truth_answer": "A misconfigured rule within the Cloudflare Web Application Firewall (WAF) Managed rules.",
+    "source_doc_id": "cloudflare-outage",
+    "source_title": "Cloudflare outage caused by bad software deploy (updated)",
+    "source_url": "https://blog.cloudflare.com/cloudflare-outage/",
+    "relevant_chunk_ids": [
+      "cloudflare-outage-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "During the July 2, 2019 Cloudflare outage caused by bad software deploy, by how much did traffic drop at its worst?",
+    "ground_truth_answer": "Traffic dropped by 82% at its worst.",
+    "source_doc_id": "cloudflare-outage",
+    "source_title": "Cloudflare outage caused by bad software deploy (updated)",
+    "source_url": "https://blog.cloudflare.com/cloudflare-outage/",
+    "relevant_chunk_ids": [
+      "cloudflare-outage-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time were the WAF Managed Rulesets re-enabled after the July 2, 2019 Cloudflare outage caused by bad software deploy?",
+    "ground_truth_answer": "1452 UTC.",
+    "source_doc_id": "cloudflare-outage",
+    "source_title": "Cloudflare outage caused by bad software deploy (updated)",
+    "source_url": "https://blog.cloudflare.com/cloudflare-outage/",
+    "relevant_chunk_ids": [
+      "cloudflare-outage-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did the Cloudflare service outage on July 2, 2019 last?",
+    "ground_truth_answer": "27 minutes",
+    "source_doc_id": "details-of-the-cloudflare-outage-on-july-2-2019",
+    "source_title": "Details of the Cloudflare outage on July 2, 2019",
+    "source_url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+    "relevant_chunk_ids": [
+      "details-of-the-cloudflare-outage-on-july-2-2019-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time was the global WAF termination executed during the July 2, 2019 outage?",
+    "ground_truth_answer": "14:07",
+    "source_doc_id": "details-of-the-cloudflare-outage-on-july-2-2019",
+    "source_title": "Details of the Cloudflare outage on July 2, 2019",
+    "source_url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+    "relevant_chunk_ids": [
+      "details-of-the-cloudflare-outage-on-july-2-2019-005"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many WAF Managed Rules change requests were handled in the 60 days preceding the July 2, 2019 outage?",
+    "ground_truth_answer": "476",
+    "source_doc_id": "details-of-the-cloudflare-outage-on-july-2-2019",
+    "source_title": "Details of the Cloudflare outage on July 2, 2019",
+    "source_url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+    "relevant_chunk_ids": [
+      "details-of-the-cloudflare-outage-on-july-2-2019-007"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What configuration error caused the July 17, 2020 Cloudflare backbone outage?",
+    "ground_truth_answer": "A router configuration change in Atlanta that removed the prefix\u2011list condition, causing all BGP routes to be sent to Atlanta.",
+    "source_doc_id": "cloudflare-outage-on-july-17-2020",
+    "source_title": "Cloudflare outage on July 17, 2020",
+    "source_url": "https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/",
+    "relevant_chunk_ids": [
+      "cloudflare-outage-on-july-17-2020-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did the July 17, 2020 Cloudflare backbone outage last?",
+    "ground_truth_answer": "27 minutes",
+    "source_doc_id": "cloudflare-outage-on-july-17-2020",
+    "source_title": "Cloudflare outage on July 17, 2020",
+    "source_url": "https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/",
+    "relevant_chunk_ids": [
+      "cloudflare-outage-on-july-17-2020-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Which data center locations were affected by the July 17, 2020 Cloudflare backbone outage?",
+    "ground_truth_answer": "San Jose, Dallas, Seattle, Los Angeles, Chicago, Washington, DC, Richmond, Newark, Atlanta, London, Amsterdam, Frankfurt, Paris, Stockholm, Moscow, St.\u202fPetersburg, S\u00e3o\u202fPaulo, Curitiba, Porto\u202fAlegre",
+    "source_doc_id": "cloudflare-outage-on-july-17-2020",
+    "source_title": "Cloudflare outage on July 17, 2020",
+    "source_url": "https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/",
+    "relevant_chunk_ids": [
+      "cloudflare-outage-on-july-17-2020-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the likely root cause of the August 30th 2020 CenturyLink/Level(3) outage according to Cloudflare\u2019s analysis?",
+    "ground_truth_answer": "A bad Flowspec rule that blocked BGP communications.",
+    "source_doc_id": "analysis-of-todays-centurylink-level-3-outage",
+    "source_title": "August 30th 2020: Analysis of CenturyLink/Level(3) outage",
+    "source_url": "https://blog.cloudflare.com/analysis-of-todays-centurylink-level-3-outage/",
+    "relevant_chunk_ids": [
+      "analysis-of-todays-centurylink-level-3-outage-006"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "By what percentage did global traffic drop during the August 30th 2020 CenturyLink/Level(3) outage?",
+    "ground_truth_answer": "3.5% drop in global traffic.",
+    "source_doc_id": "analysis-of-todays-centurylink-level-3-outage",
+    "source_title": "August 30th 2020: Analysis of CenturyLink/Level(3) outage",
+    "source_url": "https://blog.cloudflare.com/analysis-of-todays-centurylink-level-3-outage/",
+    "relevant_chunk_ids": [
+      "analysis-of-todays-centurylink-level-3-outage-004"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time did Cloudflare\u2019s Network Operations Center begin taking additional manual mitigation steps for the August 30th 2020 CenturyLink/Level(3) outage?",
+    "ground_truth_answer": "10:09 UTC.",
+    "source_doc_id": "analysis-of-todays-centurylink-level-3-outage",
+    "source_title": "August 30th 2020: Analysis of CenturyLink/Level(3) outage",
+    "source_url": "https://blog.cloudflare.com/analysis-of-todays-centurylink-level-3-outage/",
+    "relevant_chunk_ids": [
+      "analysis-of-todays-centurylink-level-3-outage-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did the Cloudflare API availability incident on 2020-11-02 last?",
+    "ground_truth_answer": "Six hours and 33 minutes",
+    "source_doc_id": "a-byzantine-failure-in-the-real-world",
+    "source_title": "A Byzantine failure in the real world",
+    "source_url": "https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/",
+    "relevant_chunk_ids": [
+      "a-byzantine-failure-in-the-real-world-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time did the partial switch failure occur during the Cloudflare API availability incident on 2020-11-02?",
+    "ground_truth_answer": "14:43 UTC",
+    "source_doc_id": "a-byzantine-failure-in-the-real-world",
+    "source_title": "A Byzantine failure in the real world",
+    "source_url": "https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/",
+    "relevant_chunk_ids": [
+      "a-byzantine-failure-in-the-real-world-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "When was the first database replica rebuilt during the Cloudflare API availability incident on 2020-11-02?",
+    "ground_truth_answer": "21:20 UTC on 2020-11-02",
+    "source_doc_id": "a-byzantine-failure-in-the-real-world",
+    "source_title": "A Byzantine failure in the real world",
+    "source_url": "https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/",
+    "relevant_chunk_ids": [
+      "a-byzantine-failure-in-the-real-world-008"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did the PIPEFAIL incident on December 16, 2021 last?",
+    "ground_truth_answer": "Approximately 30 minutes",
+    "source_doc_id": "pipefail-how-a-missing-shell-option-slowed-cloudflare-down",
+    "source_title": "PIPEFAIL: How a missing shell option slowed Cloudflare down",
+    "source_url": "https://blog.cloudflare.com/pipefail-how-a-missing-shell-option-slowed-cloudflare-down/",
+    "relevant_chunk_ids": [
+      "pipefail-how-a-missing-shell-option-slowed-cloudflare-down-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "During the PIPEFAIL incident on December 16, 2021, at what UTC time was the Kubernetes cron job manually re\u2011run to repopulate the Quicksilver key?",
+    "ground_truth_answer": "20:40 UTC",
+    "source_doc_id": "pipefail-how-a-missing-shell-option-slowed-cloudflare-down",
+    "source_title": "PIPEFAIL: How a missing shell option slowed Cloudflare down",
+    "source_url": "https://blog.cloudflare.com/pipefail-how-a-missing-shell-option-slowed-cloudflare-down/",
+    "relevant_chunk_ids": [
+      "pipefail-how-a-missing-shell-option-slowed-cloudflare-down-004"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What shell option, when not enabled, allowed the pipeline to ignore a non\u2011zero exit code and led to the empty Quicksilver key in the PIPEFAIL incident?",
+    "ground_truth_answer": "pipefail",
+    "source_doc_id": "pipefail-how-a-missing-shell-option-slowed-cloudflare-down",
+    "source_title": "PIPEFAIL: How a missing shell option slowed Cloudflare down",
+    "source_url": "https://blog.cloudflare.com/pipefail-how-a-missing-shell-option-slowed-cloudflare-down/",
+    "relevant_chunk_ids": [
+      "pipefail-how-a-missing-shell-option-slowed-cloudflare-down-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many data centers were affected by the Cloudflare outage on June 21, 2022?",
+    "ground_truth_answer": "19 data centers",
+    "source_doc_id": "cloudflare-outage-on-june-21-2022",
+    "source_title": "Cloudflare outage on June 21, 2022",
+    "source_url": "https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
+    "relevant_chunk_ids": [
+      "cloudflare-outage-on-june-21-2022-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what time was the first data center brought back online during the Cloudflare outage on June 21, 2022?",
+    "ground_truth_answer": "06:58 UTC",
+    "source_doc_id": "cloudflare-outage-on-june-21-2022",
+    "source_title": "Cloudflare outage on June 21, 2022",
+    "source_url": "https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
+    "relevant_chunk_ids": [
+      "cloudflare-outage-on-june-21-2022-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What configuration mistake caused the Cloudflare outage on June 21, 2022?",
+    "ground_truth_answer": "Reordering placed REJECT\u2011THE\u2011REST before site\u2011local terms, causing site\u2011local prefixes to be withdrawn",
+    "source_doc_id": "cloudflare-outage-on-june-21-2022",
+    "source_title": "Cloudflare outage on June 21, 2022",
+    "source_url": "https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
+    "relevant_chunk_ids": [
+      "cloudflare-outage-on-june-21-2022-008"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What percentage of all HTTP requests resulted in status code 530 at the peak of the Partial Cloudflare outage on October 25, 2022 affecting Tiered Cache?",
+    "ground_truth_answer": "Approximately 5% of all HTTP requests.",
+    "source_doc_id": "partial-cloudflare-outage-on-october-25-2022",
+    "source_title": "Partial Cloudflare outage on October 25, 2022",
+    "source_url": "https://blog.cloudflare.com/partial-cloudflare-outage-on-october-25-2022/",
+    "relevant_chunk_ids": [
+      "partial-cloudflare-outage-on-october-25-2022-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "When was the rollback of the faulty CDN release completed in all Tiered Cache Upper Tier data centers during the Partial Cloudflare outage on October 25, 2022?",
+    "ground_truth_answer": "18:04 UTC.",
+    "source_doc_id": "partial-cloudflare-outage-on-october-25-2022",
+    "source_title": "Partial Cloudflare outage on October 25, 2022",
+    "source_url": "https://blog.cloudflare.com/partial-cloudflare-outage-on-october-25-2022/",
+    "relevant_chunk_ids": [
+      "partial-cloudflare-outage-on-october-25-2022-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What code change introduced the problem that caused the Partial Cloudflare outage on October 25, 2022 for Tiered Cache customers?",
+    "ground_truth_answer": "Adding distributed tracing that cleared control headers on every request.",
+    "source_doc_id": "partial-cloudflare-outage-on-october-25-2022",
+    "source_title": "Partial Cloudflare outage on October 25, 2022",
+    "source_url": "https://blog.cloudflare.com/partial-cloudflare-outage-on-october-25-2022/",
+    "relevant_chunk_ids": [
+      "partial-cloudflare-outage-on-october-25-2022-004"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many minutes were Cloudflare services unavailable during the January 24, 2023 incident?",
+    "ground_truth_answer": "121 minutes",
+    "source_doc_id": "cloudflare-incident-on-january-24th-2023",
+    "source_title": "Cloudflare incident on January 24, 2023",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-january-24th-2023/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-on-january-24th-2023-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time did the first invalid service token for the Cloudflare API sync to the global network, causing impact for Cache Purge, Cache Reserve, Images and R2 during the January 24, 2023 incident?",
+    "ground_truth_answer": "2023-01-24 18:19 UTC",
+    "source_doc_id": "cloudflare-incident-on-january-24th-2023",
+    "source_title": "Cloudflare incident on January 24, 2023",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-january-24th-2023/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-on-january-24th-2023-004"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many internal Cloudflare accounts had their service tokens overwritten as a result of the \u201clast seen at\u201d feature release in the January 24, 2023 incident?",
+    "ground_truth_answer": "4 accounts",
+    "source_doc_id": "cloudflare-incident-on-january-24th-2023",
+    "source_title": "Cloudflare incident on January 24, 2023",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-january-24th-2023/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-on-january-24th-2023-007"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the root cause of the \"Connection errors in Asia Pacific region on July 9, 2023\" incident?",
+    "ground_truth_answer": "Expired DNSSEC signatures from Verisign .com and .net TLD nameservers.",
+    "source_doc_id": "connection-errors-in-asia-pacific-region-on-july-9-2023",
+    "source_title": "Connection errors in Asia Pacific region on July 9, 2023",
+    "source_url": "https://blog.cloudflare.com/connection-errors-in-asia-pacific-region-on-july-9-2023/",
+    "relevant_chunk_ids": [
+      "connection-errors-in-asia-pacific-region-on-july-9-2023-007"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the maximum percentage of upstream DNS queries that failed in the Asia Pacific region during the \"Connection errors in Asia Pacific region on July 9, 2023\" incident?",
+    "ground_truth_answer": "Approximately 13% of upstream DNS queries were failing.",
+    "source_doc_id": "connection-errors-in-asia-pacific-region-on-july-9-2023",
+    "source_title": "Connection errors in Asia Pacific region on July 9, 2023",
+    "source_url": "https://blog.cloudflare.com/connection-errors-in-asia-pacific-region-on-july-9-2023/",
+    "relevant_chunk_ids": [
+      "connection-errors-in-asia-pacific-region-on-july-9-2023-004"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did the 1.1.1.1 lookup failures on October 4, 2023 last?",
+    "ground_truth_answer": "4 hours (from 07:00 UTC to 11:00 UTC).",
+    "source_doc_id": "1-1-1-1-lookup-failures-on-october-4th-2023",
+    "source_title": "1.1.1.1 lookup failures on October 4, 2023",
+    "source_url": "https://blog.cloudflare.com/1-1-1-1-lookup-failures-on-october-4th-2023/",
+    "relevant_chunk_ids": [
+      "1-1-1-1-lookup-failures-on-october-4th-2023-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What new DNS resource record type introduced on 21 September caused the static_zone parsing failure during the 1.1.1.1 outage on October 4, 2023?",
+    "ground_truth_answer": "ZONEMD.",
+    "source_doc_id": "1-1-1-1-lookup-failures-on-october-4th-2023",
+    "source_title": "1.1.1.1 lookup failures on October 4, 2023",
+    "source_url": "https://blog.cloudflare.com/1-1-1-1-lookup-failures-on-october-4th-2023/",
+    "relevant_chunk_ids": [
+      "1-1-1-1-lookup-failures-on-october-4th-2023-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the peak percentage of SERVFAIL responses observed during the 1.1.1.1 outage on October 4, 2023?",
+    "ground_truth_answer": "15% of total queries.",
+    "source_doc_id": "1-1-1-1-lookup-failures-on-october-4th-2023",
+    "source_title": "1.1.1.1 lookup failures on October 4, 2023",
+    "source_url": "https://blog.cloudflare.com/1-1-1-1-lookup-failures-on-october-4th-2023/",
+    "relevant_chunk_ids": [
+      "1-1-1-1-lookup-failures-on-october-4th-2023-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "On what date did Cloudflare discover the Okta token compromise that led to the October 18, 2023 Okta incident?",
+    "ground_truth_answer": "October 18, 2023",
+    "source_doc_id": "how-cloudflare-mitigated-yet-another-okta-compromise",
+    "source_title": "How Cloudflare mitigated yet another Okta compromise",
+    "source_url": "https://blog.cloudflare.com/how-cloudflare-mitigated-yet-another-okta-compromise/",
+    "relevant_chunk_ids": [
+      "how-cloudflare-mitigated-yet-another-okta-compromise-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Did any Cloudflare customer information or systems get impacted by the October 18, 2023 Okta compromise?",
+    "ground_truth_answer": "No",
+    "source_doc_id": "how-cloudflare-mitigated-yet-another-okta-compromise",
+    "source_title": "How Cloudflare mitigated yet another Okta compromise",
+    "source_url": "https://blog.cloudflare.com/how-cloudflare-mitigated-yet-another-okta-compromise/",
+    "relevant_chunk_ids": [
+      "how-cloudflare-mitigated-yet-another-okta-compromise-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long were multiple Cloudflare services unavailable during the Cloudflare incident on October 30, 2023?",
+    "ground_truth_answer": "37 minutes",
+    "source_doc_id": "cloudflare-incident-on-october-30-2023",
+    "source_title": "Cloudflare incident on October 30, 2023",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-october-30-2023/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-on-october-30-2023-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the root cause of the Workers KV outage in the Cloudflare incident on October 30, 2023?",
+    "ground_truth_answer": "Misconfiguration of a deployment tool used by Workers KV.",
+    "source_doc_id": "cloudflare-incident-on-october-30-2023",
+    "source_title": "Cloudflare incident on October 30, 2023",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-october-30-2023/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-on-october-30-2023-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time did the impact start during the Cloudflare incident on October 30, 2023, according to the timeline?",
+    "ground_truth_answer": "19:54 UTC",
+    "source_doc_id": "cloudflare-incident-on-october-30-2023",
+    "source_title": "Cloudflare incident on October 30, 2023",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-october-30-2023/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-on-october-30-2023-004"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "When was the Cloudflare Control Plane and Analytics outage that began on November 2, 2023 at 11:44 UTC fully resolved?",
+    "ground_truth_answer": "November 4, 2023 at 04:25 UTC",
+    "source_doc_id": "post-mortem-on-cloudflare-control-plane-and-analytics-outage",
+    "source_title": "Post mortem on the Cloudflare Control Plane and Analytics Outage",
+    "source_url": "https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/",
+    "relevant_chunk_ids": [
+      "post-mortem-on-cloudflare-control-plane-and-analytics-outage-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What specific event at the Flexential PDX-04 data center caused the loss of power leading to the Cloudflare Control Plane and Analytics outage on November 2, 2023?",
+    "ground_truth_answer": "A ground fault on a PGE transformer at approximately 11:40 UTC",
+    "source_doc_id": "post-mortem-on-cloudflare-control-plane-and-analytics-outage",
+    "source_title": "Post mortem on the Cloudflare Control Plane and Analytics Outage",
+    "source_url": "https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/",
+    "relevant_chunk_ids": [
+      "post-mortem-on-cloudflare-control-plane-and-analytics-outage-005"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Which two critical analytics services were only available in the PDX-04 facility, creating dependencies that contributed to the Cloudflare Control Plane and Analytics outage on November 2, 2023?",
+    "ground_truth_answer": "Kafka and ClickHouse",
+    "source_doc_id": "post-mortem-on-cloudflare-control-plane-and-analytics-outage",
+    "source_title": "Post mortem on the Cloudflare Control Plane and Analytics Outage",
+    "source_url": "https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/",
+    "relevant_chunk_ids": [
+      "post-mortem-on-cloudflare-control-plane-and-analytics-outage-008"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What contributing factor was identified as the root cause of the total power loss at the PDX01 data center on March 26, 2024?",
+    "ground_truth_answer": "Incorrectly set breaker coordination settings within the four CSBs (breaker settings were too low).",
+    "source_doc_id": "major-data-center-power-failure-again-cloudflare-code-orange-tested",
+    "source_title": "Major data center power failure (again): Cloudflare Code Orange tested",
+    "source_url": "https://blog.cloudflare.com/major-data-center-power-failure-again-cloudflare-code-orange-tested/",
+    "relevant_chunk_ids": [
+      "major-data-center-power-failure-again-cloudflare-code-orange-tested-010"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did the cold start of the PDX01 data center take during the March 26, 2024 outage compared to the November 2, 2023 outage?",
+    "ground_truth_answer": "Roughly 10 hours in March, versus roughly 72 hours in November.",
+    "source_doc_id": "major-data-center-power-failure-again-cloudflare-code-orange-tested",
+    "source_title": "Major data center power failure (again): Cloudflare Code Orange tested",
+    "source_url": "https://blog.cloudflare.com/major-data-center-power-failure-again-cloudflare-code-orange-tested/",
+    "relevant_chunk_ids": [
+      "major-data-center-power-failure-again-cloudflare-code-orange-tested-005"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did the Cloudflare incident on June 20, 2024 last?",
+    "ground_truth_answer": "114 minutes",
+    "source_doc_id": "cloudflare-incident-on-june-20-2024",
+    "source_title": "Cloudflare incident on June 20, 2024",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-june-20-2024/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-on-june-20-2024-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What range of HTTP requests to the CDN received a generic error page during the 30\u2011minute peak of the Cloudflare incident on June 20, 2024?",
+    "ground_truth_answer": "1.4 - 2.1%",
+    "source_doc_id": "cloudflare-incident-on-june-20-2024",
+    "source_title": "Cloudflare incident on June 20, 2024",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-june-20-2024/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-on-june-20-2024-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time was the new DDoS rule fully disabled during the Cloudflare incident on June 20, 2024?",
+    "ground_truth_answer": "19:34 UTC",
+    "source_doc_id": "cloudflare-incident-on-june-20-2024",
+    "source_title": "Cloudflare incident on June 20, 2024",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-june-20-2024/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-on-june-20-2024-005"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long were R2 and dependent services unavailable during the February 6, 2025 Cloudflare incident?",
+    "ground_truth_answer": "59 minutes",
+    "source_doc_id": "cloudflare-incident-on-february-6-2025",
+    "source_title": "Cloudflare incident on February 6, 2025",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-february-6-2025/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-on-february-6-2025-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did the March 21, 2025 Cloudflare R2 incident last?",
+    "ground_truth_answer": "1 hour and 7 minutes",
+    "source_doc_id": "cloudflare-incident-march-21-2025",
+    "source_title": "Cloudflare incident on March 21, 2025",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-march-21-2025/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-march-21-2025-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What human error caused the March 21, 2025 R2 outage?",
+    "ground_truth_answer": "Deploying new credentials to the default (non\u2011production) Worker because the --env parameter was omitted",
+    "source_doc_id": "cloudflare-incident-march-21-2025",
+    "source_title": "Cloudflare incident on March 21, 2025",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-march-21-2025/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-march-21-2025-010"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did the Cloudflare service outage on June 12, 2025 last?",
+    "ground_truth_answer": "2 hours and 28 minutes",
+    "source_doc_id": "cloudflare-service-outage-june-12-2025",
+    "source_title": "Cloudflare service outage June 12, 2025",
+    "source_url": "https://blog.cloudflare.com/cloudflare-service-outage-june-12-2025/",
+    "relevant_chunk_ids": [
+      "cloudflare-service-outage-june-12-2025-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What underlying issue caused the June 12, 2025 outage that impacted Workers KV and related services?",
+    "ground_truth_answer": "A failure in the underlying storage infrastructure, part of which was backed by a third\u2011party cloud provider that experienced an outage.",
+    "source_doc_id": "cloudflare-service-outage-june-12-2025",
+    "source_title": "Cloudflare service outage June 12, 2025",
+    "source_url": "https://blog.cloudflare.com/cloudflare-service-outage-june-12-2025/",
+    "relevant_chunk_ids": [
+      "cloudflare-service-outage-june-12-2025-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the failure rate of Workers KV requests during the June 12, 2025 outage?",
+    "ground_truth_answer": "90.22% of requests failed",
+    "source_doc_id": "cloudflare-service-outage-june-12-2025",
+    "source_title": "Cloudflare service outage June 12, 2025",
+    "source_url": "https://blog.cloudflare.com/cloudflare-service-outage-june-12-2025/",
+    "relevant_chunk_ids": [
+      "cloudflare-service-outage-june-12-2025-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the root cause of the Cloudflare incident on August 21, 2025 that affected traffic between Cloudflare and AWS us-east-1?",
+    "ground_truth_answer": "A surge of traffic from a single customer that overloaded Cloudflare's links with AWS us-east-1.",
+    "source_doc_id": "cloudflare-incident-on-august-21-2025",
+    "source_title": "Cloudflare incident on August 21, 2025",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-august-21-2025/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-on-august-21-2025-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time did the impact begin for customers with origins in AWS us-east-1 during the Cloudflare incident on August 21, 2025?",
+    "ground_truth_answer": "16:27 UTC",
+    "source_doc_id": "cloudflare-incident-on-august-21-2025",
+    "source_title": "Cloudflare incident on August 21, 2025",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-august-21-2025/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-on-august-21-2025-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many Cloudflare API tokens were discovered in the compromised Salesforce data during the Salesloft Drift breach reported on August 23, 2025?",
+    "ground_truth_answer": "104",
+    "source_doc_id": "response-to-salesloft-drift-incident",
+    "source_title": "The impact of the Salesloft Drift breach on Cloudflare and our customers",
+    "source_url": "https://blog.cloudflare.com/response-to-salesloft-drift-incident/",
+    "relevant_chunk_ids": [
+      "response-to-salesloft-drift-incident-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time did the threat actor GRUB1 complete the final data exfiltration using Salesforce Bulk API 2.0 on August 17, 2025, and how long did the exfiltration take?",
+    "ground_truth_answer": "11:11:56 UTC; just over three minutes",
+    "source_doc_id": "response-to-salesloft-drift-incident",
+    "source_title": "The impact of the Salesloft Drift breach on Cloudflare and our customers",
+    "source_url": "https://blog.cloudflare.com/response-to-salesloft-drift-incident/",
+    "relevant_chunk_ids": [
+      "response-to-salesloft-drift-incident-012"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What specific bug in the Cloudflare Dashboard triggered the September 12, 2025 dashboard and API outage?",
+    "ground_truth_answer": "Including a problematic object in a React useEffect dependency array, causing the hook to re\u2011run on every render.",
+    "source_doc_id": "deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage",
+    "source_title": "A deep dive into Cloudflare\u2019s September 12, 2025 dashboard and API outage",
+    "source_url": "https://blog.cloudflare.com/deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage/",
+    "relevant_chunk_ids": [
+      "deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time did the Tenant API Service become overwhelmed, marking the start of impact for the September 12, 2025 dashboard outage?",
+    "ground_truth_answer": "2025-09-12 17:57 UTC",
+    "source_doc_id": "deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage",
+    "source_title": "A deep dive into Cloudflare\u2019s September 12, 2025 dashboard and API outage",
+    "source_url": "https://blog.cloudflare.com/deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage/",
+    "relevant_chunk_ids": [
+      "deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What remediation action was taken at 19:01 UTC during the September 12, 2025 outage to relieve traffic on the Tenant API Service?",
+    "ground_truth_answer": "A temporary ratelimiting rule was published.",
+    "source_doc_id": "deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage",
+    "source_title": "A deep dive into Cloudflare\u2019s September 12, 2025 dashboard and API outage",
+    "source_url": "https://blog.cloudflare.com/deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage/",
+    "relevant_chunk_ids": [
+      "deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what exact time was the permission change made that triggered the Cloudflare outage on November 18, 2025?",
+    "ground_truth_answer": "11:05 UTC",
+    "source_doc_id": "18-november-2025-outage",
+    "source_title": "Cloudflare outage on November 18, 2025",
+    "source_url": "https://blog.cloudflare.com/18-november-2025-outage/",
+    "relevant_chunk_ids": [
+      "18-november-2025-outage-008"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "When did core traffic become largely normal again during the Cloudflare outage on November 18, 2025?",
+    "ground_truth_answer": "14:30 UTC",
+    "source_doc_id": "18-november-2025-outage",
+    "source_title": "Cloudflare outage on November 18, 2025",
+    "source_url": "https://blog.cloudflare.com/18-november-2025-outage/",
+    "relevant_chunk_ids": [
+      "18-november-2025-outage-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Which Cloudflare product experienced widespread authentication failures that persisted until the rollback at 13:05 during the November 18, 2025 outage?",
+    "ground_truth_answer": "Access",
+    "source_doc_id": "18-november-2025-outage",
+    "source_title": "Cloudflare outage on November 18, 2025",
+    "source_url": "https://blog.cloudflare.com/18-november-2025-outage/",
+    "relevant_chunk_ids": [
+      "18-november-2025-outage-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did the Cloudflare outage on December 5, 2025 last?",
+    "ground_truth_answer": "approximately 25 minutes",
+    "source_doc_id": "5-december-2025-outage",
+    "source_title": "Cloudflare outage on December 5, 2025",
+    "source_url": "https://blog.cloudflare.com/5-december-2025-outage/",
+    "relevant_chunk_ids": [
+      "5-december-2025-outage-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What internal change triggered the HTTP 500 errors during the Cloudflare outage on December 5, 2025?",
+    "ground_truth_answer": "Turning off the WAF rule testing tool via the global configuration system",
+    "source_doc_id": "5-december-2025-outage",
+    "source_title": "Cloudflare outage on December 5, 2025",
+    "source_url": "https://blog.cloudflare.com/5-december-2025-outage/",
+    "relevant_chunk_ids": [
+      "5-december-2025-outage-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What percentage of HTTP traffic was affected during the Cloudflare outage on December 5, 2025?",
+    "ground_truth_answer": "approximately 28% of all HTTP traffic",
+    "source_doc_id": "5-december-2025-outage",
+    "source_title": "Cloudflare outage on December 5, 2025",
+    "source_url": "https://blog.cloudflare.com/5-december-2025-outage/",
+    "relevant_chunk_ids": [
+      "5-december-2025-outage-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "On what date was the record reordering that caused the CNAME ordering issue introduced to the 1.1.1.1 codebase?",
+    "ground_truth_answer": "2025-12-02",
+    "source_doc_id": "cname-a-record-order-dns-standards",
+    "source_title": "What came first- the CNAME or the A record",
+    "source_url": "https://blog.cloudflare.com/cname-a-record-order-dns-standards/",
+    "relevant_chunk_ids": [
+      "cname-a-record-order-dns-standards-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time was the global release containing the change reverted during the January 8, 2026 incident?",
+    "ground_truth_answer": "2026-01-08 18:27",
+    "source_doc_id": "cname-a-record-order-dns-standards",
+    "source_title": "What came first- the CNAME or the A record",
+    "source_url": "https://blog.cloudflare.com/cname-a-record-order-dns-standards/",
+    "relevant_chunk_ids": [
+      "cname-a-record-order-dns-standards-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Which DNS client implementation\u2019s getanswer_r function was identified as breaking when CNAME records appeared after A records?",
+    "ground_truth_answer": "the getaddrinfo getanswer_r implementation",
+    "source_doc_id": "cname-a-record-order-dns-standards",
+    "source_title": "What came first- the CNAME or the A record",
+    "source_url": "https://blog.cloudflare.com/cname-a-record-order-dns-standards/",
+    "relevant_chunk_ids": [
+      "cname-a-record-order-dns-standards-005"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What caused the AWS EC2 Northern Virginia outage described in the June 30, 2012 article?",
+    "ground_truth_answer": "Loss of power and a failure in the backup generator systems.",
+    "source_doc_id": "thoughts-on-the-aws-outage-the-failure-charac",
+    "source_title": "Thoughts on the AWS outage: making the cloud more resilient to failure",
+    "source_url": "https://blog.cloudflare.com/thoughts-on-the-aws-outage-the-failure-charac/",
+    "relevant_chunk_ids": [
+      "thoughts-on-the-aws-outage-the-failure-charac-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Which major services were taken down by the AWS EC2 Northern Virginia outage mentioned in the June 30, 2012 article?",
+    "ground_truth_answer": "Much of Netflix, Pinterest, Instagram, and other services.",
+    "source_doc_id": "thoughts-on-the-aws-outage-the-failure-charac",
+    "source_title": "Thoughts on the AWS outage: making the cloud more resilient to failure",
+    "source_url": "https://blog.cloudflare.com/thoughts-on-the-aws-outage-the-failure-charac/",
+    "relevant_chunk_ids": [
+      "thoughts-on-the-aws-outage-the-failure-charac-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many new data center locations did CloudFlare plan to activate over the month following the June 30, 2012 article?",
+    "ground_truth_answer": "Nine new data center locations.",
+    "source_doc_id": "thoughts-on-the-aws-outage-the-failure-charac",
+    "source_title": "Thoughts on the AWS outage: making the cloud more resilient to failure",
+    "source_url": "https://blog.cloudflare.com/thoughts-on-the-aws-outage-the-failure-charac/",
+    "relevant_chunk_ids": [
+      "thoughts-on-the-aws-outage-the-failure-charac-009"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time did the first wave of the Dyn DDoS outage that affected Cloudflare on October 21, 2016 start?",
+    "ground_truth_answer": "1110 UTC",
+    "source_doc_id": "how-the-dyn-outage-affected-cloudflare",
+    "source_title": "How the Dyn outage affected Cloudflare",
+    "source_url": "https://blog.cloudflare.com/how-the-dyn-outage-affected-cloudflare/",
+    "relevant_chunk_ids": [
+      "how-the-dyn-outage-affected-cloudflare-005"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time was the Dyn DDoS outage that affected Cloudflare on October 21, 2016 fully mitigated?",
+    "ground_truth_answer": "1700 UTC",
+    "source_doc_id": "how-the-dyn-outage-affected-cloudflare",
+    "source_title": "How the Dyn outage affected Cloudflare",
+    "source_url": "https://blog.cloudflare.com/how-the-dyn-outage-affected-cloudflare/",
+    "relevant_chunk_ids": [
+      "how-the-dyn-outage-affected-cloudflare-005",
+      "how-the-dyn-outage-affected-cloudflare-006"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Why were Cloudflare\u2019s China data centers largely unaffected during the Dyn DDoS outage on October 21, 2016?",
+    "ground_truth_answer": "Because they cache DNS records longer, allowing them to serve from cache despite Dyn being down.",
+    "source_doc_id": "how-the-dyn-outage-affected-cloudflare",
+    "source_title": "How the Dyn outage affected Cloudflare",
+    "source_url": "https://blog.cloudflare.com/how-the-dyn-outage-affected-cloudflare/",
+    "relevant_chunk_ids": [
+      "how-the-dyn-outage-affected-cloudflare-007"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what local time did Orange Cara\u00efbes announce they repaired their network during the September 6, 2017 Caribbean hurricane outage?",
+    "ground_truth_answer": "14:00 local time (18:00 UTC)",
+    "source_doc_id": "the-story-of-two-outages",
+    "source_title": "The Story of Two Outages",
+    "source_url": "https://blog.cloudflare.com/the-story-of-two-outages/",
+    "relevant_chunk_ids": [
+      "the-story-of-two-outages-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Which islands were identified as affected by the category 5 hurricane on September 6, 2017?",
+    "ground_truth_answer": "Anguilla, Antigua and Barbuda, British Virgin Islands, Puerto Rico, Saint Barthelemy, Saint Kitts and Nevis, Saint Martin, Sint Maarten, U.S. Virgin Islands",
+    "source_doc_id": "the-story-of-two-outages",
+    "source_title": "The Story of Two Outages",
+    "source_url": "https://blog.cloudflare.com/the-story-of-two-outages/",
+    "relevant_chunk_ids": [
+      "the-story-of-two-outages-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the direct cause of the Cloudflare Dashboard and API outage on April 15, 2020?",
+    "ground_truth_answer": "Accidental disconnection of multiple redundant fibre connections when a technician removed cables from a patch panel during planned maintenance.",
+    "source_doc_id": "cloudflare-dashboard-and-api-outage-on-april-15-2020",
+    "source_title": "Cloudflare Dashboard and API Outage on April 15, 2020",
+    "source_url": "https://blog.cloudflare.com/cloudflare-dashboard-and-api-outage-on-april-15-2020/",
+    "relevant_chunk_ids": [
+      "cloudflare-dashboard-and-api-outage-on-april-15-2020-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Did the Cloudflare edge network continue to operate normally during the April 15, 2020 Dashboard and API outage?",
+    "ground_truth_answer": "Yes, the edge network continued to operate normally.",
+    "source_doc_id": "cloudflare-dashboard-and-api-outage-on-april-15-2020",
+    "source_title": "Cloudflare Dashboard and API Outage on April 15, 2020",
+    "source_url": "https://blog.cloudflare.com/cloudflare-dashboard-and-api-outage-on-april-15-2020/",
+    "relevant_chunk_ids": [
+      "cloudflare-dashboard-and-api-outage-on-april-15-2020-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time was the Cloudflare Dashboard and API restored during the April 15, 2020 outage?",
+    "ground_truth_answer": "1952 UTC",
+    "source_doc_id": "cloudflare-dashboard-and-api-outage-on-april-15-2020",
+    "source_title": "Cloudflare Dashboard and API Outage on April 15, 2020",
+    "source_url": "https://blog.cloudflare.com/cloudflare-dashboard-and-api-outage-on-april-15-2020/",
+    "relevant_chunk_ids": [
+      "cloudflare-dashboard-and-api-outage-on-april-15-2020-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What time did Cloudflare open the internal incident titled \"Facebook DNS lookup returning SERVFAIL\" on October 4, 2021?",
+    "ground_truth_answer": "15:51 UTC",
+    "source_doc_id": "october-2021-facebook-outage",
+    "source_title": "Understanding how Facebook disappeared from the Internet",
+    "source_url": "https://blog.cloudflare.com/october-2021-facebook-outage/",
+    "relevant_chunk_ids": [
+      "october-2021-facebook-outage-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "According to the article, what configuration change triggered the Facebook outage on October 4, 2021?",
+    "ground_truth_answer": "A configuration change that affected the entire internal backbone",
+    "source_doc_id": "october-2021-facebook-outage",
+    "source_title": "Understanding how Facebook disappeared from the Internet",
+    "source_url": "https://blog.cloudflare.com/october-2021-facebook-outage/",
+    "relevant_chunk_ids": [
+      "october-2021-facebook-outage-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what time did the DNS name \"facebook.com\" become available again on Cloudflare's 1.1.1.1 resolver during the October 4, 2021 incident?",
+    "ground_truth_answer": "around 21:20 UTC",
+    "source_doc_id": "october-2021-facebook-outage",
+    "source_title": "Understanding how Facebook disappeared from the Internet",
+    "source_url": "https://blog.cloudflare.com/october-2021-facebook-outage/",
+    "relevant_chunk_ids": [
+      "october-2021-facebook-outage-009"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "During the Facebook outage reported on October 8, 2021, how many times higher was the rate of SERVFAIL responses for facebook.com and whatsapp.com DNS queries on Cloudflare's 1.1.1.1 resolver compared to a typical day?",
+    "ground_truth_answer": "about 60x",
+    "source_doc_id": "during-the-facebook-outage",
+    "source_title": "What happened on the Internet during the Facebook outage",
+    "source_url": "https://blog.cloudflare.com/during-the-facebook-outage/",
+    "relevant_chunk_ids": [
+      "during-the-facebook-outage-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "During the October 4, 2021 Facebook outage, by what factor did the number of DoT+DoH SERVFAIL responses for Facebook domains increase compared to the average rate?",
+    "ground_truth_answer": "over x300",
+    "source_doc_id": "during-the-facebook-outage",
+    "source_title": "What happened on the Internet during the Facebook outage",
+    "source_url": "https://blog.cloudflare.com/during-the-facebook-outage/",
+    "relevant_chunk_ids": [
+      "during-the-facebook-outage-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "During the October 2021 Facebook outage, how much longer did pages that embed Facebook scripts take to load (Largest Contentful Paint) compared to normal?",
+    "ground_truth_answer": "1.5x more time, with some over 2x",
+    "source_doc_id": "during-the-facebook-outage",
+    "source_title": "What happened on the Internet during the Facebook outage",
+    "source_url": "https://blog.cloudflare.com/during-the-facebook-outage/",
+    "relevant_chunk_ids": [
+      "during-the-facebook-outage-008"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "When did HTTP traffic to .com.fj zones begin dropping approximately 40% during the DNSSEC issues take Fiji domains offline incident on March 8, 2022?",
+    "ground_truth_answer": "around midnight UTC on March 8",
+    "source_doc_id": "dnssec-issues-fiji",
+    "source_title": "DNSSEC issues take Fiji domains offline",
+    "source_url": "https://blog.cloudflare.com/dnssec-issues-fiji/",
+    "relevant_chunk_ids": [
+      "dnssec-issues-fiji-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What Extended DNS Error code was returned for the .fj zone in the DNSSEC issues take Fiji domains offline incident on March 8, 2022?",
+    "ground_truth_answer": "EDE: 9 (DNSKEY Missing)",
+    "source_doc_id": "dnssec-issues-fiji",
+    "source_title": "DNSSEC issues take Fiji domains offline",
+    "source_url": "https://blog.cloudflare.com/dnssec-issues-fiji/",
+    "relevant_chunk_ids": [
+      "dnssec-issues-fiji-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time was the DNSSEC problem resolved during the DNSSEC issues take Fiji domains offline incident on March 8, 2022?",
+    "ground_truth_answer": "around 1400 UTC",
+    "source_doc_id": "dnssec-issues-fiji",
+    "source_title": "DNSSEC issues take Fiji domains offline",
+    "source_url": "https://blog.cloudflare.com/dnssec-issues-fiji/",
+    "relevant_chunk_ids": [
+      "dnssec-issues-fiji-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what time (UTC) did the Rogers Communications outage on July 8, 2022 first show a near\u2011complete loss of traffic from ASN AS812?",
+    "ground_truth_answer": "around 08:45 UTC",
+    "source_doc_id": "cloudflares-view-of-the-rogers-communications-outage-in-canada",
+    "source_title": "Cloudflare\u2019s view of the Rogers Communications outage in Canada",
+    "source_url": "https://blog.cloudflare.com/cloudflares-view-of-the-rogers-communications-outage-in-canada/",
+    "relevant_chunk_ids": [
+      "cloudflares-view-of-the-rogers-communications-outage-in-canada-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What percentage of its usual traffic did Rogers have at 08:40 UTC on July 9, 2022 according to Cloudflare data?",
+    "ground_truth_answer": "around 76%",
+    "source_doc_id": "cloudflares-view-of-the-rogers-communications-outage-in-canada",
+    "source_title": "Cloudflare\u2019s view of the Rogers Communications outage in Canada",
+    "source_url": "https://blog.cloudflare.com/cloudflares-view-of-the-rogers-communications-outage-in-canada/",
+    "relevant_chunk_ids": [
+      "cloudflares-view-of-the-rogers-communications-outage-in-canada-005"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What internal issue did Cloudflare identify as causing the Rogers Communications outage on July 8, 2022?",
+    "ground_truth_answer": "internal sessions in the Rogers core network flapping, causing withdrawals when down and advertisements when up",
+    "source_doc_id": "cloudflares-view-of-the-rogers-communications-outage-in-canada",
+    "source_title": "Cloudflare\u2019s view of the Rogers Communications outage in Canada",
+    "source_url": "https://blog.cloudflare.com/cloudflares-view-of-the-rogers-communications-outage-in-canada/",
+    "relevant_chunk_ids": [
+      "cloudflares-view-of-the-rogers-communications-outage-in-canada-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "During the April 4, 2023 Virgin Media outage in the UK, at what time did the final set of BGP announcements restore connectivity?",
+    "ground_truth_answer": "07:00 UTC",
+    "source_doc_id": "virgin-media-outage-april-4-2023",
+    "source_title": "Cloudflare\u2019s view of the Virgin Media outage in the UK",
+    "source_url": "https://blog.cloudflare.com/virgin-media-outage-april-4-2023/",
+    "relevant_chunk_ids": [
+      "virgin-media-outage-april-4-2023-002",
+      "virgin-media-outage-april-4-2023-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What DNS error was returned for virginmedia.com during the April 4, 2023 Virgin Media outage in the UK?",
+    "ground_truth_answer": "SERVFAIL error",
+    "source_doc_id": "virgin-media-outage-april-4-2023",
+    "source_title": "Cloudflare\u2019s view of the Virgin Media outage in the UK",
+    "source_url": "https://blog.cloudflare.com/virgin-media-outage-april-4-2023/",
+    "relevant_chunk_ids": [
+      "virgin-media-outage-april-4-2023-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many African countries were impacted by the undersea cable failures on March 14, 2024?",
+    "ground_truth_answer": "13",
+    "source_doc_id": "undersea-cable-failures-cause-internet-disruptions-across-africa-march-14-2024",
+    "source_title": "Undersea cable failures cause Internet disruptions for multiple African countries",
+    "source_url": "https://blog.cloudflare.com/undersea-cable-failures-cause-internet-disruptions-across-africa-march-14-2024/",
+    "relevant_chunk_ids": [
+      "undersea-cable-failures-cause-internet-disruptions-across-africa-march-14-2024-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did the disruption last in Liberia during the March 14, 2024 undersea cable failures?",
+    "ground_truth_answer": "more than 12 hours",
+    "source_doc_id": "undersea-cable-failures-cause-internet-disruptions-across-africa-march-14-2024",
+    "source_title": "Undersea cable failures cause Internet disruptions for multiple African countries",
+    "source_url": "https://blog.cloudflare.com/undersea-cable-failures-cause-internet-disruptions-across-africa-march-14-2024/",
+    "relevant_chunk_ids": [
+      "undersea-cable-failures-cause-internet-disruptions-across-africa-march-14-2024-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what time did traffic on Vodacom\u2019s South African network (AS29975) begin to recover during the March 14, 2024 undersea cable failures?",
+    "ground_truth_answer": "after 13:30 UTC",
+    "source_doc_id": "undersea-cable-failures-cause-internet-disruptions-across-africa-march-14-2024",
+    "source_title": "Undersea cable failures cause Internet disruptions for multiple African countries",
+    "source_url": "https://blog.cloudflare.com/undersea-cable-failures-cause-internet-disruptions-across-africa-march-14-2024/",
+    "relevant_chunk_ids": [
+      "undersea-cable-failures-cause-internet-disruptions-across-africa-march-14-2024-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What were the two primary technical causes of the Cloudflare 1.1.1.1 incident on June 27, 2024?",
+    "ground_truth_answer": "a mix of BGP hijacking and a route leak",
+    "source_doc_id": "cloudflare-1111-incident-on-june-27-2024",
+    "source_title": "Cloudflare 1.1.1.1 incident on June 27, 2024",
+    "source_url": "https://blog.cloudflare.com/cloudflare-1111-incident-on-june-27-2024/",
+    "relevant_chunk_ids": [
+      "cloudflare-1111-incident-on-june-27-2024-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many networks and in how many countries experienced immediate unreachability of 1.1.1.1 during the June 27, 2024 incident?",
+    "ground_truth_answer": "over 300 networks in 70 countries",
+    "source_doc_id": "cloudflare-1111-incident-on-june-27-2024",
+    "source_title": "Cloudflare 1.1.1.1 incident on June 27, 2024",
+    "source_url": "https://blog.cloudflare.com/cloudflare-1111-incident-on-june-27-2024/",
+    "relevant_chunk_ids": [
+      "cloudflare-1111-incident-on-june-27-2024-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What software change caused the September 17, 2024 Cloudflare incident affecting Business plan websites?",
+    "ground_truth_answer": "A fix to legacy SSL configuration code that suppressed updates when no linked legacy SSL certificate, leaving 1,661 sites unrenumbered.",
+    "source_doc_id": "cloudflare-incident-on-september-17-2024",
+    "source_title": "Cloudflare incident on September 17, 2024",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-september-17-2024/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-on-september-17-2024-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many customer websites were affected by the September 17, 2024 Cloudflare IPv4 prefix withdrawal?",
+    "ground_truth_answer": "1,661 customer websites.",
+    "source_doc_id": "cloudflare-incident-on-september-17-2024",
+    "source_title": "Cloudflare incident on September 17, 2024",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-september-17-2024/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-on-september-17-2024-005"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did the IPv4 traffic outage last during the September 17, 2024 Cloudflare incident?",
+    "ground_truth_answer": "Approximately one hour, from 17:51 UTC to 18:50:27 UTC.",
+    "source_doc_id": "cloudflare-incident-on-september-17-2024",
+    "source_title": "Cloudflare incident on September 17, 2024",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-september-17-2024/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-on-september-17-2024-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the maximum percentage drop in HTTP request volume observed at 13:45\u202fET during the Verizon September\u202f30,\u202f2024 outage?",
+    "ground_truth_answer": "9% below expected levels",
+    "source_doc_id": "impact-of-verizons-september-30-outage-on-internet-traffic",
+    "source_title": "Impact of Verizon's September 30 outage on Internet traffic",
+    "source_url": "https://blog.cloudflare.com/impact-of-verizons-september-30-outage-on-internet-traffic/",
+    "relevant_chunk_ids": [
+      "impact-of-verizons-september-30-outage-on-internet-traffic-000",
+      "impact-of-verizons-september-30-outage-on-internet-traffic-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Which city experienced the most significant decline in request traffic, and what was the approximate percentage decrease, during the Verizon September\u202f30,\u202f2024 outage?",
+    "ground_truth_answer": "Omaha, down approximately 30%",
+    "source_doc_id": "impact-of-verizons-september-30-outage-on-internet-traffic",
+    "source_title": "Impact of Verizon's September 30 outage on Internet traffic",
+    "source_url": "https://blog.cloudflare.com/impact-of-verizons-september-30-outage-on-internet-traffic/",
+    "relevant_chunk_ids": [
+      "impact-of-verizons-september-30-outage-on-internet-traffic-001",
+      "impact-of-verizons-september-30-outage-on-internet-traffic-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many BGP announcements were detected from Worldstream (AS49981) during the October 30, 2024 OVHcloud outage?",
+    "ground_truth_answer": "Over 500,000 BGP announcements were detected from AS49981 (Worldstream).",
+    "source_doc_id": "cloudflare-perspective-of-the-october-30-2024-ovhcloud-outage",
+    "source_title": "Cloudflare\u2019s perspective of the October 30, 2024, OVHcloud outage",
+    "source_url": "https://blog.cloudflare.com/cloudflare-perspective-of-the-october-30-2024-ovhcloud-outage/",
+    "relevant_chunk_ids": [
+      "cloudflare-perspective-of-the-october-30-2024-ovhcloud-outage-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "By what time on April 28, 2025 had announced IPv4 /24 address blocks in Spain fallen by around 2.4%?",
+    "ground_truth_answer": "by 14:30 UTC",
+    "source_doc_id": "how-power-outage-in-portugal-spain-impacted-internet",
+    "source_title": "How the April 28, 2025, power outage in Portugal and Spain impacted Internet traffic and connectivity",
+    "source_url": "https://blog.cloudflare.com/how-power-outage-in-portugal-spain-impacted-internet/",
+    "relevant_chunk_ids": [
+      "how-power-outage-in-portugal-spain-impacted-internet-012"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did the Cloudflare 1.1.1.1 incident on July 14, 2025 last?",
+    "ground_truth_answer": "62 minutes",
+    "source_doc_id": "cloudflare-1-1-1-1-incident-on-july-14-2025",
+    "source_title": "Cloudflare 1.1.1.1 Incident on July 14, 2025",
+    "source_url": "https://blog.cloudflare.com/cloudflare-1-1-1-1-incident-on-july-14-2025/",
+    "relevant_chunk_ids": [
+      "cloudflare-1-1-1-1-incident-on-july-14-2025-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the root cause of the Cloudflare 1.1.1.1 incident on July 14, 2025?",
+    "ground_truth_answer": "A misconfiguration of legacy systems that advertise Cloudflare\u2019s IP addresses (internal configuration error)",
+    "source_doc_id": "cloudflare-1-1-1-1-incident-on-july-14-2025",
+    "source_title": "Cloudflare 1.1.1.1 Incident on July 14, 2025",
+    "source_url": "https://blog.cloudflare.com/cloudflare-1-1-1-1-incident-on-july-14-2025/",
+    "relevant_chunk_ids": [
+      "cloudflare-1-1-1-1-incident-on-july-14-2025-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time was the fix for the Cloudflare 1.1.1.1 incident on July 14, 2025 deployed?",
+    "ground_truth_answer": "22:20 UTC",
+    "source_doc_id": "cloudflare-1-1-1-1-incident-on-july-14-2025",
+    "source_title": "Cloudflare 1.1.1.1 Incident on July 14, 2025",
+    "source_url": "https://blog.cloudflare.com/cloudflare-1-1-1-1-incident-on-july-14-2025/",
+    "relevant_chunk_ids": [
+      "cloudflare-1-1-1-1-incident-on-july-14-2025-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What percentage below baseline did Yandex Search (AS13238) traffic fall on October 11, 2026?",
+    "ground_truth_answer": "99% below baseline",
+    "source_doc_id": "yandex-outage",
+    "source_title": "Yandex outage: data shows that instead of going dark, malicious bots went on the move",
+    "source_url": "https://blog.cloudflare.com/yandex-outage/",
+    "relevant_chunk_ids": [
+      "yandex-outage-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What share of Yandex Search ASN (AS13238) bot requests were classified as verified by Cloudflare?",
+    "ground_truth_answer": "93.6% of its bot requests were Verified",
+    "source_doc_id": "yandex-outage",
+    "source_title": "Yandex outage: data shows that instead of going dark, malicious bots went on the move",
+    "source_url": "https://blog.cloudflare.com/yandex-outage/",
+    "relevant_chunk_ids": [
+      "yandex-outage-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How did the total number of Russian-origin bot requests targeting the gambling customer change during the October 7\u201113, 2026 event?",
+    "ground_truth_answer": "They rose from 167.7\u202fmillion to 170.1\u202fmillion (+1.4%)",
+    "source_doc_id": "yandex-outage",
+    "source_title": "Yandex outage: data shows that instead of going dark, malicious bots went on the move",
+    "source_url": "https://blog.cloudflare.com/yandex-outage/",
+    "relevant_chunk_ids": [
+      "yandex-outage-007"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did the full outage last during the October 1, 2024 MTN Rwanda fiber cuts affecting Tanzania and Uganda?",
+    "ground_truth_answer": "About 15 minutes (13:15\u201113:30 local time).",
+    "source_doc_id": "q4-2024-internet-disruption-summary",
+    "source_title": "A diversity of downtime: the Q4 2024 Internet disruption summary",
+    "source_url": "https://blog.cloudflare.com/q4-2024-internet-disruption-summary/",
+    "relevant_chunk_ids": [
+      "q4-2024-internet-disruption-summary-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many days did the October 18, 2024 nationwide power outage in Cuba disrupt Internet traffic?",
+    "ground_truth_answer": "Approximately three-and-a-half days, until about 23:00 local time on October\u202f21.",
+    "source_doc_id": "q4-2024-internet-disruption-summary",
+    "source_title": "A diversity of downtime: the Q4 2024 Internet disruption summary",
+    "source_url": "https://blog.cloudflare.com/q4-2024-internet-disruption-summary/",
+    "relevant_chunk_ids": [
+      "q4-2024-internet-disruption-summary-005"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did it take for Internet traffic in Chile to recover after the February 25, 2025 massive power outage?",
+    "ground_truth_answer": "approximately 12 hours",
+    "source_doc_id": "q1-2025-internet-disruption-summary",
+    "source_title": "New year, no shutdowns: the Q1 2025 Internet disruption summary",
+    "source_url": "https://blog.cloudflare.com/q1-2025-internet-disruption-summary/",
+    "relevant_chunk_ids": [
+      "q1-2025-internet-disruption-summary-009"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Which Libyan network provider experienced a complete outage during the May 16, 2025 government\u2011directed shutdown?",
+    "ground_truth_answer": "Awal Telecom (AS328733)",
+    "source_doc_id": "q2-2025-internet-disruption-summary",
+    "source_title": "Shutdown season- the Q2 2025 Internet disruption summary",
+    "source_url": "https://blog.cloudflare.com/q2-2025-internet-disruption-summary/",
+    "relevant_chunk_ids": [
+      "q2-2025-internet-disruption-summary-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What were the UTC start and end times of the extended third Iran Internet shutdown that began on June 18, 2025?",
+    "ground_truth_answer": "Started at 12:50\u202fUTC on June\u202f18 and ended at 05:00\u202fUTC on June\u202f25",
+    "source_doc_id": "q2-2025-internet-disruption-summary",
+    "source_title": "Shutdown season- the Q2 2025 Internet disruption summary",
+    "source_url": "https://blog.cloudflare.com/q2-2025-internet-disruption-summary/",
+    "relevant_chunk_ids": [
+      "q2-2025-internet-disruption-summary-005"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "During the April\u202f28,\u202f2025 power outage in Portugal, how much did Internet traffic fall relative to the previous week after five hours?",
+    "ground_truth_answer": "Approximately 90\u202f% below the previous week",
+    "source_doc_id": "q2-2025-internet-disruption-summary",
+    "source_title": "Shutdown season- the Q2 2025 Internet disruption summary",
+    "source_url": "https://blog.cloudflare.com/q2-2025-internet-disruption-summary/",
+    "relevant_chunk_ids": [
+      "q2-2025-internet-disruption-summary-010"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "At what UTC time did traffic from SuperCable in Venezuela disappear during the August 18, 2025 shutdown, and how long did the outage persist?",
+    "ground_truth_answer": "Traffic vanished after 15:30\u202fUTC and stayed down through the quarter\u2019s end.",
+    "source_doc_id": "q3-2025-internet-disruption-summary",
+    "source_title": "Online outages: Q3 2025 Internet disruption summary",
+    "source_url": "https://blog.cloudflare.com/q3-2025-internet-disruption-summary/",
+    "relevant_chunk_ids": [
+      "q3-2025-internet-disruption-summary-004"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "By how much did traffic from Guam fall during Super Typhoon Sinlaku on April 13\u201114, 2026?",
+    "ground_truth_answer": "80% below expected levels",
+    "source_doc_id": "q2-2026-internet-disruption-summary",
+    "source_title": "Natural disasters and government interference: examining Q2 2026\u2019s major Internet disruption events",
+    "source_url": "https://blog.cloudflare.com/q2-2026-internet-disruption-summary/",
+    "relevant_chunk_ids": [
+      "q2-2026-internet-disruption-summary-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long was Iran's Internet shutdown that began on February 28, 2026 before restoration started on May 26, 2026?",
+    "ground_truth_answer": "88 days",
+    "source_doc_id": "q2-2026-internet-disruption-summary",
+    "source_title": "Natural disasters and government interference: examining Q2 2026\u2019s major Internet disruption events",
+    "source_url": "https://blog.cloudflare.com/q2-2026-internet-disruption-summary/",
+    "relevant_chunk_ids": [
+      "q2-2026-internet-disruption-summary-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "When was normal operation restored after the DNSSEC key rollover issue in Germany that started on May 5, 2026?",
+    "ground_truth_answer": "23:15 UTC on May 6",
+    "source_doc_id": "q2-2026-internet-disruption-summary",
+    "source_title": "Natural disasters and government interference: examining Q2 2026\u2019s major Internet disruption events",
+    "source_url": "https://blog.cloudflare.com/q2-2026-internet-disruption-summary/",
+    "relevant_chunk_ids": [
+      "q2-2026-internet-disruption-summary-006"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did the power outage in Honduras on September 10 last, and what percentage did HTTP traffic across the country fall?",
+    "ground_truth_answer": "Approximately three hours; HTTP traffic fell by 63%.",
+    "source_doc_id": "q3-2026-internet-disruption-summary",
+    "source_title": "What Took the Internet Offline in Q3 2026",
+    "source_url": "https://blog.cloudflare.com/q3-2026-internet-disruption-summary/",
+    "relevant_chunk_ids": [
+      "q3-2026-internet-disruption-summary-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "During the July\u202f5 power outage in Sevastopol, Ukraine, how many hours did the blackout last and what was the HTTP traffic drop percentage?",
+    "ground_truth_answer": "Eight-hour blackout; HTTP traffic dropped by 98%.",
+    "source_doc_id": "q3-2026-internet-disruption-summary",
+    "source_title": "What Took the Internet Offline in Q3 2026",
+    "source_url": "https://blog.cloudflare.com/q3-2026-internet-disruption-summary/",
+    "relevant_chunk_ids": [
+      "q3-2026-internet-disruption-summary-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the name of the script that contained the bug causing the February 8, 2013 Facebook incident?",
+    "ground_truth_answer": "Facebook Connect script",
+    "source_doc_id": "facebook-bug-takes-down-much-of-the-web-cloud",
+    "source_title": "Facebook Bug Redirects the Web Through Javascript Widget Error",
+    "source_url": "https://blog.cloudflare.com/facebook-bug-takes-down-much-of-the-web-cloud/",
+    "relevant_chunk_ids": [
+      "facebook-bug-takes-down-much-of-the-web-cloud-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Which CloudFlare feature is described as an on-page Javascript optimizer that can protect sites from misbehaving widgets during the February 8, 2013 Facebook bug?",
+    "ground_truth_answer": "Rocket Loader",
+    "source_doc_id": "facebook-bug-takes-down-much-of-the-web-cloud",
+    "source_title": "Facebook Bug Redirects the Web Through Javascript Widget Error",
+    "source_url": "https://blog.cloudflare.com/facebook-bug-takes-down-much-of-the-web-cloud/",
+    "relevant_chunk_ids": [
+      "facebook-bug-takes-down-much-of-the-web-cloud-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Name two example websites mentioned as being affected by the February 8, 2013 Facebook Connect script bug.",
+    "ground_truth_answer": "CNN and MSNBC.com",
+    "source_doc_id": "facebook-bug-takes-down-much-of-the-web-cloud",
+    "source_title": "Facebook Bug Redirects the Web Through Javascript Widget Error",
+    "source_url": "https://blog.cloudflare.com/facebook-bug-takes-down-much-of-the-web-cloud/",
+    "relevant_chunk_ids": [
+      "facebook-bug-takes-down-much-of-the-web-cloud-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the peak traffic volume of the Spamhaus DDoS attack when it resumed on March 22, 2013 at 18:00 UTC?",
+    "ground_truth_answer": "120\u202fGbps",
+    "source_doc_id": "the-ddos-that-almost-broke-the-internet",
+    "source_title": "The DDoS that almost broke the Internet",
+    "source_url": "https://blog.cloudflare.com/the-ddos-that-almost-broke-the-internet/",
+    "relevant_chunk_ids": [
+      "the-ddos-that-almost-broke-the-internet-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How much attack traffic did a major Tier\u202f1 provider report seeing related to the Spamhaus DDoS attack in March\u202f2013?",
+    "ground_truth_answer": "more than 300\u202fGbps",
+    "source_doc_id": "the-ddos-that-almost-broke-the-internet",
+    "source_title": "The DDoS that almost broke the Internet",
+    "source_url": "https://blog.cloudflare.com/the-ddos-that-almost-broke-the-internet/",
+    "relevant_chunk_ids": [
+      "the-ddos-that-almost-broke-the-internet-005"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Which Internet Exchange suffered the largest impact from the Spamhaus DDoS attack, according to CloudFlare\u2019s post\u2011mortem?",
+    "ground_truth_answer": "London Internet Exchange (LINX)",
+    "source_doc_id": "the-ddos-that-almost-broke-the-internet",
+    "source_title": "The DDoS that almost broke the Internet",
+    "source_url": "https://blog.cloudflare.com/the-ddos-that-almost-broke-the-internet/",
+    "relevant_chunk_ids": [
+      "the-ddos-that-almost-broke-the-internet-006"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What caused the Route leak incident on October 2, 2014?",
+    "ground_truth_answer": "A BGP route leak by Internexa, an ISP in Latin America.",
+    "source_doc_id": "route-leak-incident-on-october-2-2014",
+    "source_title": "Route leak incident on October 2, 2014",
+    "source_url": "https://blog.cloudflare.com/route-leak-incident-on-october-2-2014/",
+    "relevant_chunk_ids": [
+      "route-leak-incident-on-october-2-2014-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did the Route leak incident on October 2, 2014 last, and what were its start and end times (UTC)?",
+    "ground_truth_answer": "49 minutes, from 15:08UTC to 15:57UTC.",
+    "source_doc_id": "route-leak-incident-on-october-2-2014",
+    "source_title": "Route leak incident on October 2, 2014",
+    "source_url": "https://blog.cloudflare.com/route-leak-incident-on-october-2-2014/",
+    "relevant_chunk_ids": [
+      "route-leak-incident-on-october-2-2014-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "By what percentages did traffic to CloudFlare customers' sites drop in North America and Europe during the Route leak incident on October 2, 2014?",
+    "ground_truth_answer": "50% in North America and 12% in Europe.",
+    "source_doc_id": "route-leak-incident-on-october-2-2014",
+    "source_title": "Route leak incident on October 2, 2014",
+    "source_url": "https://blog.cloudflare.com/route-leak-incident-on-october-2-2014/",
+    "relevant_chunk_ids": [
+      "route-leak-incident-on-october-2-2014-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-120b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many Heartbleed attacks were performed against the CloudFlare Challenge server during the five-day challenge?",
+    "ground_truth_answer": "Over 75 million Heartbleed attacks.",
+    "source_doc_id": "the-heartbleed-aftermath-all-cloudflare-certificates-revoked-and-reissued",
+    "source_title": "The Heartbleed Aftermath: all CloudFlare certificates revoked and reissued",
+    "source_url": "https://blog.cloudflare.com/the-heartbleed-aftermath-all-cloudflare-certificates-revoked-and-reissued/",
+    "relevant_chunk_ids": [
+      "the-heartbleed-aftermath-all-cloudflare-certificates-revoked-and-reissued-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many submissions were received during the CloudFlare Heartbleed Challenge?",
+    "ground_truth_answer": "8,000 submissions.",
+    "source_doc_id": "the-heartbleed-aftermath-all-cloudflare-certificates-revoked-and-reissued",
+    "source_title": "The Heartbleed Aftermath: all CloudFlare certificates revoked and reissued",
+    "source_url": "https://blog.cloudflare.com/the-heartbleed-aftermath-all-cloudflare-certificates-revoked-and-reissued/",
+    "relevant_chunk_ids": [
+      "the-heartbleed-aftermath-all-cloudflare-certificates-revoked-and-reissued-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long into the CloudFlare Heartbleed Challenge was the first private key revealed on Twitter?",
+    "ground_truth_answer": "Nine hours into the challenge.",
+    "source_doc_id": "the-heartbleed-aftermath-all-cloudflare-certificates-revoked-and-reissued",
+    "source_title": "The Heartbleed Aftermath: all CloudFlare certificates revoked and reissued",
+    "source_url": "https://blog.cloudflare.com/the-heartbleed-aftermath-all-cloudflare-certificates-revoked-and-reissued/",
+    "relevant_chunk_ids": [
+      "the-heartbleed-aftermath-all-cloudflare-certificates-revoked-and-reissued-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the size of the binary file that caused the slow download issue described in the Cloudflare blog post \"The curious case of slow downloads\" published on 2016-04-11?",
+    "ground_truth_answer": "around 30MB",
+    "source_doc_id": "the-curious-case-of-slow-downloads",
+    "source_title": "The curious case of slow downloads",
+    "source_url": "https://blog.cloudflare.com/the-curious-case-of-slow-downloads/",
+    "relevant_chunk_ids": [
+      "the-curious-case-of-slow-downloads-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the default value of the NGINX \"send_timeout\" setting that caused the connection reset in the 2016-04-11 slow download incident?",
+    "ground_truth_answer": "60 seconds",
+    "source_doc_id": "the-curious-case-of-slow-downloads",
+    "source_title": "The curious case of slow downloads",
+    "source_url": "https://blog.cloudflare.com/the-curious-case-of-slow-downloads/",
+    "relevant_chunk_ids": [
+      "the-curious-case-of-slow-downloads-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "In the 2016-12-07 Cloudflare incident \"Debugging war story: the mystery of NXDOMAIN\", what sequence of events caused the \u201cno such host\u201d error?",
+    "ground_truth_answer": "Original DNS request lost, retry lost, internal domain query succeeded NXDOMAIN.",
+    "source_doc_id": "debugging-war-story-the-mystery-of-nxdomain",
+    "source_title": "Debugging war story: the mystery of NXDOMAIN",
+    "source_url": "https://blog.cloudflare.com/debugging-war-story-the-mystery-of-nxdomain/",
+    "relevant_chunk_ids": [
+      "debugging-war-story-the-mystery-of-nxdomain-006"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "During the debugging of the NXDOMAIN issue, how many machines were used to run the load testing program that performed lookups every 50ms?",
+    "ground_truth_answer": "65 machines.",
+    "source_doc_id": "debugging-war-story-the-mystery-of-nxdomain",
+    "source_title": "Debugging war story: the mystery of NXDOMAIN",
+    "source_url": "https://blog.cloudflare.com/debugging-war-story-the-mystery-of-nxdomain/",
+    "relevant_chunk_ids": [
+      "debugging-war-story-the-mystery-of-nxdomain-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "In Cloudflare's 'mystery of NXDOMAIN' debugging war story, what are the default timeout and retries values in resolv.conf?",
+    "ground_truth_answer": "Timeout 5 seconds, retries 2.",
+    "source_doc_id": "debugging-war-story-the-mystery-of-nxdomain",
+    "source_title": "Debugging war story: the mystery of NXDOMAIN",
+    "source_url": "https://blog.cloudflare.com/debugging-war-story-the-mystery-of-nxdomain/",
+    "relevant_chunk_ids": [
+      "debugging-war-story-the-mystery-of-nxdomain-008"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many issues were listed in the Intel Specification Update for the Xeon E5-2650 v4 processors that Cloudflare used?",
+    "ground_truth_answer": "85 issues",
+    "source_doc_id": "however-improbable-the-story-of-a-processor-bug",
+    "source_title": "However improbable: The story of a processor bug",
+    "source_url": "https://blog.cloudflare.com/however-improbable-the-story-of-a-processor-bug/",
+    "relevant_chunk_ids": [
+      "however-improbable-the-story-of-a-processor-bug-009"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Which specific Intel errata code was identified as the likely cause of the mystery core dumps on Cloudflare\u2019s Broadwell servers?",
+    "ground_truth_answer": "BDF76",
+    "source_doc_id": "however-improbable-the-story-of-a-processor-bug",
+    "source_title": "However improbable: The story of a processor bug",
+    "source_url": "https://blog.cloudflare.com/however-improbable-the-story-of-a-processor-bug/",
+    "relevant_chunk_ids": [
+      "however-improbable-the-story-of-a-processor-bug-009"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What proportion of Cloudflare\u2019s edge server fleet was comprised of Intel Xeon E5-2650 v4 (Broadwell) processors during the investigation?",
+    "ground_truth_answer": "about a third",
+    "source_doc_id": "however-improbable-the-story-of-a-processor-bug",
+    "source_title": "However improbable: The story of a processor bug",
+    "source_url": "https://blog.cloudflare.com/however-improbable-the-story-of-a-processor-bug/",
+    "relevant_chunk_ids": [
+      "however-improbable-the-story-of-a-processor-bug-009"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the peak inbound UDP memcached traffic observed during the Memcrashed incident?",
+    "ground_truth_answer": "260 Gbps",
+    "source_doc_id": "memcrashed-major-amplification-attacks-from-port-11211",
+    "source_title": "Memcrashed - Major amplification attacks from UDP port 11211",
+    "source_url": "https://blog.cloudflare.com/memcrashed-major-amplification-attacks-from-port-11211/",
+    "relevant_chunk_ids": [
+      "memcrashed-major-amplification-attacks-from-port-11211-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many unique source IPs of memcached servers were observed during the Memcrashed incident?",
+    "ground_truth_answer": "5,729 unique source IPs",
+    "source_doc_id": "memcrashed-major-amplification-attacks-from-port-11211",
+    "source_title": "Memcrashed - Major amplification attacks from UDP port 11211",
+    "source_url": "https://blog.cloudflare.com/memcrashed-major-amplification-attacks-from-port-11211/",
+    "relevant_chunk_ids": [
+      "memcrashed-major-amplification-attacks-from-port-11211-005"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What amplification factor was achieved when a 15\u2011byte request triggered a 750\u202fkB response in the synthetic run?",
+    "ground_truth_answer": "51,200\u00d7 amplification",
+    "source_doc_id": "memcrashed-major-amplification-attacks-from-port-11211",
+    "source_title": "Memcrashed - Major amplification attacks from UDP port 11211",
+    "source_url": "https://blog.cloudflare.com/memcrashed-major-amplification-attacks-from-port-11211/",
+    "relevant_chunk_ids": [
+      "memcrashed-major-amplification-attacks-from-port-11211-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Which Log4j version should users update to in order to mitigate the CVE-2021-44228 vulnerability?",
+    "ground_truth_answer": "2.15.0",
+    "source_doc_id": "cve-2021-44228-log4j-rce-0-day-mitigation",
+    "source_title": "CVE-2021-44228 - Log4j RCE 0-day mitigation",
+    "source_url": "https://blog.cloudflare.com/cve-2021-44228-log4j-rce-0-day-mitigation/",
+    "relevant_chunk_ids": [
+      "cve-2021-44228-log4j-rce-0-day-mitigation-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What is the default action configured for the Cloudflare WAF rule 100514 (Log4j Headers) deployed to mitigate CVE-2021-44228?",
+    "ground_truth_answer": "BLOCK",
+    "source_doc_id": "cve-2021-44228-log4j-rce-0-day-mitigation",
+    "source_title": "CVE-2021-44228 - Log4j RCE 0-day mitigation",
+    "source_url": "https://blog.cloudflare.com/cve-2021-44228-log4j-rce-0-day-mitigation/",
+    "relevant_chunk_ids": [
+      "cve-2021-44228-log4j-rce-0-day-mitigation-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "On what date was the CVE-2021-44228 zero-day exploit made public?",
+    "ground_truth_answer": "December 9, 2021",
+    "source_doc_id": "cve-2021-44228-log4j-rce-0-day-mitigation",
+    "source_title": "CVE-2021-44228 - Log4j RCE 0-day mitigation",
+    "source_url": "https://blog.cloudflare.com/cve-2021-44228-log4j-rce-0-day-mitigation/",
+    "relevant_chunk_ids": [
+      "cve-2021-44228-log4j-rce-0-day-mitigation-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "In the 'corrupt packets in AF_XDP' debugging story (2023-01-16), how many corrupt packets were logged that used descriptor address 69837056?",
+    "ground_truth_answer": "49,750 corrupt packets.",
+    "source_doc_id": "a-debugging-story-corrupt-packets-in-afxdp-kernel-bug-or-user-error",
+    "source_title": "A debugging story: corrupt packets in AF_XDP; a kernel bug or user error?",
+    "source_url": "https://blog.cloudflare.com/a-debugging-story-corrupt-packets-in-af_xdp-kernel-bug-or-user-error/",
+    "relevant_chunk_ids": [
+      "a-debugging-story-corrupt-packets-in-afxdp-kernel-bug-or-user-error-008"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "In the same debugging story (2023-01-16), what descriptor address was repeatedly used by nearly all corrupt packets on a single server?",
+    "ground_truth_answer": "Descriptor address 69837056.",
+    "source_doc_id": "a-debugging-story-corrupt-packets-in-afxdp-kernel-bug-or-user-error",
+    "source_title": "A debugging story: corrupt packets in AF_XDP; a kernel bug or user error?",
+    "source_url": "https://blog.cloudflare.com/a-debugging-story-corrupt-packets-in-af_xdp-kernel-bug-or-user-error/",
+    "relevant_chunk_ids": [
+      "a-debugging-story-corrupt-packets-in-afxdp-kernel-bug-or-user-error-008"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What invalid descriptor transition was logged on Nov 16 23:49:01 in the 'corrupt packets in AF_XDP' debugging story?",
+    "ground_truth_answer": "Descriptor 26476800 transitioned from Fill to Tx.",
+    "source_doc_id": "a-debugging-story-corrupt-packets-in-afxdp-kernel-bug-or-user-error",
+    "source_title": "A debugging story: corrupt packets in AF_XDP; a kernel bug or user error?",
+    "source_url": "https://blog.cloudflare.com/a-debugging-story-corrupt-packets-in-af_xdp-kernel-bug-or-user-error/",
+    "relevant_chunk_ids": [
+      "a-debugging-story-corrupt-packets-in-afxdp-kernel-bug-or-user-error-010"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many hours after the November 27, 2022 bug bounty report was the hotpatch deployed to block the IPv4-mapped IPv6 address vulnerability?",
+    "ground_truth_answer": "Three hours",
+    "source_doc_id": "cloudflare-handling-bug-interpreting-ipv4-mapped-ipv6-addresses",
+    "source_title": "Cloudflare's handling of a bug in interpreting IPv4-mapped IPv6 addresses",
+    "source_url": "https://blog.cloudflare.com/cloudflare-handling-bug-interpreting-ipv4-mapped-ipv6-addresses/",
+    "relevant_chunk_ids": [
+      "cloudflare-handling-bug-interpreting-ipv4-mapped-ipv6-addresses-000",
+      "cloudflare-handling-bug-interpreting-ipv4-mapped-ipv6-addresses-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "On what date and time was the permanent fix for the IPv4-mapped IPv6 address bug merged into Cloudflare's codebase?",
+    "ground_truth_answer": "29 November 2022 at 21:34 UTC",
+    "source_doc_id": "cloudflare-handling-bug-interpreting-ipv4-mapped-ipv6-addresses",
+    "source_title": "Cloudflare's handling of a bug in interpreting IPv4-mapped IPv6 addresses",
+    "source_url": "https://blog.cloudflare.com/cloudflare-handling-bug-interpreting-ipv4-mapped-ipv6-addresses/",
+    "relevant_chunk_ids": [
+      "cloudflare-handling-bug-interpreting-ipv4-mapped-ipv6-addresses-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "In Cloudflare's 'Lost in transit' investigation of dropped packets from negative header lengths, what Internet MTU value caused the traffic directors to drop packets?",
+    "ground_truth_answer": "1500 bytes",
+    "source_doc_id": "lost-in-transit-debugging-dropped-packets-from-negative-header-lengths",
+    "source_title": "Lost in transit: debugging dropped packets from negative header lengths",
+    "source_url": "https://blog.cloudflare.com/lost-in-transit-debugging-dropped-packets-from-negative-header-lengths/",
+    "relevant_chunk_ids": [
+      "lost-in-transit-debugging-dropped-packets-from-negative-header-lengths-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "In Cloudflare's 'Lost in transit' dropped-packets investigation, which encapsulation type did the team adopt after IPVS added native support, replacing Foo-over-UDP?",
+    "ground_truth_answer": "Generic UDP Encapsulation (GUE)",
+    "source_doc_id": "lost-in-transit-debugging-dropped-packets-from-negative-header-lengths",
+    "source_title": "Lost in transit: debugging dropped packets from negative header lengths",
+    "source_url": "https://blog.cloudflare.com/lost-in-transit-debugging-dropped-packets-from-negative-header-lengths/",
+    "relevant_chunk_ids": [
+      "lost-in-transit-debugging-dropped-packets-from-negative-header-lengths-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "In Cloudflare's 'Lost in transit' dropped-packets investigation, what kernel function freed the dropped packet according to the pwru log?",
+    "ground_truth_answer": "kfree_skb_reason",
+    "source_doc_id": "lost-in-transit-debugging-dropped-packets-from-negative-header-lengths",
+    "source_title": "Lost in transit: debugging dropped packets from negative header lengths",
+    "source_url": "https://blog.cloudflare.com/lost-in-transit-debugging-dropped-packets-from-negative-header-lengths/",
+    "relevant_chunk_ids": [
+      "lost-in-transit-debugging-dropped-packets-from-negative-header-lengths-006"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the peak request rate of the HTTP/2 Rapid Reset attack that began on Aug 25, 2023?",
+    "ground_truth_answer": "just above 201 million requests per second",
+    "source_doc_id": "technical-breakdown-http2-rapid-reset-ddos-attack",
+    "source_title": "HTTP/2 Rapid Reset: deconstructing the record-breaking attack",
+    "source_url": "https://blog.cloudflare.com/technical-breakdown-http2-rapid-reset-ddos-attack/",
+    "relevant_chunk_ids": [
+      "technical-breakdown-http2-rapid-reset-ddos-attack-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many machines comprised the botnet used to launch the HTTP/2 Rapid Reset attack that started on Aug 25, 2023?",
+    "ground_truth_answer": "20,000 machines",
+    "source_doc_id": "technical-breakdown-http2-rapid-reset-ddos-attack",
+    "source_title": "HTTP/2 Rapid Reset: deconstructing the record-breaking attack",
+    "source_url": "https://blog.cloudflare.com/technical-breakdown-http2-rapid-reset-ddos-attack/",
+    "relevant_chunk_ids": [
+      "technical-breakdown-http2-rapid-reset-ddos-attack-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Which CVE identifier is associated with the vulnerability exploited in the HTTP/2 Rapid Reset attack?",
+    "ground_truth_answer": "CVE-2023-44487",
+    "source_doc_id": "technical-breakdown-http2-rapid-reset-ddos-attack",
+    "source_title": "HTTP/2 Rapid Reset: deconstructing the record-breaking attack",
+    "source_url": "https://blog.cloudflare.com/technical-breakdown-http2-rapid-reset-ddos-attack/",
+    "relevant_chunk_ids": [
+      "technical-breakdown-http2-rapid-reset-ddos-attack-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "On what date did the threat actor successfully access Atlassian Jira and Confluence during the Thanksgiving 2023 security incident?",
+    "ground_truth_answer": "November 15, 2023.",
+    "source_doc_id": "thanksgiving-2023-security-incident",
+    "source_title": "Thanksgiving 2023 security incident",
+    "source_url": "https://blog.cloudflare.com/thanksgiving-2023-security-incident/",
+    "relevant_chunk_ids": [
+      "thanksgiving-2023-security-incident-008"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many code repositories did the threat actor view in Atlassian Bitbucket during the Thanksgiving 2023 security incident?",
+    "ground_truth_answer": "120 repositories.",
+    "source_doc_id": "thanksgiving-2023-security-incident",
+    "source_title": "Thanksgiving 2023 security incident",
+    "source_url": "https://blog.cloudflare.com/thanksgiving-2023-security-incident/",
+    "relevant_chunk_ids": [
+      "thanksgiving-2023-security-incident-011"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "On what date were all threat actor access and connections terminated in the Thanksgiving 2023 security incident?",
+    "ground_truth_answer": "November 24, 2023.",
+    "source_doc_id": "thanksgiving-2023-security-incident",
+    "source_title": "Thanksgiving 2023 security incident",
+    "source_url": "https://blog.cloudflare.com/thanksgiving-2023-security-incident/",
+    "relevant_chunk_ids": [
+      "thanksgiving-2023-security-incident-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did the 3.8 Tbps DDoS attack that Cloudflare auto-mitigated in 2024 last?",
+    "ground_truth_answer": "65 seconds.",
+    "source_doc_id": "how-cloudflare-auto-mitigated-world-record-3-8-tbps-ddos-attack",
+    "source_title": "How Cloudflare auto-mitigated a world record 3.8 Tbps DDoS attack",
+    "source_url": "https://blog.cloudflare.com/how-cloudflare-auto-mitigated-world-record-3-8-tbps-ddos-attack/",
+    "relevant_chunk_ids": [
+      "how-cloudflare-auto-mitigated-world-record-3-8-tbps-ddos-attack-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What was the peak rate of the record DDoS attack Cloudflare reported auto-mitigating in October 2024?",
+    "ground_truth_answer": "3.8 terabits per second.",
+    "source_doc_id": "how-cloudflare-auto-mitigated-world-record-3-8-tbps-ddos-attack",
+    "source_title": "How Cloudflare auto-mitigated a world record 3.8 Tbps DDoS attack",
+    "source_url": "https://blog.cloudflare.com/how-cloudflare-auto-mitigated-world-record-3-8-tbps-ddos-attack/",
+    "relevant_chunk_ids": [
+      "how-cloudflare-auto-mitigated-world-record-3-8-tbps-ddos-attack-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How long did the Cloudflare Logs outage on November 14, 2024 last?",
+    "ground_truth_answer": "Roughly 3.5 hours",
+    "source_doc_id": "cloudflare-incident-on-november-14-2024-resulting-in-lost-logs",
+    "source_title": "Cloudflare incident on November 14, 2024, resulting in lost logs",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-november-14-2024-resulting-in-lost-logs/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-on-november-14-2024-resulting-in-lost-logs-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What percentage of logs were lost during the November 14, 2024 Cloudflare Logs incident?",
+    "ground_truth_answer": "About 55%",
+    "source_doc_id": "cloudflare-incident-on-november-14-2024-resulting-in-lost-logs",
+    "source_title": "Cloudflare incident on November 14, 2024, resulting in lost logs",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-november-14-2024-resulting-in-lost-logs/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-on-november-14-2024-resulting-in-lost-logs-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "How many buffers was Buftee managing globally just before the November 14, 2024 incident?",
+    "ground_truth_answer": "40 million buffers",
+    "source_doc_id": "cloudflare-incident-on-november-14-2024-resulting-in-lost-logs",
+    "source_title": "Cloudflare incident on November 14, 2024, resulting in lost logs",
+    "source_url": "https://blog.cloudflare.com/cloudflare-incident-on-november-14-2024-resulting-in-lost-logs/",
+    "relevant_chunk_ids": [
+      "cloudflare-incident-on-november-14-2024-resulting-in-lost-logs-008"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "What is the CVE identifier for the HTTP/2 vulnerability disclosed by Tel Aviv University on August 13, 2025?",
+    "ground_truth_answer": "CVE-2025-8671",
+    "source_doc_id": "madeyoureset-an-http-2-vulnerability-thwarted-by-rapid-reset-mitigations",
+    "source_title": "MadeYouReset: An HTTP/2 vulnerability thwarted by Rapid Reset mitigations",
+    "source_url": "https://blog.cloudflare.com/madeyoureset-an-http-2-vulnerability-thwarted-by-rapid-reset-mitigations/",
+    "relevant_chunk_ids": [
+      "madeyoureset-an-http-2-vulnerability-thwarted-by-rapid-reset-mitigations-000"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Which version range of the Rust h2 library was identified as potentially susceptible to the MadeYouReset vulnerability?",
+    "ground_truth_answer": "Versions prior to 0.4.11",
+    "source_doc_id": "madeyoureset-an-http-2-vulnerability-thwarted-by-rapid-reset-mitigations",
+    "source_title": "MadeYouReset: An HTTP/2 vulnerability thwarted by Rapid Reset mitigations",
+    "source_url": "https://blog.cloudflare.com/madeyoureset-an-http-2-vulnerability-thwarted-by-rapid-reset-mitigations/",
+    "relevant_chunk_ids": [
+      "madeyoureset-an-http-2-vulnerability-thwarted-by-rapid-reset-mitigations-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "In what month did Cloudflare receive the MadeYouReset vulnerability information through a coordinated disclosure process?",
+    "ground_truth_answer": "May",
+    "source_doc_id": "madeyoureset-an-http-2-vulnerability-thwarted-by-rapid-reset-mitigations",
+    "source_title": "MadeYouReset: An HTTP/2 vulnerability thwarted by Rapid Reset mitigations",
+    "source_url": "https://blog.cloudflare.com/madeyoureset-an-http-2-vulnerability-thwarted-by-rapid-reset-mitigations/",
+    "relevant_chunk_ids": [
+      "madeyoureset-an-http-2-vulnerability-thwarted-by-rapid-reset-mitigations-001"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "In the 2025-10-08 Cloudflare blog post \"How we found a bug in Go's arm64 compiler\", how many daily fatal panics were observed a month after the initial bug detection?",
+    "ground_truth_answer": "Up to 30 daily fatal panics.",
+    "source_doc_id": "how-we-found-a-bug-in-gos-arm64-compiler",
+    "source_title": "How we found a bug in Go's arm64 compiler",
+    "source_url": "https://blog.cloudflare.com/how-we-found-a-bug-in-gos-arm64-compiler/",
+    "relevant_chunk_ids": [
+      "how-we-found-a-bug-in-gos-arm64-compiler-002"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Which library was identified as the source of the segmentation faults in the 2025-10-08 Cloudflare blog post \"How we found a bug in Go's arm64 compiler\"?",
+    "ground_truth_answer": "Go Netlink library (github.com/vishvananda/netlink).",
+    "source_doc_id": "how-we-found-a-bug-in-gos-arm64-compiler",
+    "source_title": "How we found a bug in Go's arm64 compiler",
+    "source_url": "https://blog.cloudflare.com/how-we-found-a-bug-in-gos-arm64-compiler/",
+    "relevant_chunk_ids": [
+      "how-we-found-a-bug-in-gos-arm64-compiler-009"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "In Cloudflare's 'Going BGP zombie hunting' post, how long did the BGP zombie last in the example where it was observed in most major networks?",
+    "ground_truth_answer": "around 6 minutes",
+    "source_doc_id": "going-bgp-zombie-hunting",
+    "source_title": "BGP zombies and excessive path hunting",
+    "source_url": "https://blog.cloudflare.com/going-bgp-zombie-hunting/",
+    "relevant_chunk_ids": [
+      "going-bgp-zombie-hunting-005"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "In Cloudflare's 'Going BGP zombie hunting' post, what was the longest observed IPv6 impact duration for BGP path hunting in major Tier-1 networks?",
+    "ground_truth_answer": "just over 4 minutes",
+    "source_doc_id": "going-bgp-zombie-hunting",
+    "source_title": "BGP zombies and excessive path hunting",
+    "source_url": "https://blog.cloudflare.com/going-bgp-zombie-hunting/",
+    "relevant_chunk_ids": [
+      "going-bgp-zombie-hunting-006"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "On what date did the BGP anomaly involving AS8048 occur, and between what UTC times did the leak events surface?",
+    "ground_truth_answer": "January 2, 2026, between 15:30 and 17:45 UTC.",
+    "source_doc_id": "bgp-route-leak-venezuela",
+    "source_title": "A closer look at a BGP anomaly in Venezuela",
+    "source_url": "https://blog.cloudflare.com/bgp-route-leak-venezuela/",
+    "relevant_chunk_ids": [
+      "bgp-route-leak-venezuela-005"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
+    "expected_behavior": "should_answer"
+  },
+  {
+    "question": "Which two providers were involved in the route leak by AS8048, and which Colombian network received the redistributed routes?",
+    "ground_truth_answer": "AS6762 (Sparkle) and AS52320 (V.tal GlobeNet).",
+    "source_doc_id": "bgp-route-leak-venezuela",
+    "source_title": "A closer look at a BGP anomaly in Venezuela",
+    "source_url": "https://blog.cloudflare.com/bgp-route-leak-venezuela/",
+    "relevant_chunk_ids": [
+      "bgp-route-leak-venezuela-003"
+    ],
+    "reviewed": false,
+    "origin": "generated:openai/gpt-oss-20b",
     "expected_behavior": "should_answer"
   }
 ]
