@@ -57,6 +57,8 @@ export default function RetrievalTrace({ trace, question, citedNumbers, onSource
   const total = Object.values(timings).reduce((sum, ms) => sum + ms, 0)
   const reranker = trace.reranker
   const weights = trace.fusion?.weights
+  const missingYears = trace.date_check?.years || []
+  const yearList = missingYears.join(' or ')
 
   return (
     <details className="trace">
@@ -65,7 +67,8 @@ export default function RetrievalTrace({ trace, question, citedNumbers, onSource
         <span className="trace-summary-title">How this answer was found</span>
         <span className="trace-summary-meta">
           Keyword + vector search
-          {reranker && ` · reranked ${reranker.candidates} · kept ${reranker.kept}`}
+          {reranker && ` · reranked ${reranker.candidates}`}
+          {reranker && (missingYears.length ? ` · declined: no source covers ${yearList}` : ` · kept ${reranker.kept}`)}
           {total > 0 && ` · ${formatMs(total)}`}
         </span>
       </summary>
@@ -169,7 +172,12 @@ export default function RetrievalTrace({ trace, question, citedNumbers, onSource
                 </li>
               ))}
             </ol>
-            {reranker && (
+            {missingYears.length > 0 ? (
+              <p className="trace-decline" role="note">
+                Declined before calling the model: the question asks about {yearList}, and none
+                of these passages mention it, so an answer would describe a different incident.
+              </p>
+            ) : reranker && (
               <p className="trace-note">
                 {reranker.model} reads the question and each passage together and scores
                 relevance from 0 to 1. The top {reranker.kept} become the answer’s numbered sources;

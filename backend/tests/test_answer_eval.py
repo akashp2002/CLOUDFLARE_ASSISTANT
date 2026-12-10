@@ -87,3 +87,15 @@ def test_summary_counts():
     assert a["by_origin"]["hand_written"] == {"n": 2, "correct": 0.5, "correct_or_partial": 1.0}
     assert (u["n"], u["refused"], u["declined_in_substance"]) == (3, round(1 / 3, 4), round(2 / 3, 4))
     assert u["by_category"]["near_miss"] == {"n": 2, "refused": 1, "declined_in_substance": 2}
+
+
+def test_date_check_declines_without_calling_the_answer_model(monkeypatch):
+    def no_llm(prompt):
+        raise AssertionError("the answer model must not be called")
+
+    monkeypatch.setattr(ea, "llm", SimpleNamespace(complete=no_llm))
+    monkeypatch.setattr(ea, "judge", lambda *args: None)
+    item = q("What caused the March 3, 2026 outage?", "should_decline", origin=None, category="not_in_corpus")
+    result = ea.evaluate_one(item, FakeRetriever(), client=None)
+    assert result["refused"] and result["declined_by_date_check"]
+    assert ea.summarize([result], {})["unanswerable"]["declined_by_date_check"] == 1

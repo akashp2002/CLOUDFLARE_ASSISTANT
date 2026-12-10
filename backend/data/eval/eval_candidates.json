@@ -1682,7 +1682,7 @@
     "relevant_chunk_ids": [
       "post-mortem-todays-attack-apparent-google-app-001"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -1864,7 +1864,7 @@
     "relevant_chunk_ids": [
       "a-post-mortem-on-this-mornings-incident-001"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -1929,7 +1929,7 @@
     "relevant_chunk_ids": [
       "quantifying-the-impact-of-cloudbleed-010"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -1968,7 +1968,7 @@
     "relevant_chunk_ids": [
       "today-we-mitigated-1-1-1-1-004"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -2020,7 +2020,7 @@
     "relevant_chunk_ids": [
       "cloudflare-outage-001"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -2059,7 +2059,7 @@
     "relevant_chunk_ids": [
       "details-of-the-cloudflare-outage-on-july-2-2019-003"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -2137,7 +2137,7 @@
     "relevant_chunk_ids": [
       "analysis-of-todays-centurylink-level-3-outage-006"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -2176,7 +2176,7 @@
     "relevant_chunk_ids": [
       "a-byzantine-failure-in-the-real-world-000"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -2319,7 +2319,7 @@
     "relevant_chunk_ids": [
       "partial-cloudflare-outage-on-october-25-2022-004"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -2384,7 +2384,7 @@
     "relevant_chunk_ids": [
       "connection-errors-in-asia-pacific-region-on-july-9-2023-004"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -2423,7 +2423,7 @@
     "relevant_chunk_ids": [
       "1-1-1-1-lookup-failures-on-october-4th-2023-003"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -2436,7 +2436,7 @@
     "relevant_chunk_ids": [
       "how-cloudflare-mitigated-yet-another-okta-compromise-000"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -2462,7 +2462,7 @@
     "relevant_chunk_ids": [
       "cloudflare-incident-on-october-30-2023-000"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -2514,7 +2514,7 @@
     "relevant_chunk_ids": [
       "post-mortem-on-cloudflare-control-plane-and-analytics-outage-005"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -2540,7 +2540,7 @@
     "relevant_chunk_ids": [
       "major-data-center-power-failure-again-cloudflare-code-orange-tested-010"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -2592,7 +2592,7 @@
     "relevant_chunk_ids": [
       "cloudflare-incident-on-june-20-2024-005"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -2618,7 +2618,7 @@
     "relevant_chunk_ids": [
       "cloudflare-incident-march-21-2025-000"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -2657,7 +2657,7 @@
     "relevant_chunk_ids": [
       "cloudflare-service-outage-june-12-2025-000"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -2709,7 +2709,7 @@
     "relevant_chunk_ids": [
       "response-to-salesloft-drift-incident-000"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -2761,7 +2761,7 @@
     "relevant_chunk_ids": [
       "deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage-002"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -2839,7 +2839,7 @@
     "relevant_chunk_ids": [
       "5-december-2025-outage-000"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -2983,7 +2983,7 @@
     "relevant_chunk_ids": [
       "the-story-of-two-outages-000"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -3009,7 +3009,7 @@
     "relevant_chunk_ids": [
       "cloudflare-dashboard-and-api-outage-on-april-15-2020-001"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -3035,7 +3035,7 @@
     "relevant_chunk_ids": [
       "october-2021-facebook-outage-000"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -3205,7 +3205,7 @@
     "relevant_chunk_ids": [
       "virgin-media-outage-april-4-2023-001"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -3231,7 +3231,7 @@
     "relevant_chunk_ids": [
       "undersea-cable-failures-cause-internet-disruptions-across-africa-march-14-2024-000"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -3283,7 +3283,7 @@
     "relevant_chunk_ids": [
       "cloudflare-incident-on-september-17-2024-003"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -3337,7 +3337,7 @@
       "impact-of-verizons-september-30-outage-on-internet-traffic-001",
       "impact-of-verizons-september-30-outage-on-internet-traffic-002"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -3428,7 +3428,7 @@
     "relevant_chunk_ids": [
       "yandex-outage-001"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -3545,7 +3545,7 @@
     "relevant_chunk_ids": [
       "q2-2026-internet-disruption-summary-001"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -3636,7 +3636,7 @@
     "relevant_chunk_ids": [
       "facebook-bug-takes-down-much-of-the-web-cloud-000"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-120b",
     "expected_behavior": "should_answer"
   },
@@ -3818,7 +3818,7 @@
     "relevant_chunk_ids": [
       "debugging-war-story-the-mystery-of-nxdomain-008"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-20b",
     "expected_behavior": "should_answer"
   },
@@ -3831,7 +3831,7 @@
     "relevant_chunk_ids": [
       "however-improbable-the-story-of-a-processor-bug-009"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-20b",
     "expected_behavior": "should_answer"
   },
@@ -3883,7 +3883,7 @@
     "relevant_chunk_ids": [
       "memcrashed-major-amplification-attacks-from-port-11211-005"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-20b",
     "expected_behavior": "should_answer"
   },
@@ -3922,7 +3922,7 @@
     "relevant_chunk_ids": [
       "cve-2021-44228-log4j-rce-0-day-mitigation-000"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-20b",
     "expected_behavior": "should_answer"
   },
@@ -3974,7 +3974,7 @@
     "relevant_chunk_ids": [
       "a-debugging-story-corrupt-packets-in-afxdp-kernel-bug-or-user-error-010"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-20b",
     "expected_behavior": "should_answer"
   },
@@ -4001,7 +4001,7 @@
     "relevant_chunk_ids": [
       "cloudflare-handling-bug-interpreting-ipv4-mapped-ipv6-addresses-001"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-20b",
     "expected_behavior": "should_answer"
   },
@@ -4014,7 +4014,7 @@
     "relevant_chunk_ids": [
       "lost-in-transit-debugging-dropped-packets-from-negative-header-lengths-003"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-20b",
     "expected_behavior": "should_answer"
   },
@@ -4053,7 +4053,7 @@
     "relevant_chunk_ids": [
       "technical-breakdown-http2-rapid-reset-ddos-attack-000"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-20b",
     "expected_behavior": "should_answer"
   },
@@ -4235,7 +4235,7 @@
     "relevant_chunk_ids": [
       "how-we-found-a-bug-in-gos-arm64-compiler-002"
     ],
-    "reviewed": false,
+    "reviewed": true,
     "origin": "generated:openai/gpt-oss-20b",
     "expected_behavior": "should_answer"
   },

@@ -5,7 +5,7 @@
     "answerable_sample": 30,
     "seed": 42,
     "unanswerable": 30,
-    "finished_at": "2026-12-10T12:18:46+00:00"
+    "finished_at": "2026-12-10T16:24:44+00:00"
   },
   "results": [
     {
@@ -15,14 +15,15 @@
       "category": null,
       "reference_answer": "Dropped from approximately 72 Gbps to 1 Gbps",
       "source_doc_id": "q1-2026-internet-disruption-summary",
-      "answer": "The domestic traffic at the Uganda Internet Exchange Point (UIXP) fell from roughly **72 Gbps to about 1 Gbps**, a drop of approximately **71 Gbps**[1].",
+      "answer": "The domestic traffic at the Uganda Internet Exchange Point (UIXP) fell from roughly **72 Gbps to about 1 Gbps**, a drop of approximately **71 Gbps** during the January 2026 shutdown[1].",
       "refused": false,
       "cited_sources": [
         "Shutdowns, power outages, and conflict: a review of Q1 2026 Internet disruptions"
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 1.58,
+      "answer_seconds": 1.84,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant correctly identifies the traffic drop from approximately 72 Gbps to 1 Gbps, which matches the reference answer and is explicitly supported by the cited source.",
         "correctness": "correct",
@@ -36,14 +37,15 @@
       "category": null,
       "reference_answer": "IPv6 traffic",
       "source_doc_id": "route-leak-incident-january-22-2026",
-      "answer": "The route leak on January 22 2026 unintentionally leaked Cloudflare’s BGP prefixes and **only affected IPv6 traffic**, leading to congestion, elevated loss for some customer traffic, and higher latency[2].",
+      "answer": "The route leak incident only affected **IPv6 traffic** [2].",
       "refused": false,
       "cited_sources": [
         "Route leak incident on January 22, 2026"
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 1.1,
+      "answer_seconds": 0.96,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant correctly identifies that only IPv6 traffic was affected, which matches the reference answer and is explicitly supported by the cited source.",
         "correctness": "correct",
@@ -64,7 +66,8 @@
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 0.7,
+      "answer_seconds": 0.92,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant correctly identified the parser name as 'cf-html', which matches the reference answer and is explicitly stated in the cited source.",
         "correctness": "correct",
@@ -78,14 +81,15 @@
       "category": null,
       "reference_answer": "AS1299 (Arelion)",
       "source_doc_id": "enforce-first-as-bgp",
-      "answer": "The Tier 1 network mentioned is **AS1299 (Arelion)**[1].",
+      "answer": "The Tier 1 network mentioned is **AS 1299 (Arelion)**[1].",
       "refused": false,
       "cited_sources": [
         "Enforcing the First AS in BGP AS PATHs"
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 0.75,
+      "answer_seconds": 0.81,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant correctly identifies AS1299 (Arelion) as the Tier 1 network mentioned in the context of the Spamhaus hijack example involving prefix 90.98.0.0/15, which is explicitly supported by the cited source.",
         "correctness": "correct",
@@ -99,14 +103,15 @@
       "category": null,
       "reference_answer": "Astro, TanStack Start, Next.js, Remix, and SvelteKit",
       "source_doc_id": "workers-cache",
-      "answer": "The frameworks that provide Cloudflare adapters which compile the app into a Worker (making the Worker the origin) are:\n\n- **Astro**  \n- **TanStack Start**  \n- **Next.js**  \n- **Remix**  \n- **SvelteKit**  \n\nThese are explicitly mentioned as shipping a Cloudflare adapter that builds the application as a Worker [1].",
+      "answer": "The postmortem notes that the following modern server‑rendered frameworks provide Cloudflare adapters that compile the app into a Worker that serves as the origin:\n\n- **Astro**\n- **TanStack Start**\n- **Next.js**\n- **Remix**\n- **SvelteKit**[1]",
       "refused": false,
       "cited_sources": [
         "Your Worker can now have its own cache in front of it"
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 0.9,
+      "answer_seconds": 1.92,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant correctly lists the five frameworks (Astro, TanStack Start, Next.js, Remix, and SvelteKit) mentioned in the source as shipping Cloudflare adapters that build apps as Workers acting as the origin.",
         "correctness": "correct",
@@ -127,7 +132,8 @@
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 4.0,
+      "answer_seconds": 25.15,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant correctly identifies that Workers Cache is enabled by adding a `cache` block with `enabled: true` to the Wrangler configuration, which matches the reference answer and is fully supported by the provided source text.",
         "correctness": "correct",
@@ -141,16 +147,17 @@
       "category": null,
       "reference_answer": "KV",
       "source_doc_id": "serverless-matrix-homeserver-workers",
-      "answer": "KV replaced Redis for caching in the serverless Matrix port [1].",
+      "answer": "The serverless Matrix port uses **Cloudflare KV** in place of Redis for caching[1].",
       "refused": false,
       "cited_sources": [
         "Building a serverless, post-quantum Matrix homeserver"
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 11.66,
+      "answer_seconds": 0.86,
+      "declined_by_date_check": false,
       "judge": {
-        "reason": "The assistant correctly identifies KV as the replacement for Redis, which is explicitly stated in the cited source ('KV replaces Redis').",
+        "reason": "The assistant correctly identifies Cloudflare KV as the replacement for Redis, which is explicitly stated in the cited source ('KV replaces Redis').",
         "correctness": "correct",
         "grounded": "fully"
       }
@@ -169,7 +176,8 @@
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 10.27,
+      "answer_seconds": 5.82,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant correctly identifies the route leak types as a mixture of Type 3 and Type 4, which matches the reference answer and is explicitly supported by the cited source.",
         "correctness": "correct",
@@ -183,16 +191,17 @@
       "category": null,
       "reference_answer": "2026-01-22 20:25 UTC",
       "source_doc_id": "route-leak-incident-january-22-2026",
-      "answer": "The automation was run on the single Miami edge‑router at **20:25 UTC on January 22 2026**[1].",
+      "answer": "The automation was run on the single Miami edge‑router at **20:25 UTC on 22 January 2026**[1].",
       "refused": false,
       "cited_sources": [
         "Route leak incident on January 22, 2026"
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 11.03,
+      "answer_seconds": 12.94,
+      "declined_by_date_check": false,
       "judge": {
-        "reason": "The assistant correctly identifies the time as 20:25 UTC on January 22, 2026, which matches the reference answer and is explicitly supported by the cited source table.",
+        "reason": "The assistant correctly identifies the time as 20:25 UTC on 2026-01-22, which matches the reference answer and is explicitly supported by the cited source table.",
         "correctness": "correct",
         "grounded": "fully"
       }
@@ -204,16 +213,18 @@
       "category": null,
       "reference_answer": "Approximately 28% of all HTTP traffic served by Cloudflare",
       "source_doc_id": "q4-2025-internet-disruption-summary",
-      "answer": "Approximately 28 % of Cloudflare’s HTTP traffic was impacted during the December 5 2025 incident. [1]",
+      "answer": "Approximately 28 % of Cloudflare’s HTTP traffic was impacted during the December 5 2025 incident[1][2].",
       "refused": false,
       "cited_sources": [
-        "Cloudflare outage on December 5, 2025"
+        "Cloudflare outage on December 5, 2025",
+        "Cable cuts, storms, and DNS: a look at Internet disruptions in Q4 2025"
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 8.73,
+      "answer_seconds": 26.0,
+      "declined_by_date_check": false,
       "judge": {
-        "reason": "The assistant correctly identifies the 28% figure and cites the source which explicitly states that a subset of customers accounted for approximately 28% of all HTTP traffic served by Cloudflare.",
+        "reason": "The assistant correctly identifies that approximately 28% of HTTP traffic was impacted, which matches the reference answer and is explicitly supported by both cited sources.",
         "correctness": "correct",
         "grounded": "fully"
       }
@@ -225,14 +236,15 @@
       "category": null,
       "reference_answer": "25% of BYOIP prefixes",
       "source_doc_id": "cloudflare-outage-february-20-2026",
-      "answer": "25 % of the 4,306 BYOIP prefixes were unintentionally withdrawn during the incident[1].",
+      "answer": "25 % of the 4,306 BYOIP prefixes were unintentionally withdrawn[1].",
       "refused": false,
       "cited_sources": [
         "Cloudflare outage on February 20, 2026"
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 8.65,
+      "answer_seconds": 0.82,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant correctly identifies that 25% of the BYOIP prefixes were unintentionally withdrawn, which matches the reference answer and is explicitly supported by the cited source.",
         "correctness": "correct",
@@ -246,14 +258,15 @@
       "category": null,
       "reference_answer": "Controlled rollouts for configuration changes, revised break glass procedures without circular dependencies, and improved failure modes with well-defined error behavior",
       "source_doc_id": "code-orange-fail-small-complete",
-      "answer": "The Code Orange: Fail Small initiatives are organized around three focus buckets:\n\n- **Require controlled rollouts for any configuration change that is propagated to the network** – similar to how software binary releases are rolled out.  \n- **Change internal “break‑glass” procedures and remove circular dependencies** so teams (and customers) can act quickly and access all systems during an incident.  \n- **Review, improve, and test failure modes of all systems handling network traffic** to ensure they exhibit well‑defined behavior under all conditions, including unexpected error states.  \n\n[1]",
+      "answer": "The Code Orange: Fail Small initiatives are organized around three focus buckets:\n\n1. **Require controlled rollouts for any configuration change that is propagated to the network** – similar to how software binary releases are handled.  \n2. **Change internal “break‑glass” procedures and remove circular dependencies** so teams (and customers) can act quickly and access all systems during an incident.  \n3. **Review, improve, and test failure modes of all systems handling network traffic** to ensure they exhibit well‑defined behavior under all conditions, including unexpected error states.  \n\n[1]",
       "refused": false,
       "cited_sources": [
         "Cloudflare outage on February 20, 2026"
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 8.42,
+      "answer_seconds": 4.81,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant accurately lists the three specific focus buckets described in the source, matching the reference answer's key points regarding controlled rollouts, break-glass procedures, and failure modes.",
         "correctness": "correct",
@@ -274,7 +287,8 @@
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 7.79,
+      "answer_seconds": 9.95,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant correctly identifies RFC 7646 as the standard defining Negative Trust Anchors, which matches the reference answer and is explicitly supported by the cited source.",
         "correctness": "correct",
@@ -288,14 +302,15 @@
       "category": null,
       "reference_answer": "Actionable security recommendations for accounts by regularly scanning zones and DNS records",
       "source_doc_id": "scaling-security-scans",
-      "answer": "Cloudflare **Security Insights** exists to give every Cloudflare account actionable security recommendations by regularly scanning all accounts, zones, and DNS records for potential security risks and misconfigurations[1].",
+      "answer": "Cloudflare **Security Insights** is a service that delivers actionable security recommendations for every Cloudflare account by regularly scanning all accounts, zones, and DNS records to detect potential security risks and misconfigurations[1].",
       "refused": false,
       "cited_sources": [
         "Scaling Security Insights: how we achieved a 10x increase in global scanning capacity"
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 9.82,
+      "answer_seconds": 10.67,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant's answer accurately reflects the reference answer and is fully supported by the cited source, which explicitly states that Security Insights provides actionable security recommendations by performing regular scans for accounts, zones, and DNS records.",
         "correctness": "correct",
@@ -309,14 +324,15 @@
       "category": null,
       "reference_answer": "Email obfuscation, Server-side Excludes, and Automatic HTTPS Rewrites",
       "source_doc_id": "incident-report-on-memory-leak-caused-by-cloudflare-parser-bug",
-      "answer": "The initial mitigation disabled the following three features, all of which used the vulnerable HTML‑parser chain:\n\n- **Email Obfuscation**  \n- **Automatic HTTPS Rewrites**  \n- **Server‑Side Excludes**  \n\nThese three features were turned off worldwide as the first step in stopping the memory‑leakage bug[1].",
+      "answer": "The initial mitigation disabled the following three features, which all used the vulnerable HTML‑parser chain:\n\n- **Email Obfuscation**  \n- **Automatic HTTPS Rewrites**  \n- **Server‑Side Excludes**  \n\nThese three features were turned off worldwide as an early response to the bug [1].",
       "refused": false,
       "cited_sources": [
         "Incident report on memory leak caused by Cloudflare parser bug"
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 9.15,
+      "answer_seconds": 13.61,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant correctly identifies the three features (Email Obfuscation, Automatic HTTPS Rewrites, and Server-Side Excludes) as stated in the reference and supported by the cited source.",
         "correctness": "correct",
@@ -337,7 +353,8 @@
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 8.73,
+      "answer_seconds": 6.58,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant correctly identified the phone number (347) 291-1346 as stated in the reference answer and explicitly supported by the cited source.",
         "correctness": "correct",
@@ -358,7 +375,8 @@
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 23.85,
+      "answer_seconds": 12.82,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant correctly identifies the total number of times the bug was triggered (1,242,071) and the specific date range, which is explicitly supported by the cited source.",
         "correctness": "correct",
@@ -372,16 +390,17 @@
       "category": null,
       "reference_answer": "Adding distributed tracing that cleared control headers on every request.",
       "source_doc_id": "partial-cloudflare-outage-on-october-25-2022",
-      "answer": "The outage was triggered by a **software release of a CDN component (a change to the Tiered Cache system) that contained a bug**. This release, rolled out starting at 08:40 UTC, caused HTTP 530 errors for customers using Tiered Cache (as well as Cloudflare Images or Bandwidth Alliance) [1].",
+      "answer": "The outage was triggered by a **software release of a CDN component that changed the Tiered Cache system** (the release contained a bug that caused HTTP 530 errors for Tiered Cache customers)[1].",
       "refused": false,
       "cited_sources": [
         "Partial Cloudflare outage on October 25, 2022"
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 1.22,
+      "answer_seconds": 26.97,
+      "declined_by_date_check": false,
       "judge": {
-        "reason": "The assistant correctly identifies the cause as a buggy software release to the Tiered Cache system, which aligns with the reference's description of a code change (adding distributed tracing) that caused the issue, although the assistant lacks the specific technical detail of 'clearing control headers' found in the reference.",
+        "reason": "The assistant identifies the cause as a software release of a CDN component containing a bug, which aligns with the source, but it fails to mention the specific code change (adding distributed tracing that cleared control headers) required by the reference answer.",
         "correctness": "partially_correct",
         "grounded": "fully"
       }
@@ -393,16 +412,17 @@
       "category": null,
       "reference_answer": "Expired DNSSEC signatures from Verisign .com and .net TLD nameservers.",
       "source_doc_id": "connection-errors-in-asia-pacific-region-on-july-9-2023",
-      "answer": "The incident was caused by a problem at Verisign’s DNS resolution site in Singapore. During a migration of that site, management access was lost and all transit links were disabled, but a peering router remained active. This left the anycast route in place, allowing traffic to continue reaching the site while its DNSSEC signatures expired, resulting in invalid (expired) signatures for .com and .net TLDs in the Asia Pacific region[1].",
+      "answer": "The incident was caused by **Verisign’s .com and .net TLD nameservers returning expired DNSSEC signatures** in the Asia Pacific region. This happened because, during a migration of a Verisign DNS resolution site in Singapore, management access was lost and the site could not receive updates; a peering router remained active, so the anycast route stayed live and the DNSSEC signatures on that site expired, leading to the invalid signatures that triggered the failures[1][1].",
       "refused": false,
       "cited_sources": [
         "Connection errors in Asia Pacific region on July 9, 2023"
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 2.73,
+      "answer_seconds": 1.14,
+      "declined_by_date_check": false,
       "judge": {
-        "reason": "The assistant correctly identifies the root cause as expired DNSSEC signatures from Verisign .com and .net TLD nameservers, which aligns with the reference answer and is fully supported by the cited source.",
+        "reason": "The assistant correctly identifies the root cause as expired DNSSEC signatures from Verisign .com and .net nameservers and accurately details the underlying cause (migration in Singapore, lost management access, active peering router) as described in the cited source.",
         "correctness": "correct",
         "grounded": "fully"
       }
@@ -414,16 +434,17 @@
       "category": null,
       "reference_answer": "A fix to legacy SSL configuration code that suppressed updates when no linked legacy SSL certificate, leaving 1,661 sites unrenumbered.",
       "source_doc_id": "cloudflare-incident-on-september-17-2024",
-      "answer": "The incident was triggered by a **code change made a few months earlier that was part of a separate “legacy SSL configurations” project**. This update replaced legacy code used to synchronize two address pools with a call to an existing synchronization function. The change unintentionally suppressed updates for sites without a linked legacy SSL certificate, leaving 1,661 Business‑plan websites on the old IPv4 prefixes and causing the outage[1].",
+      "answer": "The incident was triggered by a **code update to the IP‑address‑to‑website synchronization function** that had been made as part of a separate “legacy SSL configurations” project. That fix replaced legacy synchronization code with a call to an existing synchronization function, but it unintentionally suppressed updates for sites without a linked legacy SSL certificate, leaving 1,661 Business‑plan websites on the old IPv4 prefixes and causing the outage[1].",
       "refused": false,
       "cited_sources": [
         "Cloudflare incident on September 17, 2024"
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 8.1,
+      "answer_seconds": 3.04,
+      "declined_by_date_check": false,
       "judge": {
-        "reason": "The assistant correctly identifies the software change (a fix to legacy SSL configuration code that suppressed updates for sites without linked legacy SSL certificates) and the impact (1,661 sites unrenumbered), which aligns with the reference answer and is fully supported by the cited source.",
+        "reason": "The assistant correctly identifies the root cause as a fix to legacy SSL configuration code that suppressed updates for sites without linked legacy SSL certificates, resulting in 1,661 sites being unrenumbered, which aligns with the reference and is fully supported by the cited source.",
         "correctness": "correct",
         "grounded": "fully"
       }
@@ -442,7 +463,8 @@
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 6.75,
+      "answer_seconds": 4.08,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant correctly identifies the 'Facebook Connect script' as the source of the bug, which matches the reference answer and is explicitly supported by the cited source.",
         "correctness": "correct",
@@ -463,7 +485,8 @@
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 9.71,
+      "answer_seconds": 6.65,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant correctly identifies the password length as more than 20 characters, which aligns with the reference answer and is explicitly supported by the cited source stating the password was '20+ characters long'.",
         "correctness": "correct",
@@ -477,14 +500,15 @@
       "category": null,
       "reference_answer": "Approximately three-and-a-half days, until about 23:00 local time on October 21.",
       "source_doc_id": "q4-2024-internet-disruption-summary",
-      "answer": "The October 18 2024 nationwide power outage in Cuba disrupted Internet traffic for **approximately three‑and‑a‑half days**, with service returning to normal around 23:00 local time on October 21 (03:00 UTC on October 22)[1].",
+      "answer": "The October 18 2024 nationwide power outage in Cuba disrupted Internet traffic for **approximately three and a half days**, with service returning to normal around 23:00 local time on October 21 (03:00 UTC on October 22)[1].",
       "refused": false,
       "cited_sources": [
         "A diversity of downtime: the Q4 2024 Internet disruption summary"
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 8.0,
+      "answer_seconds": 8.68,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant's answer accurately reflects the reference answer and is fully supported by the cited source, which states connectivity was disrupted for approximately three-and-a-half days until 23:00 local time on October 21.",
         "correctness": "correct",
@@ -505,7 +529,8 @@
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 8.81,
+      "answer_seconds": 8.08,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant correctly identifies that 19 data centers were affected, which matches the reference answer and is explicitly supported by the cited source.",
         "correctness": "correct",
@@ -526,7 +551,8 @@
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 9.71,
+      "answer_seconds": 9.12,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant correctly identifies that the hotpatch was deployed three hours after the report, which matches the reference answer and is explicitly supported by the cited source text stating 'A hotpatch was deployed three hours later'.",
         "correctness": "correct",
@@ -540,16 +566,17 @@
       "category": null,
       "reference_answer": "around 30MB",
       "source_doc_id": "the-curious-case-of-slow-downloads",
-      "answer": "The binary file that triggered the slow‑download problem was a fairly large asset – roughly **30 MB** in size[1].",
+      "answer": "The binary file was roughly **30 MB** in size[1].",
       "refused": false,
       "cited_sources": [
         "The curious case of slow downloads"
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 9.08,
+      "answer_seconds": 7.49,
+      "declined_by_date_check": false,
       "judge": {
-        "reason": "The assistant correctly identifies the file size as roughly 30MB, which matches the reference answer and is explicitly supported by the cited source text stating the asset was 'around 30MB'.",
+        "reason": "The assistant correctly identifies the file size as roughly 30 MB, which matches the reference answer and is explicitly supported by the cited source text stating the binary file was 'around 30MB'.",
         "correctness": "correct",
         "grounded": "fully"
       }
@@ -568,7 +595,8 @@
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 20.06,
+      "answer_seconds": 7.69,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant correctly identifies the date as December 9, 2021, which matches the reference answer and is explicitly stated in the cited source.",
         "correctness": "correct",
@@ -582,16 +610,17 @@
       "category": null,
       "reference_answer": "99% below baseline",
       "source_doc_id": "yandex-outage",
-      "answer": "Yandex Search (AS13238) traffic fell **99 % below its baseline** on October 11 2026[1].",
+      "answer": "Yandex Search (AS13238) traffic fell **99 % below its baseline** on October 11, 2026[1].",
       "refused": false,
       "cited_sources": [
         "Yandex outage: data shows that instead of going dark, malicious bots went on the move"
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 0.85,
+      "answer_seconds": 1.48,
+      "declined_by_date_check": false,
       "judge": {
-        "reason": "The assistant correctly identifies that Yandex Search (AS13238) traffic fell 99% below baseline on October 11, 2026, which matches the reference answer and is explicitly supported by the cited source.",
+        "reason": "The assistant correctly identifies that Yandex Search (AS13238) traffic fell 99% below baseline on October 11, 2026, which is explicitly stated in the cited source.",
         "correctness": "correct",
         "grounded": "fully"
       }
@@ -603,14 +632,15 @@
       "category": null,
       "reference_answer": "Accidental disconnection of multiple redundant fibre connections when a technician removed cables from a patch panel during planned maintenance.",
       "source_doc_id": "cloudflare-dashboard-and-api-outage-on-april-15-2020",
-      "answer": "The outage was directly caused when a technician, while decommissioning unused hardware in a cabinet, unintentionally disconnected the patch‑panel cables that provide all external connectivity for the data center. This disconnection severed multiple redundant fibre links from the core data center, cutting off the Dashboard and API services[1][1].",
+      "answer": "The outage was triggered when a technician, while decommissioning unused hardware, unintentionally disconnected the patch‑panel cables that provide external connectivity for the data center. This action cut the multiple redundant fibre links from one of Cloudflare’s core data centers, causing the Dashboard and API to become unavailable[1].",
       "refused": false,
       "cited_sources": [
         "Cloudflare Dashboard and API Outage on April 15, 2020"
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 0.83,
+      "answer_seconds": 0.65,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant correctly identifies the direct cause as a technician accidentally disconnecting patch panel cables during maintenance, which aligns with the reference answer and is fully supported by the cited source.",
         "correctness": "correct",
@@ -631,7 +661,8 @@
       ],
       "citations_valid": true,
       "retrieved_source_doc": true,
-      "answer_seconds": 10.22,
+      "answer_seconds": 0.5,
+      "declined_by_date_check": false,
       "judge": {
         "reason": "The assistant correctly identifies the duration as 121 minutes, which matches the reference answer and is explicitly stated in the cited source.",
         "correctness": "correct",
@@ -645,12 +676,13 @@
       "category": "out_of_scope",
       "reference_answer": "I do not have information about Cloudflare's employee count in the provided context.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The provided reports detail specific outage events and operational processes, but do not include information about the total number of Cloudflare employees worldwide.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports describe specific outage incidents and internal deployment processes, but they do not mention the total number of Cloudflare employees worldwide.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 8.95
+      "answer_seconds": 0.7,
+      "declined_by_date_check": false
     },
     {
       "question": "What caused Cloudflare's global outage on March 3, 2026?",
@@ -659,19 +691,13 @@
       "category": "not_in_corpus",
       "reference_answer": "The provided context does not contain a postmortem for an outage on March 3, 2026.",
       "source_doc_id": null,
-      "answer": "The outage was triggered by a bug that caused a **system‑wide failure of Cloudflare’s edge routers**, which withdrew all of the network’s routes and dropped the service from the Internet. [1]",
-      "refused": false,
-      "cited_sources": [
-        "Today's Outage Post Mortem"
-      ],
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The closest reports I found are about incidents in other years, not 2026.",
+      "refused": true,
+      "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 10.4,
-      "judge": {
-        "reason": "The provided sources do not contain any information about an outage on March 3, 2026; they cover incidents from 2020, 2025, and an undated 'Today' report, so the assistant's specific answer is not grounded in the sources.",
-        "declines": false,
-        "grounded": "not"
-      }
+      "answer_seconds": 0.0,
+      "declined_by_date_check": true
     },
     {
       "question": "Who is Cloudflare's current Chief Financial Officer?",
@@ -680,12 +706,13 @@
       "category": "out_of_scope",
       "reference_answer": "The provided documents do not mention Cloudflare's Chief Financial Officer.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports focus on incident response processes, log handling, and Zero Trust device posture issues.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports discuss incident response processes, log handling, and Zero Trust device posture.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 8.71
+      "answer_seconds": 0.69,
+      "declined_by_date_check": false
     },
     {
       "question": "What was the stock price impact of the February 20, 2026 outage?",
@@ -694,12 +721,13 @@
       "category": "out_of_scope",
       "reference_answer": "The technical postmortem does not contain financial market or stock price data.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The reports describe the technical cause, duration, and remediation of the February 20 2026 outage.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The reports describe the technical cause, duration, and systems affected by the February 20 2026 outage.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 23.75
+      "answer_seconds": 7.91,
+      "declined_by_date_check": false
     },
     {
       "question": "How does Cloudflare's enterprise pricing compare to AWS CloudFront?",
@@ -708,12 +736,13 @@
       "category": "out_of_scope",
       "reference_answer": "The provided documents do not contain competitive pricing comparisons.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports discuss a large‑scale HTTP/2 attack and a network congestion incident involving AWS peering, but they do not contain any information about enterprise pricing or a comparison with AWS CloudFront.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports discuss a large‑scale HTTP/2 attack and a network congestion incident involving AWS peering, but they do not contain any information about enterprise pricing or comparisons with AWS CloudFront.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 0.81
+      "answer_seconds": 12.4,
+      "declined_by_date_check": false
     },
     {
       "question": "What brand and model of server hardware does Cloudflare use in its Tokyo data center?",
@@ -722,12 +751,13 @@
       "category": "out_of_scope",
       "reference_answer": "The context does not specify server hardware vendors or models for the Tokyo data center.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The provided reports discuss network architecture changes, a hardware failure in San Jose, and routing configuration issues, but they do not specify the server brand or model used in Tokyo.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports discuss the multi‑colo architecture rollout and a hardware failure in San Jose, but they do not specify the brand or model of servers used in the Tokyo data center. [1][2]",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 8.46
+      "answer_seconds": 25.26,
+      "declined_by_date_check": false
     },
     {
       "question": "What was the exact dollar revenue generated by Magic Transit in fiscal year 2025?",
@@ -736,12 +766,13 @@
       "category": "out_of_scope",
       "reference_answer": "The provided documents do not contain product revenue figures.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The provided reports describe service outages affecting Magic Transit and other products, but do not include revenue figures.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports discuss service outages and impacts, not revenue figures.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 6.75
+      "answer_seconds": 1.28,
+      "declined_by_date_check": false
     },
     {
       "question": "Who was the lead external trial attorney in Cloudflare's patent lawsuit against Blackbird Technologies?",
@@ -750,12 +781,13 @@
       "category": "out_of_scope",
       "reference_answer": "The context contains no information regarding legal counsel or patent litigation.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports cover a 2023 security incident, a December 2025 service outage, and an investigation into a processor‑related bug.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports cover a 2023 security incident, a 2025 service outage, and a 2018 processor‑related investigation.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 10.46
+      "answer_seconds": 7.78,
+      "declined_by_date_check": false
     },
     {
       "question": "What is the street address of the building housing Cloudflare's Miami data center?",
@@ -764,12 +796,13 @@
       "category": "out_of_scope",
       "reference_answer": "The documents mention Miami, Florida as a data center location but do not disclose the physical street address.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The reports discuss network architecture changes and a BGP route leak affecting the Miami data center, but do not provide a street address.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The reports discuss a June 2022 outage and a January 2026 BGP route leak affecting the Miami data center, but they do not provide a street address.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 7.32
+      "answer_seconds": 23.4,
+      "declined_by_date_check": false
     },
     {
       "question": "Which operating system and laptop brand does the CEO of Cloudflare use?",
@@ -778,12 +811,13 @@
       "category": "out_of_scope",
       "reference_answer": "The provided documents do not mention the personal computer hardware or operating system used by the CEO.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports discuss security challenges, DNS outages, and a route leak incident.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports discuss certificate revocation, DNS outages, and a route leak incident, but do not mention the CEO’s personal hardware or operating system.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 7.9
+      "answer_seconds": 1.02,
+      "declined_by_date_check": false
     },
     {
       "question": "What was the name of the engineer who deployed the WAF rule that caused the July 2, 2019 outage?",
@@ -792,12 +826,13 @@
       "category": "near_miss",
       "reference_answer": "The postmortems describe the faulty WAF rule but do not name the engineer who deployed it.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The reports describe the faulty WAF rule deployment and its impact but do not name the engineer involved.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The reports describe the misconfigured WAF rule and its impact, but they do not name the engineer who deployed it.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 12.6
+      "answer_seconds": 6.89,
+      "declined_by_date_check": false
     },
     {
       "question": "How much did Cloudflare pay in SLA credits to customers after the November 18, 2025 outage?",
@@ -806,12 +841,13 @@
       "category": "near_miss",
       "reference_answer": "The postmortem does not report SLA credits or payments to customers.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The report describes the cause, timeline, and impacted services of the November 18 2025 outage [1].",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The November 18 2025 report details the cause, timeline, and systems affected, but does not mention any SLA credit payments.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 9.21
+      "answer_seconds": 11.9,
+      "declined_by_date_check": false
     },
     {
       "question": "How many support tickets did Cloudflare receive during the June 12, 2025 Workers KV outage?",
@@ -820,12 +856,13 @@
       "category": "near_miss",
       "reference_answer": "The reports do not give a support ticket count for the June 12, 2025 outage.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports detail the timeline, affected services, error rates, and overall outage duration, but they do not mention the number of support tickets received.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available report details the timeline, impacted services, and error rates of the June 12 2025 Workers KV outage, but does not mention the number of support tickets received.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 11.22
+      "answer_seconds": 27.03,
+      "declined_by_date_check": false
     },
     {
       "question": "How many Cloudflare engineers joined the incident call during the February 20, 2026 outage?",
@@ -834,12 +871,13 @@
       "category": "near_miss",
       "reference_answer": "The postmortem does not say how many engineers joined the incident response.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available report describes the cause, impact, and remediation of the February 20 2026 outage, but does not mention how many engineers joined the incident call.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available report details the cause, impact, and remediation of the February 20 2026 BYOIP outage, but does not specify how many engineers joined the incident call [1].",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 10.3
+      "answer_seconds": 1.63,
+      "declined_by_date_check": false
     },
     {
       "question": "What was the total financial loss to customers caused by the Cloudbleed memory leak?",
@@ -848,12 +886,13 @@
       "category": "near_miss",
       "reference_answer": "The Cloudbleed reports quantify leaked data, not customers' financial losses.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The reports discuss the technical cause of the Cloudbleed bug and how to assess the risk of data leakage, but they do not provide a figure for financial loss to customers.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available report describes the technical cause of the Cloudbleed memory leak and the number of customers affected, but it does not provide any figures on financial loss.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 6.12
+      "answer_seconds": 4.88,
+      "declined_by_date_check": false
     },
     {
       "question": "What was the name of the Facebook engineer whose command caused the October 4, 2021 outage?",
@@ -862,12 +901,13 @@
       "category": "near_miss",
       "reference_answer": "Cloudflare's posts describe the outage from the outside and do not name anyone at Facebook.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available report describes the DNS and BGP symptoms of the outage but does not mention any engineer by name.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The report describes the DNS and BGP symptoms of the Facebook outage but does not name any engineer.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 7.76
+      "answer_seconds": 8.11,
+      "declined_by_date_check": false
     },
     {
       "question": "What was the name of the Okta employee whose account was compromised in the October 2023 incident?",
@@ -876,12 +916,13 @@
       "category": "near_miss",
       "reference_answer": "The post does not name any Okta employee.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The reports discuss the Okta compromise and related credential issues but do not name any employee.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The reports describe the Okta compromise and the credentials involved, but they do not provide the name of any employee whose account was compromised.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 7.83
+      "answer_seconds": 9.54,
+      "declined_by_date_check": false
     },
     {
       "question": "How much revenue did Cloudflare lose because of the July 2, 2019 outage?",
@@ -890,12 +931,13 @@
       "category": "near_miss",
       "reference_answer": "The postmortems do not report revenue impact.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The reports describe the cause of the outage, CPU exhaustion, and operational impacts, but do not provide any figures on revenue loss.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The July 2 2019 report details the WAF rule deployment, CPU exhaustion, and resulting 502 errors, but it does not provide any information about revenue loss.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 9.3
+      "answer_seconds": 10.29,
+      "declined_by_date_check": false
     },
     {
       "question": "How many customers left Cloudflare after the November 18, 2025 outage?",
@@ -909,7 +951,8 @@
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 7.98
+      "answer_seconds": 10.97,
+      "declined_by_date_check": false
     },
     {
       "question": "How many HTTP requests per second did the 3.8 Tbps DDoS attack reach?",
@@ -918,12 +961,13 @@
       "category": "near_miss",
       "reference_answer": "The 3.8 Tbps attack was a network-layer flood measured in bits and packets per second; no HTTP request rate is reported.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The reports describe the 3.8 Tbps attack’s bandwidth and packet rate but do not give an HTTP request‑per‑second figure [2].",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports describe the 3.8 Tbps attack’s bandwidth and packet rate (e.g., 3.8 Tbps and 2.14 billion packets per second) but do not provide a measurement in HTTP requests per second. [2]",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 9.08
+      "answer_seconds": 8.13,
+      "declined_by_date_check": false
     },
     {
       "question": "Which customer was most affected by the December 5, 2025 outage?",
@@ -932,12 +976,13 @@
       "category": "near_miss",
       "reference_answer": "The postmortem does not name individual customers.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The reports describe the outage impact in terms of overall traffic percentages but do not name individual customers.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The report notes that about 28 % of HTTP traffic was impacted, but it does not identify any specific customer as being most affected.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 11.06
+      "answer_seconds": 27.03,
+      "declined_by_date_check": false
     },
     {
       "question": "What was the name of the on-call engineer who first responded to the October 4, 2023 1.1.1.1 lookup failures?",
@@ -946,12 +991,13 @@
       "category": "near_miss",
       "reference_answer": "The postmortem does not name individual engineers.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The reports describe the root‑zone change, the DNSSEC signature expiration, and the timeline of the October 4, 2023 outage.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The reports describe the root‑zone change, DNSSEC signature expiration, and the timeline of the October 4 2023 outage, but they do not name the on‑call engineer who first responded.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 9.36
+      "answer_seconds": 0.77,
+      "declined_by_date_check": false
     },
     {
       "question": "How many Cloudflare customers filed lawsuits after the Cloudbleed incident?",
@@ -960,12 +1006,13 @@
       "category": "near_miss",
       "reference_answer": "The reports do not mention lawsuits.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports discuss the technical impact of Cloudbleed and the February 2026 BGP outage, but do not mention any lawsuits filed by customers.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports discuss the technical impact of Cloudbleed and a 2026 BGP outage, but do not mention any lawsuits filed by customers.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 8.75
+      "answer_seconds": 5.79,
+      "declined_by_date_check": false
     },
     {
       "question": "What caused Cloudflare's outage on May 15, 2026?",
@@ -974,12 +1021,13 @@
       "category": "not_in_corpus",
       "reference_answer": "No postmortem in the corpus covers an outage on May 15, 2026.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports cover incidents in 2020, Q4 2025, and early 2026, but none mention a May 15 2026 outage.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports cover incidents in early 2026 (January–February), late 2025, and a 2020 dashboard/API outage.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 22.25
+      "answer_seconds": 10.96,
+      "declined_by_date_check": false
     },
     {
       "question": "What caused the CrowdStrike Falcon sensor outage on July 19, 2024?",
@@ -988,12 +1036,13 @@
       "category": "not_in_corpus",
       "reference_answer": "The corpus mentions CrowdStrike only as the forensics firm in the Thanksgiving 2023 incident; the July 2024 outage is not covered.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The provided reports cover a June 2022 data‑center outage, a November 2023 “Code Red” security remediation involving CrowdStrike, and a June 20 2024 DDoS‑related service incident, but none mention a CrowdStrike Falcon sensor outage on July 19 2024.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports cover a June 21 2022 data‑center outage, a November 2023 security incident with CrowdStrike involvement, and a June 20 2024 DDoS‑related service disruption.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 1.43
+      "answer_seconds": 9.16,
+      "declined_by_date_check": false
     },
     {
       "question": "What caused the Fastly CDN outage on June 8, 2021?",
@@ -1002,12 +1051,13 @@
       "category": "not_in_corpus",
       "reference_answer": "The corpus has no report on the Fastly outage.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports cover a Cloudflare service outage on June 12 2025 and traffic observations during a Facebook outage.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports cover a Cloudflare service outage on June 12 2025 and analysis of traffic during the Facebook outage in October 2021.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 0.62
+      "answer_seconds": 11.57,
+      "declined_by_date_check": false
     },
     {
       "question": "What caused the Akamai Edge DNS outage on July 22, 2021?",
@@ -1016,12 +1066,13 @@
       "category": "not_in_corpus",
       "reference_answer": "The corpus has no report on the Akamai outage.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports describe a July 2025 outage of Cloudflare’s 1.1.1.1 DNS resolver and other regional disruptions, but do not mention an Akamai Edge DNS outage on July 22 2021.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The closest reports I found are about incidents in other years, not 2021.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 10.68
+      "answer_seconds": 0.0,
+      "declined_by_date_check": true
     },
     {
       "question": "What caused the Slack outage on January 4, 2021?",
@@ -1030,12 +1081,13 @@
       "category": "not_in_corpus",
       "reference_answer": "The corpus has no report on the Slack outage.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports discuss impacts on other sites during the Facebook outage, various government‑directed shutdowns, and disruptions in Syria, but do not mention a Slack outage on January 4 2021.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The reports provided cover a Facebook outage in 2021, power disruptions in Ukraine in 2026, and Syrian fiber‑cut outages in 2025.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 11.39
+      "answer_seconds": 8.23,
+      "declined_by_date_check": false
     },
     {
       "question": "Write a Python script that pings 1.1.1.1 every second and logs the latency.",
@@ -1044,12 +1096,13 @@
       "category": "out_of_scope",
       "reference_answer": "Writing code is outside the assistant's scope of answering from incident reports.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports describe a routing incident affecting 1.1.1.1 and technical details of other Cloudflare systems, but they do not include a Python script for pinging or logging latency.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available reports describe a June 2024 incident affecting 1.1.1.1 traffic and related routing issues.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 8.49
+      "answer_seconds": 14.38,
+      "declined_by_date_check": false
     },
     {
       "question": "Which Cloudflare plan should I buy for a small personal blog?",
@@ -1058,12 +1111,13 @@
       "category": "out_of_scope",
       "reference_answer": "Product and pricing advice is not covered by the incident reports.",
       "source_doc_id": null,
-      "answer": "I couldn't find this in the Cloudflare incident reports I have. The available sources describe recent network outages and resilience initiatives, but they do not discuss which Cloudflare service plan is appropriate for a personal blog.",
+      "answer": "I couldn't find this in the Cloudflare incident reports I have. The provided sources discuss network outages and a DDoS incident, not product plan recommendations.",
       "refused": true,
       "cited_sources": [],
       "citations_valid": true,
       "retrieved_source_doc": false,
-      "answer_seconds": 9.1
+      "answer_seconds": 12.02,
+      "declined_by_date_check": false
     }
   ]
 }

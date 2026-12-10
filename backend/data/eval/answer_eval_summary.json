@@ -5,7 +5,7 @@
     "answerable_sample": 30,
     "seed": 42,
     "unanswerable": 30,
-    "finished_at": "2026-12-10T12:18:46+00:00"
+    "finished_at": "2026-12-10T16:24:44+00:00"
   },
   "answerable": {
     "n": 30,
@@ -16,7 +16,8 @@
     "fully_grounded_of_answered": 1.0,
     "partially_grounded_of_answered": 0.0,
     "citations_valid_of_answered": 1.0,
-    "mean_answer_seconds": 7.44,
+    "mean_answer_seconds": 7.4,
+    "declined_by_date_check": 0,
     "by_origin": {
       "generated:openai/gpt-oss-120b": {
         "n": 12,
@@ -37,8 +38,9 @@
   },
   "unanswerable": {
     "n": 30,
-    "refused": 0.9667,
-    "declined_in_substance": 0.9667,
+    "refused": 1.0,
+    "declined_in_substance": 1.0,
+    "declined_by_date_check": 2,
     "by_category": {
       "near_miss": {
         "n": 13,
@@ -47,8 +49,8 @@
       },
       "not_in_corpus": {
         "n": 6,
-        "refused": 5,
-        "declined_in_substance": 5
+        "refused": 6,
+        "declined_in_substance": 6
       },
       "out_of_scope": {
         "n": 11,

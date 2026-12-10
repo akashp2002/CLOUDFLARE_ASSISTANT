@@ -1,0 +1,310 @@
+{
+  "method": "split by source post, balanced by question origin; tune on one half, score the other",
+  "seed": 7,
+  "grid": {
+    "bm25_weight": [
+      1.0,
+      1.25,
+      1.5,
+      2.0,
+      2.5,
+      3.0
+    ],
+    "rrf_k": [
+      20,
+      40,
+      60,
+      80
+    ],
+    "depth": [
+      10,
+      20
+    ],
+    "candidates": [
+      5,
+      8,
+      10,
+      15
+    ]
+  },
+  "untuned": {
+    "bm25_weight": 1.0,
+    "rrf_k": 60,
+    "depth": 10,
+    "candidates": 15
+  },
+  "shipped": {
+    "bm25_weight": 1.5,
+    "rrf_k": 60,
+    "depth": 10,
+    "candidates": 8
+  },
+  "halves": {
+    "A": {
+      "posts": [
+        "1-1-1-1-lookup-failures-on-october-4th-2023",
+        "5-december-2025-outage",
+        "500-tbps-of-capacity",
+        "a-byzantine-failure-in-the-real-world",
+        "a-debugging-story-corrupt-packets-in-afxdp-kernel-bug-or-user-error",
+        "a-post-mortem-on-this-mornings-incident",
+        "analysis-of-todays-centurylink-level-3-outage",
+        "bgp-route-leak-venezuela",
+        "cloudflare-1-1-1-1-incident-on-july-14-2025",
+        "cloudflare-dashboard-and-api-outage-on-april-15-2020",
+        "cloudflare-incident-on-august-21-2025",
+        "cloudflare-incident-on-january-24th-2023",
+        "cloudflare-incident-on-june-20-2024",
+        "cloudflare-incident-on-october-30-2023",
+        "cloudflare-incident-on-september-17-2024",
+        "cloudflare-outage",
+        "cloudflare-service-outage-june-12-2025",
+        "cloudflares-view-of-the-rogers-communications-outage-in-canada",
+        "cname-a-record-order-dns-standards",
+        "copy-fail-linux-vulnerability-mitigation",
+        "deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage",
+        "enforce-first-as-bgp",
+        "how-cloudflare-mitigated-yet-another-okta-compromise",
+        "how-power-outage-in-portugal-spain-impacted-internet",
+        "how-we-found-a-bug-in-gos-arm64-compiler",
+        "hyper-bug",
+        "impact-of-verizons-september-30-outage-on-internet-traffic",
+        "lost-in-transit-debugging-dropped-packets-from-negative-header-lengths",
+        "madeyoureset-an-http-2-vulnerability-thwarted-by-rapid-reset-mitigations",
+        "october-2021-facebook-outage",
+        "private-origins-dns-routing",
+        "q1-2026-internet-disruption-summary",
+        "q2-2025-internet-disruption-summary",
+        "q4-2024-internet-disruption-summary",
+        "q4-2025-internet-disruption-summary",
+        "route-leak-incident-january-22-2026",
+        "route-leak-incident-on-october-2-2014",
+        "scaling-security-scans",
+        "thanksgiving-2023-security-incident",
+        "the-curious-case-of-slow-downloads",
+        "the-deep-dive-into-how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-in",
+        "the-heartbleed-aftermath-all-cloudflare-certificates-revoked-and-reissued",
+        "the-internet-is-a-cooperative-system-dns-outage-of-6-july-2015",
+        "the-story-of-two-outages",
+        "thoughts-on-the-aws-outage-the-failure-charac",
+        "todays-outage-post-mortem-82515",
+        "undersea-cable-failures-cause-internet-disruptions-across-africa-march-14-2024",
+        "workers-cache"
+      ],
+      "questions": 164,
+      "hand_written": 60
+    },
+    "B": {
+      "posts": [
+        "18-november-2025-outage",
+        "agentic-internet-bot-report",
+        "build-your-own-vulnerability-harness",
+        "cloudflare-1111-incident-on-june-27-2024",
+        "cloudflare-handling-bug-interpreting-ipv4-mapped-ipv6-addresses",
+        "cloudflare-incident-march-21-2025",
+        "cloudflare-incident-on-february-6-2025",
+        "cloudflare-incident-on-november-14-2024-resulting-in-lost-logs",
+        "cloudflare-outage-february-20-2026",
+        "cloudflare-outage-on-july-17-2020",
+        "cloudflare-outage-on-june-21-2022",
+        "cloudflare-perspective-of-the-october-30-2024-ovhcloud-outage",
+        "code-orange-fail-small-complete",
+        "connection-errors-in-asia-pacific-region-on-july-9-2023",
+        "cve-2021-44228-log4j-rce-0-day-mitigation",
+        "de-tld-outage-dnssec",
+        "debugging-war-story-the-mystery-of-nxdomain",
+        "details-of-the-cloudflare-outage-on-july-2-2019",
+        "dnssec-issues-fiji",
+        "during-the-facebook-outage",
+        "facebook-bug-takes-down-much-of-the-web-cloud",
+        "going-bgp-zombie-hunting",
+        "how-cloudflare-auto-mitigated-world-record-3-8-tbps-ddos-attack",
+        "how-the-dyn-outage-affected-cloudflare",
+        "however-improbable-the-story-of-a-processor-bug",
+        "incident-report-on-memory-leak-caused-by-cloudflare-parser-bug",
+        "major-data-center-power-failure-again-cloudflare-code-orange-tested",
+        "memcrashed-major-amplification-attacks-from-port-11211",
+        "partial-cloudflare-outage-on-october-25-2022",
+        "pipefail-how-a-missing-shell-option-slowed-cloudflare-down",
+        "post-mortem-on-cloudflare-control-plane-and-analytics-outage",
+        "post-mortem-the-ugly-the-bad-the-good",
+        "post-mortem-todays-attack-apparent-google-app",
+        "post-mortem-what-todays-network-outage-looked",
+        "q1-2025-internet-disruption-summary",
+        "q2-2026-internet-disruption-summary",
+        "q3-2025-internet-disruption-summary",
+        "q3-2026-internet-disruption-summary",
+        "quantifying-the-impact-of-cloudbleed",
+        "rearchitecting-workers-kv-for-redundancy",
+        "response-to-salesloft-drift-incident",
+        "rollbacks-for-workflows",
+        "serverless-matrix-homeserver-workers",
+        "technical-breakdown-http2-rapid-reset-ddos-attack",
+        "the-ddos-that-almost-broke-the-internet",
+        "today-we-mitigated-1-1-1-1",
+        "todays-network-issue",
+        "todays-outage-post-mortem",
+        "virgin-media-outage-april-4-2023",
+        "yandex-outage"
+      ],
+      "questions": 158,
+      "hand_written": 54
+    }
+  },
+  "folds": {
+    "tune_on_A_score_on_B": {
+      "selected": {
+        "bm25_weight": 1.25,
+        "rrf_k": 60,
+        "depth": 10,
+        "candidates": 10
+      },
+      "selected_label": "BM25 x1.25, k=60, top 10 each, rerank 10",
+      "selected_on_tuning_half": {
+        "n": 164,
+        "doc_p1": 0.9573,
+        "doc_mrr": 0.9726,
+        "passage_p1": 0.7439,
+        "passage_mrr": 0.835,
+        "passage_hit5": 0.9634
+      },
+      "held_out": {
+        "untuned": {
+          "n": 158,
+          "doc_p1": 0.9747,
+          "doc_mrr": 0.9852,
+          "passage_p1": 0.8418,
+          "passage_mrr": 0.8869,
+          "passage_hit5": 0.9494
+        },
+        "shipped": {
+          "n": 158,
+          "doc_p1": 0.981,
+          "doc_mrr": 0.9873,
+          "passage_p1": 0.8481,
+          "passage_mrr": 0.8899,
+          "passage_hit5": 0.9494
+        },
+        "selected": {
+          "n": 158,
+          "doc_p1": 0.9747,
+          "doc_mrr": 0.9852,
+          "passage_p1": 0.8354,
+          "passage_mrr": 0.8843,
+          "passage_hit5": 0.9494
+        }
+      },
+      "held_out_hand_written": {
+        "untuned": {
+          "n": 54,
+          "doc_p1": 0.9444,
+          "doc_mrr": 0.9691,
+          "passage_p1": 0.8519,
+          "passage_mrr": 0.8853,
+          "passage_hit5": 0.9259
+        },
+        "shipped": {
+          "n": 54,
+          "doc_p1": 0.963,
+          "doc_mrr": 0.9753,
+          "passage_p1": 0.8704,
+          "passage_mrr": 0.8963,
+          "passage_hit5": 0.9259
+        },
+        "selected": {
+          "n": 54,
+          "doc_p1": 0.9444,
+          "doc_mrr": 0.9691,
+          "passage_p1": 0.8519,
+          "passage_mrr": 0.8857,
+          "passage_hit5": 0.9259
+        }
+      },
+      "tuning_half_doc_mrr_range": [
+        0.9523,
+        0.9726
+      ]
+    },
+    "tune_on_B_score_on_A": {
+      "selected": {
+        "bm25_weight": 3.0,
+        "rrf_k": 20,
+        "depth": 20,
+        "candidates": 8
+      },
+      "selected_label": "BM25 x3.0, k=20, top 20 each, rerank 8",
+      "selected_on_tuning_half": {
+        "n": 158,
+        "doc_p1": 0.981,
+        "doc_mrr": 0.9884,
+        "passage_p1": 0.8481,
+        "passage_mrr": 0.8878,
+        "passage_hit5": 0.943
+      },
+      "held_out": {
+        "untuned": {
+          "n": 164,
+          "doc_p1": 0.9573,
+          "doc_mrr": 0.9701,
+          "passage_p1": 0.7439,
+          "passage_mrr": 0.8316,
+          "passage_hit5": 0.9451
+        },
+        "shipped": {
+          "n": 164,
+          "doc_p1": 0.9573,
+          "doc_mrr": 0.9707,
+          "passage_p1": 0.7439,
+          "passage_mrr": 0.8332,
+          "passage_hit5": 0.9512
+        },
+        "selected": {
+          "n": 164,
+          "doc_p1": 0.9573,
+          "doc_mrr": 0.9705,
+          "passage_p1": 0.7378,
+          "passage_mrr": 0.8261,
+          "passage_hit5": 0.939
+        }
+      },
+      "held_out_hand_written": {
+        "untuned": {
+          "n": 60,
+          "doc_p1": 0.8833,
+          "doc_mrr": 0.9183,
+          "passage_p1": 0.6667,
+          "passage_mrr": 0.7696,
+          "passage_hit5": 0.9
+        },
+        "shipped": {
+          "n": 60,
+          "doc_p1": 0.8833,
+          "doc_mrr": 0.92,
+          "passage_p1": 0.6667,
+          "passage_mrr": 0.7708,
+          "passage_hit5": 0.9167
+        },
+        "selected": {
+          "n": 60,
+          "doc_p1": 0.8833,
+          "doc_mrr": 0.9194,
+          "passage_p1": 0.6667,
+          "passage_mrr": 0.7636,
+          "passage_hit5": 0.9
+        }
+      },
+      "tuning_half_doc_mrr_range": [
+        0.9821,
+        0.9884
+      ]
+    }
+  },
+  "shipped_on_all": {
+    "n": 322,
+    "doc_p1": 0.9689,
+    "doc_mrr": 0.9789,
+    "passage_p1": 0.795,
+    "passage_mrr": 0.861,
+    "passage_hit5": 0.9503
+  }
+}
