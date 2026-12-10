@@ -10,6 +10,7 @@ const API_URL = `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/quer
 const REPO_URL = 'https://github.com/akashp2002/CLOUDFLARE_ASSISTANT'
 
 const HISTORY_TURNS = 3 // earlier turns sent with a follow-up
+const MAX_HISTORY_ANSWER_CHARS = 1500 // the server keeps no more than this of each answer
 const SLOW_START_MS = 8000 // after this with no answer yet, explain the cold start
 
 /** Reads the backend's server-sent events and calls onEvent for each one. */
@@ -45,6 +46,22 @@ async function readEvents(response, onEvent) {
     if (done) break
   }
   if (buffer.trim()) await processLines(buffer.split('\n'))
+}
+
+/** An error the server explained (rate limit, blocked input, capacity...). */
+class ServiceError extends Error {}
+
+async function requestError(response) {
+  try {
+    const body = await response.json()
+    if (typeof body.detail === 'string') return new ServiceError(body.detail)
+  } catch {
+    // not JSON: fall through to a generic message
+  }
+  if (response.status === 429) {
+    return new ServiceError('Too many questions in a short time. Please wait a minute and try again.')
+  }
+  return new Error(`Server responded with status ${response.status}`)
 }
 
 function App() {
@@ -83,7 +100,7 @@ function App() {
       .slice(-HISTORY_TURNS)
       .flatMap((turn) => [
         { role: 'user', content: turn.question },
-        { role: 'assistant', content: turn.answer },
+        { role: 'assistant', content: turn.answer.slice(0, MAX_HISTORY_ANSWER_CHARS) },
       ])
 
     const id = nextTurnId.current++
@@ -113,6 +130,7 @@ function App() {
       SLOW_START_MS
     )
     let answer = ''
+    let streamError = ''
 
     try {
       const response = await fetch(API_URL, {
@@ -121,7 +139,7 @@ function App() {
         body: JSON.stringify({ question, history }),
         signal: controller.signal,
       })
-      if (!response.ok) throw new Error(`Server responded with status ${response.status}`)
+      if (!response.ok) throw await requestError(response)
 
       await readEvents(response, (event) => {
         if (event.type === 'status') {
@@ -131,6 +149,12 @@ function App() {
         } else if (event.type === 'content') {
           answer += event.text
           updateTurn(id, { answer, stage: 'generate', slow: false })
+        } else if (event.type === 'replace') {
+          // The server withheld what it had streamed (output guardrail).
+          answer = event.text
+          updateTurn(id, { answer, stage: 'generate', slow: false })
+        } else if (event.type === 'error') {
+          streamError = event.message
         } else if (event.type === 'citations') {
           updateTurn(id, {
             citations: event.citations || [],
@@ -139,6 +163,7 @@ function App() {
         }
       })
 
+      if (streamError) throw new ServiceError(streamError)
       updateTurn(id, (turn) => ({
         state: answer ? 'done' : 'error',
         error: answer ? '' : 'The server returned an empty answer. Please try again.',
@@ -151,12 +176,10 @@ function App() {
         updateTurn(id, { state: 'stopped', answer: normalizeCitations(answer), citations: [] })
       } else {
         console.error(error)
-        updateTurn(id, {
-          state: 'error',
-          error: answer
-            ? 'The connection dropped before the answer finished.'
-            : 'Couldn’t reach the answer service. Please try again in a moment.',
-        })
+        let message = 'Couldn’t reach the answer service. Please try again in a moment.'
+        if (error instanceof ServiceError) message = error.message
+        else if (answer) message = 'The connection dropped before the answer finished.'
+        updateTurn(id, { state: 'error', error: message, answer: normalizeCitations(answer) })
       }
     } finally {
       clearTimeout(slowTimer)
