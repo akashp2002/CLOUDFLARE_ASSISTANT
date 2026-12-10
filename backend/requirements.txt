@@ -28,11 +28,8 @@ llama-index-llms-groq
 # Tracing
 langsmith
 
-# Evaluation -- NOT needed at runtime, only for offline eval scripts.
-# Install these manually when running evaluation locally:
-#   pip install ragas==0.1.21 langchain==0.2.16 langchain-community==0.2.16 \
-#     langchain-core==0.2.43 langchain-groq==0.1.9 langchain-huggingface==0.0.3 \
-#     langchain-openai==0.1.25 datasets
+# Evaluation needs nothing extra at runtime. evaluation/evaluate_answers.py
+# uses the groq SDK, listed in requirements-dev.txt.
 
 
 # fastapi
@@ -57,15 +54,3 @@ langsmith
 
 # # Tracing
 # langsmith
-
-# # Evaluation (Ragas + pinned compatible langchain stack -- see project notes
-# # on why these versions are pinned: newer ragas has a broken import against
-# # newer langchain-community)
-# ragas==0.1.21
-# langchain==0.2.16
-# langchain-community==0.2.16
-# langchain-core==0.2.43
-# langchain-groq==0.1.9
-# langchain-huggingface==0.0.3
-# langchain-openai==0.1.25
-# datasets

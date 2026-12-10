@@ -15,6 +15,7 @@ Install first:
 
 import json
 import os
+import time
 from collections.abc import Sequence
 
 import numpy as np
@@ -53,6 +54,22 @@ RRF_K = 60        # standard RRF damping constant -- higher = flatter weighting 
 # incidents, dates and figures it ranks the right post first more often than
 # vector search (see README, "Retrieval ablations").
 FUSION_WEIGHTS = (1.0, 1.5)
+
+
+TRACE_HITS = 5   # hits per retriever kept in a trace
+
+
+def trace_hit(hit: dict, score: float | None) -> dict:
+    """The fields of one hit the UI's trace panel shows."""
+    payload = hit["payload"]
+    return {
+        "chunk_id": hit["chunk_id"],
+        "title": payload.get("title", ""),
+        "section": payload.get("section_heading", ""),
+        "date": payload.get("date", ""),
+        "url": payload.get("source_url", ""),
+        "score": None if score is None else round(float(score), 4),
+    }
 
 
 def chunk_payload(chunk: dict) -> dict:
@@ -116,7 +133,7 @@ class QdrantVectorStore:
         response = self.client.query_points(
             collection_name=self.collection, query=query_vector, limit=top_k
         )
-        return [{"chunk_id": r.payload["chunk_id"], "payload": r.payload} for r in response.points]
+        return [{"chunk_id": r.payload["chunk_id"], "payload": r.payload, "score": r.score} for r in response.points]
 
 
 class InMemoryVectorStore:
@@ -131,7 +148,10 @@ class InMemoryVectorStore:
         query = np.asarray(query_vector, dtype=np.float32)
         scores = self.matrix @ (query / np.linalg.norm(query))
         best = np.argsort(-scores, kind="stable")[:top_k]
-        return [{"chunk_id": self.payloads[i]["chunk_id"], "payload": self.payloads[i]} for i in best]
+        return [
+            {"chunk_id": self.payloads[i]["chunk_id"], "payload": self.payloads[i], "score": float(scores[i])}
+            for i in best
+        ]
 
 
 class HybridRetriever:
@@ -175,15 +195,36 @@ class HybridRetriever:
         """Scores every chunk against the query using BM25 and returns the top matches."""
         scores = self.bm25.get_scores(tokenize(query))
         scored_chunks = sorted(zip(self.chunks, scores), key=lambda pair: pair[1], reverse=True)[:top_k]
-        return [{"chunk_id": chunk.get("node_id", ""), "payload": chunk_payload(chunk)} for chunk, _ in scored_chunks]
+        return [
+            {"chunk_id": chunk.get("node_id", ""), "payload": chunk_payload(chunk), "score": float(score)}
+            for chunk, score in scored_chunks
+        ]
 
     @traceable(name="hybrid_search", run_type="chain")
-    def hybrid_search(self, query: str, top_k: int = TOP_K_FINAL) -> list[dict]:
-        """Vector and BM25 results merged with Reciprocal Rank Fusion."""
-        return reciprocal_rank_fusion(
-            [self.vector_search(query), self.bm25_search(query)],
-            k=RRF_K, top_k=top_k, weights=FUSION_WEIGHTS,
+    def hybrid_search(self, query: str, top_k: int = TOP_K_FINAL, trace: dict | None = None) -> list[dict]:
+        """
+        Vector and BM25 results merged with Reciprocal Rank Fusion. If trace is
+        a dict, each stage's top hits and timing are recorded in it (shown in
+        the UI's "How this answer was found" panel).
+        """
+        start = time.perf_counter()
+        vector_hits = self.vector_search(query)
+        vector_done = time.perf_counter()
+        bm25_hits = self.bm25_search(query)
+        bm25_done = time.perf_counter()
+        fused = reciprocal_rank_fusion(
+            [vector_hits, bm25_hits], k=RRF_K, top_k=top_k, weights=FUSION_WEIGHTS,
         )
+        if trace is not None:
+            trace["vector"] = [trace_hit(hit, hit["score"]) for hit in vector_hits[:TRACE_HITS]]
+            trace["bm25"] = [trace_hit(hit, hit["score"]) for hit in bm25_hits[:TRACE_HITS]]
+            trace["passages"] = len(self.chunks)
+            trace["fusion"] = {"method": "rrf", "k": RRF_K, "weights": {"vector": FUSION_WEIGHTS[0], "bm25": FUSION_WEIGHTS[1]}}
+            trace.setdefault("timings_ms", {}).update({
+                "vector": round((vector_done - start) * 1000),
+                "bm25": round((bm25_done - vector_done) * 1000),
+            })
+        return fused
 
 
 if __name__ == "__main__":

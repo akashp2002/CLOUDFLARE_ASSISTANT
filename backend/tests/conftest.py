@@ -51,14 +51,23 @@ class FakeRetriever:
     def __init__(self):
         self.queries = []
 
-    def retrieve_and_rerank(self, query):
+    URL = "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/"
+
+    def retrieve_and_rerank(self, query, trace=None):
         self.queries.append(query)
+        if trace is not None:
+            hit = {"chunk_id": "july-2019-000", "title": "Details of the Cloudflare outage on July 2, 2019",
+                   "section": "Introduction", "date": "2019-07-12", "url": self.URL}
+            trace["vector"] = [{**hit, "score": 0.81}]
+            trace["bm25"] = [{**hit, "score": 21.5}]
+            trace["reranked"] = [{**hit, "score": 0.97, "hybrid_rank": 1, "rrf_score": 0.0413, "selected": True}]
+            trace["timings_ms"].update(vector=30, bm25=5, rerank=900)
         return [{
             "payload": {
                 "text": "On July 2, 2019 a WAF rule caused CPU exhaustion for 27 minutes.",
                 "doc_id": "details-of-the-cloudflare-outage-on-july-2-2019",
                 "title": "Details of the Cloudflare outage on July 2, 2019",
-                "source_url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+                "source_url": self.URL,
                 "section_heading": "Introduction",
             }
         }]
