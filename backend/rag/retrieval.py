@@ -134,7 +134,9 @@ class HybridRetriever:
 
         if embed_model is None:
             print(f"Loading {EMBEDDING_MODEL} for query embedding...")
-            embed_model = FlagModel(EMBEDDING_MODEL, use_fp16=False)
+            embed_model = FlagModel(
+                EMBEDDING_MODEL, use_fp16=False, devices=os.environ.get("EMBED_DEVICE") or None
+            )
         self.embed_model = embed_model
 
         if vector_backend == "memory":

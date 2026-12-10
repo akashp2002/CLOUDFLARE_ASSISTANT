@@ -4,7 +4,15 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Weekly full run: every reranker score recomputed, no cache.
+  schedule:
+    - cron: "0 3 * * 1"
   workflow_dispatch:
+    inputs:
+      full_rerank:
+        description: "Recompute every reranker score (about 90 minutes on CPU)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -75,7 +83,13 @@ jobs:
     name: Retrieval quality gate (MRR)
     needs: backend
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # Cached reranker scores make a normal run take a few minutes; the full
+    # run scores ~4,800 query-passage pairs on CPU (~15 s per question).
+    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.full_rerank) && 180 || 30 }}
+    env:
+      FULL_RERANK: ${{ github.event_name == 'schedule' || inputs.full_rerank }}
+      EMBED_DEVICE: cpu
+      RERANK_DEVICE: cpu
     defaults:
       run:
         working-directory: backend
@@ -101,8 +115,19 @@ jobs:
       # reranked retrieval. Vector search runs in memory over the committed
       # embeddings file -- the same vectors as the production Qdrant
       # collection -- so the gate needs no secrets and is reproducible.
+      # Cross-encoder scores come from a committed cache keyed by model,
+      # settings, question and passage; any pair not in it (for example,
+      # new candidates after a retrieval change) is scored live.
       - name: Evaluate retrieval
-        run: python -m evaluation.evaluate_retrieval --vector-backend memory --output-dir eval-results
+        run: |
+          if [ "$FULL_RERANK" = "true" ]; then
+            python -m evaluation.evaluate_retrieval --vector-backend memory --output-dir eval-results
+          else
+            cp data/eval/rerank_score_cache.json eval-results-cache.json
+            python -m evaluation.evaluate_retrieval --vector-backend memory --output-dir eval-results \
+              --rerank-cache eval-results-cache.json
+            mv eval-results-cache.json eval-results/rerank_score_cache.json
+          fi
 
       - name: Check metrics against minimums
         run: python -m evaluation.quality_gate --summary eval-results/retrieval_metrics_summary.json

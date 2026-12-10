@@ -80,6 +80,16 @@ def format_table(results: list[CheckResult]) -> str:
     return "\n".join(lines)
 
 
+def cache_note(summary: dict) -> str:
+    cache = summary.get("rerank_cache")
+    if not cache:
+        return "Reranker scores: all computed in this run."
+    return (
+        f"Reranker scores: {cache['scored']} computed in this run, "
+        f"{cache['reused']} reused from the score cache."
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Fail if retrieval metrics drop below set minimums.")
     parser.add_argument("--summary", required=True, help="retrieval_metrics_summary.json to check.")
@@ -95,7 +105,8 @@ def main(argv: list[str] | None = None) -> int:
     title = "Retrieval quality gate: " + ("FAILED" if failed else "passed")
     report = (
         f"## {title}\n\n"
-        f"Corpus: {corpus.get('documents', '?')} documents, {corpus.get('chunks', '?')} chunks.\n\n"
+        f"Corpus: {corpus.get('documents', '?')} documents, {corpus.get('chunks', '?')} chunks. "
+        f"{cache_note(summary)}\n\n"
         f"{format_table(results)}\n"
     )
     if failed:

@@ -12,6 +12,11 @@ Install first:
     pip install FlagEmbedding
 """
 
+import hashlib
+import json
+import os
+from pathlib import Path
+
 from rag.retrieval import HybridRetriever
 from FlagEmbedding import FlagReranker
 from langsmith import traceable
@@ -20,12 +25,38 @@ RERANK_CANDIDATES = 15   # how many chunks to pull from hybrid retrieval before 
 FINAL_TOP_N = 3          # how many reranked chunks to keep for the LLM (Phase 8)
 
 
+class RerankScoreCache:
+    """
+    Cross-encoder scores keyed by (model, settings, query, passage). The model
+    is deterministic, so a cached score is the score the model would return;
+    only pairs not in the cache are scored. Used by offline evaluation (CI
+    runs on CPU, where scoring every pair takes over an hour), never by the
+    API. Scores are rounded to 6 decimals, far finer than ranking differences.
+    """
+
+    def __init__(self, path: str | Path, namespace: str):
+        self.path = Path(path)
+        self.namespace = namespace
+        data = json.loads(self.path.read_text(encoding="utf-8")) if self.path.exists() else {}
+        self.scores: dict[str, float] = data.get("scores", {}) if data.get("namespace") == namespace else {}
+        self.hits = self.misses = 0
+
+    def key(self, query: str, passage: str) -> str:
+        return hashlib.sha256(f"{self.namespace}\x00{query}\x00{passage}".encode()).hexdigest()[:20]
+
+    def save(self) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {"namespace": self.namespace, "scores": dict(sorted(self.scores.items()))}
+        self.path.write_text(json.dumps(payload, indent=0), encoding="utf-8")
+
+
 class RerankingRetriever:
     def __init__(
         self,
         model_name: str = "BAAI/bge-reranker-base",
         enabled: bool = True,
         hybrid_retriever: HybridRetriever | None = None,
+        score_cache_path: str | Path | None = None,
     ):
         # Reuse an existing first-stage retriever (BM25 index, embedding model,
         # vector store) if one is passed, instead of loading a second copy.
@@ -34,11 +65,19 @@ class RerankingRetriever:
 
         if self.enabled:
             print(f"Loading cross-encoder reranker ({model_name})...")
-            self.reranker = FlagReranker(model_name, use_fp16=False)
+            # RERANK_DEVICE pins the device ("cpu", "cuda"); unset lets FlagEmbedding choose.
+            device = os.environ.get("RERANK_DEVICE") or None
+            self.reranker = FlagReranker(model_name, use_fp16=False, devices=device)
             print("Cross-encoder reranker ready.\n")
         else:
             self.reranker = None
             print("Cross-encoder reranker disabled (passing hybrid results directly).\n")
+
+        self.score_cache = None
+        if self.enabled and score_cache_path:
+            namespace = f"{model_name}|max_length={getattr(self.reranker, 'max_length', 'default')}|normalize"
+            self.score_cache = RerankScoreCache(score_cache_path, namespace)
+            print(f"Rerank score cache: {len(self.score_cache.scores)} scores loaded from {score_cache_path}")
 
     @traceable(name="retrieve_and_rerank", run_type="chain")
     def retrieve_and_rerank(self, query: str, top_n: int = FINAL_TOP_N) -> list[dict]:
@@ -52,11 +91,7 @@ class RerankingRetriever:
         pairs = [[query, c["payload"]["text"]] for c in candidates]
 
         # Step 3: get one relevance score per pair directly from the cross-encoder
-        scores = self.reranker.compute_score(pairs, normalize=True)  # normalize -> scores in [0, 1]
-
-        # compute_score returns a single float (not a list) if there's only one pair -- handle both cases
-        if isinstance(scores, float):
-            scores = [scores]
+        scores = self._score(pairs)
 
         # Step 4: attach the rerank score to each candidate and sort by it, best first
         for candidate, score in zip(candidates, scores):
@@ -64,6 +99,24 @@ class RerankingRetriever:
 
         reranked = sorted(candidates, key=lambda c: c["rerank_score"], reverse=True)
         return reranked[:top_n]
+
+    def _compute(self, pairs: list[list[str]]) -> list[float]:
+        scores = self.reranker.compute_score(pairs, normalize=True)  # normalize -> scores in [0, 1]
+        # compute_score returns a single float (not a list) for a single pair
+        return [float(scores)] if isinstance(scores, (int, float)) else [float(s) for s in scores]
+
+    def _score(self, pairs: list[list[str]]) -> list[float]:
+        cache = self.score_cache
+        if cache is None:
+            return self._compute(pairs)
+        keys = [cache.key(query, passage) for query, passage in pairs]
+        missing = [i for i, key in enumerate(keys) if key not in cache.scores]
+        if missing:
+            for i, score in zip(missing, self._compute([pairs[i] for i in missing])):
+                cache.scores[keys[i]] = round(score, 6)
+        cache.misses += len(missing)
+        cache.hits += len(pairs) - len(missing)
+        return [cache.scores[key] for key in keys]
 
 
 if __name__ == "__main__":
