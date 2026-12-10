@@ -3,7 +3,7 @@ import { LayersIcon, QuoteIcon, SortIcon } from './icons'
 
 // Corpus facts shown on the landing page. Update if the dataset changes
 // (backend/data/raw/manifest.json, backend/data/embeddings/).
-const CORPUS = { documents: 19, passages: 290, years: '2017–2026' }
+const CORPUS = { documents: 99, passages: 1204, years: '2012–2026' }
 
 const EXAMPLES = [
   { tag: 'Timeline', question: 'How long did the January 22, 2026 route leak last?' },
