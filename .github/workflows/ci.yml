@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       full_rerank:
-        description: "Recompute every reranker score (about 90 minutes on CPU)"
+        description: "Recompute every reranker score (about 25 minutes on CPU)"
         type: boolean
         default: false
 
@@ -84,8 +84,8 @@ jobs:
     needs: backend
     runs-on: ubuntu-latest
     # Cached reranker scores make a normal run take a few minutes; the full
-    # run scores ~4,800 query-passage pairs on CPU (~15 s per question).
-    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.full_rerank) && 180 || 30 }}
+    # run scores ~2,600 query-passage pairs on CPU (~4 s per question).
+    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.full_rerank) && 60 || 30 }}
     env:
       FULL_RERANK: ${{ github.event_name == 'schedule' || inputs.full_rerank }}
       EMBED_DEVICE: cpu
