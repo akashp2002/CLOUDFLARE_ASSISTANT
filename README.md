@@ -8,7 +8,7 @@ Ask about a Cloudflare outage and get an answer drawn from Cloudflare's own publ
 
 ![Asking how long the January 2026 route leak lasted, opening "How this answer was found", then asking a follow-up](docs/demo.gif)
 
-*A question, its cited answer, and the "How this answer was found" panel: the search query, the top keyword and vector hits, and how the reranker reordered them. The follow-up "What caused it?" is rewritten into a standalone search. A longer [video walkthrough](https://drive.google.com/drive/folders/1ZdlvbeZEOKODJM73g4LGiLWx57VzAWWp?usp=sharing) is also available.*
+*A question, its cited answer, and the "How this answer was found" panel: the search query, the top keyword and vector hits, and how the reranker reordered them. The follow-up "What caused it?" is rewritten into a standalone search. A longer [video walkthrough](https://youtu.be/mhkmam5SiZw) is also available.*
 
 ## Results
 
