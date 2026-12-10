@@ -35,7 +35,7 @@ QDRANT_PORT = 6333
 # Must match the collection the API reads (rag/retrieval.py). Override with
 # QDRANT_COLLECTION or --collection to build a new collection without touching
 # the one production is serving.
-COLLECTION_NAME = os.environ.get("QDRANT_COLLECTION", "cloudflare_incidents_v2")
+COLLECTION_NAME = os.environ.get("QDRANT_COLLECTION", "cloudflare_incidents_v3")
 VECTOR_DIM = 384  # BAAI/bge-small-en-v1.5 dense embedding size
 print("QDRANT_URL:", QDRANT_URL)
 print("QDRANT_API_KEY:", "Loaded" if QDRANT_API_KEY else "Missing")

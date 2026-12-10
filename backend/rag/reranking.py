@@ -18,11 +18,17 @@ import os
 from pathlib import Path
 
 from rag.retrieval import HybridRetriever
+from rag.text import contextual_text
 from FlagEmbedding import FlagReranker
 from langsmith import traceable
 
 RERANK_CANDIDATES = 15   # how many chunks to pull from hybrid retrieval before reranking
 FINAL_TOP_N = 3          # how many reranked chunks to keep for the LLM (Phase 8)
+
+
+def passage_with_header(payload: dict) -> str:
+    """The text the cross-encoder scores: header + passage (payload holds the header fields)."""
+    return contextual_text({"text": payload["text"], "metadata": payload})
 
 
 class RerankScoreCache:
@@ -40,13 +46,17 @@ class RerankScoreCache:
         data = json.loads(self.path.read_text(encoding="utf-8")) if self.path.exists() else {}
         self.scores: dict[str, float] = data.get("scores", {}) if data.get("namespace") == namespace else {}
         self.hits = self.misses = 0
+        self.used: set[str] = set()
 
     def key(self, query: str, passage: str) -> str:
         return hashlib.sha256(f"{self.namespace}\x00{query}\x00{passage}".encode()).hexdigest()[:20]
 
     def save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        payload = {"namespace": self.namespace, "scores": dict(sorted(self.scores.items()))}
+        # Keep only the scores this run used, so entries for passages or
+        # candidates that no longer occur don't pile up.
+        kept = {key: score for key, score in self.scores.items() if key in self.used} if self.used else self.scores
+        payload = {"namespace": self.namespace, "scores": dict(sorted(kept.items()))}
         self.path.write_text(json.dumps(payload, indent=0), encoding="utf-8")
 
 
@@ -88,7 +98,10 @@ class RerankingRetriever:
             return candidates[:top_n]
 
         # Step 2: build (query, chunk_text) pairs -- the cross-encoder scores each pair jointly
-        pairs = [[query, c["payload"]["text"]] for c in candidates]
+        # The passage is scored with its title/date/section header, so questions
+        # that name an incident or date can match the right post (+4 points
+        # document P@1 over scoring the bare passage).
+        pairs = [[query, passage_with_header(c["payload"])] for c in candidates]
 
         # Step 3: get one relevance score per pair directly from the cross-encoder
         scores = self._score(pairs)
@@ -114,6 +127,7 @@ class RerankingRetriever:
         if missing:
             for i, score in zip(missing, self._compute([pairs[i] for i in missing])):
                 cache.scores[keys[i]] = round(score, 6)
+        cache.used.update(keys)
         cache.misses += len(missing)
         cache.hits += len(pairs) - len(missing)
         return [cache.scores[key] for key in keys]

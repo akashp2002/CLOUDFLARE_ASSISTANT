@@ -67,6 +67,6 @@ def test_committed_thresholds_are_well_formed():
     assert config["min_queries"] > 0
     for check in config["checks"]:
         assert 0 < check["min"] <= 1
-        assert check["path"][0] in {"chunk_level", "doc_level"}
+        assert check["path"][0] in {"chunk_level", "doc_level", "by_origin"}
         if "baseline" in check:
             assert check["min"] <= check["baseline"], check["name"]
