@@ -5,10 +5,12 @@ from rag.generation import (
     build_citation_map,
     build_context_block,
     build_prompt,
+    date_refusal,
     extract_cited_numbers,
     group_chunks_by_document,
     is_refusal,
     normalize_citations,
+    unsupported_years,
 )
 
 
@@ -122,3 +124,42 @@ def test_declining_without_citations_is_a_refusal():
 def test_partial_answer_with_a_citation_is_not_a_refusal():
     assert not is_refusal("The exact time isn't mentioned, but it lasted 25 minutes [1].")
     assert not is_refusal("It lasted 25 minutes [1].")
+
+
+# --- dates: the March 3, 2026 question that retrieved a March 3, 2013 post ------------
+
+def dated(text, date="2013-03-03", title="Today's Outage Post Mortem"):
+    c = chunk("todays-outage", text, title=title)
+    c["payload"]["date"] = date
+    return c
+
+
+def test_context_block_shows_each_posts_publication_date():
+    context = build_context_block([dated("Routers crashed.")])
+    assert context.startswith("[1] Today's Outage Post Mortem (published March 3, 2013)\n")
+    assert build_context_block(RERANKED).startswith("[1] Route Leak 2026\n")  # no date, no suffix
+
+
+def test_year_named_by_no_passage_is_unsupported():
+    assert unsupported_years("What caused the March 3, 2026 outage?", [dated("Routers crashed.")]) == ["2026"]
+    assert unsupported_years("Compare the 2026 and 2027 outages", [dated("x")]) == ["2026", "2027"]
+
+
+def test_year_found_in_text_date_or_title_is_supported():
+    question = "What caused the March 3, 2013 outage?"
+    assert unsupported_years(question, [dated("Routers crashed.")]) == []  # publication date
+    assert unsupported_years("What happened in 2012?", [dated("Unlike the 2012 outage...")]) == []
+    assert unsupported_years("the 2019 WAF outage", [dated("x", date="", title="WAF outage of July 2019")]) == []
+    # One matching year is enough: comparisons across incidents still get answered.
+    assert unsupported_years("Was 2013 worse than 2026?", [dated("x")]) == []
+
+
+def test_questions_without_a_year_are_never_declined_by_the_date_check():
+    for question in ["How long did the route leak last?", "Why use 2048-bit keys?", "What is 1.1.1.1?",
+                     "How many requests per second (20250 rps)?"]:
+        assert unsupported_years(question, [dated("x")]) == [], question
+
+
+def test_date_refusal_counts_as_a_refusal():
+    answer = date_refusal(["2026"])
+    assert answer.startswith(REFUSAL_SENTENCE) and "2026" in answer and is_refusal(answer)

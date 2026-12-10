@@ -264,6 +264,17 @@
   text-wrap: pretty;
 }
 
+.warm-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--accent-strong);
+  font-size: 0.8rem;
+  animation: fade-up 0.3s ease both;
+}
+
 .examples {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1080,6 +1091,16 @@ button.citation-ref:hover {
 
 .trace-source.is-empty {
   border: none;
+}
+
+.trace-decline {
+  padding: 8px 12px;
+  border-left: 2px solid var(--danger);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--danger-soft);
+  color: var(--text-2);
+  font-size: 0.78rem;
+  line-height: 1.5;
 }
 
 .trace-source.is-uncited {

@@ -6,12 +6,15 @@ import EmptyState from './components/EmptyState'
 import Turn from './components/Turn'
 import { BrandMark, GitHubIcon, PlusIcon } from './components/icons'
 
-const API_URL = `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/query`
+const API_BASE = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+const API_URL = `${API_BASE}/query`
 const REPO_URL = 'https://github.com/akashp2002/CLOUDFLARE_ASSISTANT'
 
 const HISTORY_TURNS = 3 // earlier turns sent with a follow-up
 const MAX_HISTORY_ANSWER_CHARS = 1500 // the server keeps no more than this of each answer
 const SLOW_START_MS = 8000 // after this with no answer yet, explain the cold start
+const WARM_POLL_MS = 3000 // while the server loads its models, check again this often
+const WARM_POLL_LIMIT = 40 // stop checking after about two minutes
 
 /** Reads the backend's server-sent events and calls onEvent for each one. */
 async function readEvents(response, onEvent) {
@@ -64,7 +67,51 @@ async function requestError(response) {
   return new Error(`Server responded with status ${response.status}`)
 }
 
+/**
+ * Calls /health as soon as the page opens. On a host that sleeps when idle,
+ * this wakes the server while the visitor is still reading and typing, and
+ * the server loads its models before the first question arrives. Returns
+ * 'warming' until the server reports its pipeline ready, then 'ready'.
+ */
+function useServerWarmUp() {
+  const [status, setStatus] = useState('checking') // checking | warming | ready | unknown
+
+  useEffect(() => {
+    let cancelled = false
+    let timer
+
+    async function check(attempt) {
+      let pipeline = 'unreachable' // a waking server may refuse or time out at first
+      try {
+        const response = await fetch(`${API_BASE}/health`, { cache: 'no-store' })
+        if (response.ok) pipeline = (await response.json()).pipeline ?? 'ready'
+      } catch {
+        // keep 'unreachable'
+      }
+      if (cancelled) return
+      if (pipeline === 'ready' || pipeline === 'not_loaded') {
+        // not_loaded: warm-up is off or failed; the first question loads it.
+        setStatus(pipeline === 'ready' ? 'ready' : 'unknown')
+      } else if (attempt < WARM_POLL_LIMIT) {
+        setStatus('warming')
+        timer = setTimeout(() => check(attempt + 1), WARM_POLL_MS)
+      } else {
+        setStatus('unknown')
+      }
+    }
+
+    check(0)
+    return () => {
+      cancelled = true
+      clearTimeout(timer)
+    }
+  }, [])
+
+  return status
+}
+
 function App() {
+  const serverStatus = useServerWarmUp()
   const [turns, setTurns] = useState([])
   const [draft, setDraft] = useState('')
   const [highlightedSource, setHighlightedSource] = useState(null)
@@ -277,7 +324,12 @@ function App() {
             ))}
           </div>
         ) : (
-          <EmptyState draft={draft} onDraftChange={setDraft} onAsk={ask} />
+          <EmptyState
+            draft={draft}
+            onDraftChange={setDraft}
+            onAsk={ask}
+            warming={serverStatus === 'warming'}
+          />
         )}
       </main>
 

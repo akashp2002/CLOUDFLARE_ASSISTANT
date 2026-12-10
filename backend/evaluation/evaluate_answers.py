@@ -45,10 +45,12 @@ from rag.generation import (
     build_citation_map,
     build_context_block,
     build_prompt,
+    date_refusal,
     extract_cited_numbers,
     group_chunks_by_document,
     is_refusal,
     normalize_citations,
+    unsupported_years,
 )
 from rag.llm import GROQ_API_KEY, llm
 from rag.paths import EVAL_DIR
@@ -157,10 +159,16 @@ def evaluate_one(item: dict, retriever, client: Groq) -> dict:
     citation_map = build_citation_map(chunks)
     prompt = build_prompt(build_context_block(chunks), question)
 
+    # Same check as the API: decline before the model if the passages don't
+    # mention any year the question names.
+    missing_years = unsupported_years(question, chunks)
     start = time.perf_counter()
-    response = with_retries(lambda: llm.complete(prompt), "answer")
+    if missing_years:
+        answer = date_refusal(missing_years)
+    else:
+        response = with_retries(lambda: llm.complete(prompt), "answer")
+        answer = normalize_citations(response.text.strip())
     answer_seconds = time.perf_counter() - start
-    answer = normalize_citations(response.text.strip())
 
     refused = is_refusal(answer)
     cited = [] if refused else extract_cited_numbers(answer)
@@ -177,6 +185,7 @@ def evaluate_one(item: dict, retriever, client: Groq) -> dict:
         "citations_valid": all(n in citation_map for n in cited),
         "retrieved_source_doc": item.get("source_doc_id") in {c["payload"].get("doc_id") for c in chunks},
         "answer_seconds": round(answer_seconds, 2),
+        "declined_by_date_check": bool(missing_years),
     }
 
     if item["expected_behavior"] == "should_answer":
@@ -232,12 +241,14 @@ def summarize(results: list[dict], config: dict) -> dict:
             "partially_grounded_of_answered": pct(grounded["partially"], len(answered)),
             "citations_valid_of_answered": pct(sum(r["citations_valid"] for r in answered), len(answered)),
             "mean_answer_seconds": round(sum(r["answer_seconds"] for r in answerable) / max(len(answerable), 1), 2),
+            "declined_by_date_check": sum(r.get("declined_by_date_check", False) for r in answerable),
             "by_origin": by_origin,
         },
         "unanswerable": {
             "n": len(unanswerable),
             "refused": pct(sum(r["refused"] for r in unanswerable), len(unanswerable)),
             "declined_in_substance": pct(declined, len(unanswerable)),
+            "declined_by_date_check": sum(r.get("declined_by_date_check", False) for r in unanswerable),
             "by_category": {k: dict(v) for k, v in sorted(by_category.items())},
         },
     }
