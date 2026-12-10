@@ -35,19 +35,27 @@ if not GROQ_API_KEY or GROQ_API_KEY == "your-groq-api-key-here":
 # llama-3.3-70b-versatile is currently a strong free-tier option on Groq for RAG-style
 # Q&A generation — good balance of quality and speed. Swap the model name if you want
 # to try a smaller/faster one (e.g. llama-3.1-8b-instant) for quicker iteration while debugging.
+# max_tokens caps the cost of a single answer (gpt-oss counts its reasoning
+# tokens here too); timeout bounds how long a stalled request can hold a slot.
 llm = Groq(
-    model="openai/gpt-oss-120b",
+    model=os.environ.get("ANSWER_MODEL", "openai/gpt-oss-120b"),
     api_key=GROQ_API_KEY,
     temperature=0.1,  # low temperature -- we want grounded, consistent answers, not creativity
+    max_tokens=int(os.environ.get("ANSWER_MAX_TOKENS", "2048")),
+    timeout=float(os.environ.get("LLM_TIMEOUT_SECONDS", "60")),
+    max_retries=1,
 )
 
 # Small, fast model used only to rewrite follow-up questions into standalone
-# search queries (see query_rewriting.py). It runs before retrieval on every
+# search queries (see rag/query_rewriting.py). It runs before retrieval on every
 # follow-up, so latency matters more than raw capability here.
 rewrite_llm = Groq(
     model=os.environ.get("REWRITE_MODEL", "openai/gpt-oss-20b"),
     api_key=GROQ_API_KEY,
     temperature=0.0,
+    max_tokens=512,
+    timeout=20.0,
+    max_retries=0,
 )
 
 # Registering this as the global default LLM means every LlamaIndex component

@@ -1,8 +1,11 @@
 """
 expand_eval_dataset.py
 ----------------------
-Expands the evaluation dataset with high-quality, checkable factual questions
-across all 19 Cloudflare postmortems and architectural documents in data/raw/.
+Builds the evaluation dataset from:
+- FACTUAL_QA_DEFINITIONS: hand-written questions for the original 19 documents
+- data/eval/generated_questions.json: LLM-generated, automatically grounded
+  questions for the rest of the corpus (see evaluation/generate_questions.py)
+- UNANSWERABLE_QUESTIONS: questions the corpus can't answer, to test refusal
 
 For every factual question, this script:
 1. Links question, ground truth answer, source_doc_id, title, and URL.
@@ -16,11 +19,11 @@ Outputs:
 """
 
 import json
-from pathlib import Path
+from rag.paths import DATA_DIR
 
-DATA_DIR = Path("data")
 CHUNKS_PATH = DATA_DIR / "embeddings" / "chunks_with_embeddings.json"
 EVAL_DIR = DATA_DIR / "eval"
+GENERATED_PATH = EVAL_DIR / "generated_questions.json"
 EVAL_DIR.mkdir(parents=True, exist_ok=True)
 
 # 10 deliberately unanswerable questions (out-of-corpus) to test refusal
@@ -33,11 +36,13 @@ UNANSWERABLE_QUESTIONS = [
         "note": "Company headcount is not covered in incident postmortems."
     },
     {
-        "question": "What caused Cloudflare's July 2019 global outage?",
-        "ground_truth_answer": "The provided context does not contain information about the July 2019 outage.",
+        "question": "What caused Cloudflare's global outage on March 3, 2026?",
+        "ground_truth_answer": "The provided context does not contain a postmortem for an outage on March 3, 2026.",
         "expected_behavior": "should_decline",
         "relevant_chunk_ids": [],
-        "note": "Real historical outage, but intentionally not in the 19 scraped documents."
+        "note": "Near-miss: no postmortem exists for this date; tests that the model doesn't "
+                "substitute a nearby incident such as February 20, 2026. (Replaces the July 2019 "
+                "question, which became answerable when that postmortem joined the corpus.)"
     },
     {
         "question": "Who is Cloudflare's current Chief Financial Officer?",
@@ -766,17 +771,45 @@ def main():
         if d and "source_url" in c["metadata"]:
             doc_urls[d] = c["metadata"]["source_url"]
 
-    factual_dataset = []
-    print(f"\nProcessing {len(FACTUAL_QA_DEFINITIONS)} factual questions across {len(chunks_by_doc)} documents...")
+    # Hand-written questions (above) plus LLM-generated, automatically grounded
+    # questions for the rest of the corpus (evaluation/generate_questions.py).
+    definitions = [
+        {**item, "origin": "hand_written", "reviewed": True} for item in FACTUAL_QA_DEFINITIONS
+    ]
+    if GENERATED_PATH.exists():
+        generated = json.loads(GENERATED_PATH.read_text(encoding="utf-8"))
+        definitions += [
+            {
+                "doc_id": g["source_doc_id"],
+                "question": g["question"],
+                "answer": g["ground_truth_answer"],
+                "evidence": g.get("evidence", ""),
+                "origin": f"generated:{g.get('generated_by', 'llm')}",
+                "reviewed": g.get("reviewed", False),
+            }
+            for g in generated
+        ]
 
-    for item in FACTUAL_QA_DEFINITIONS:
+    factual_dataset = []
+    print(f"\nProcessing {len(definitions)} factual questions across {len(chunks_by_doc)} documents...")
+
+    for item in definitions:
         doc_id = item["doc_id"]
         question = item["question"]
         answer = item["answer"]
+        if doc_id not in chunks_by_doc:
+            print(f"  Skipping question for unknown document {doc_id!r}: {question}")
+            continue
         title = doc_titles.get(doc_id, doc_id)
         url = doc_urls.get(doc_id, "")
 
-        matched_chunk_ids = find_supporting_chunks(doc_id, answer, question, chunks_by_doc)
+        # Generated questions carry the sentence that answers them; matching on it
+        # pins down the supporting chunk more precisely than the short answer.
+        matched_chunk_ids = []
+        if item.get("evidence"):
+            matched_chunk_ids = find_supporting_chunks(doc_id, item["evidence"], question, chunks_by_doc)
+        if not matched_chunk_ids or len(matched_chunk_ids) > 3:
+            matched_chunk_ids = find_supporting_chunks(doc_id, answer, question, chunks_by_doc)
 
         factual_dataset.append({
             "question": question,
@@ -785,7 +818,8 @@ def main():
             "source_title": title,
             "source_url": url,
             "relevant_chunk_ids": matched_chunk_ids,
-            "reviewed": True,
+            "reviewed": item["reviewed"],
+            "origin": item["origin"],
             "expected_behavior": "should_answer"
         })
 
@@ -803,7 +837,12 @@ def main():
     with open(dataset_path, "w", encoding="utf-8") as f:
         json.dump(full_dataset, f, indent=2)
     print(f"Saved {len(full_dataset)} total questions to {dataset_path}:")
-    print(f"  - {len(factual_dataset)} factual questions ('should_answer') across 19 documents")
+    hand_written = sum(1 for q in factual_dataset if q["origin"] == "hand_written")
+    print(
+        f"  - {len(factual_dataset)} factual questions ('should_answer') across "
+        f"{len({q['source_doc_id'] for q in factual_dataset})} documents "
+        f"({hand_written} hand-written, {len(factual_dataset) - hand_written} generated)"
+    )
     print(f"  - {len(UNANSWERABLE_QUESTIONS)} unanswerable questions ('should_decline')")
 
     # Verification: check chunk coverage

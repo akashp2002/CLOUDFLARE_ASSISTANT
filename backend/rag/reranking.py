@@ -12,7 +12,7 @@ Install first:
     pip install FlagEmbedding
 """
 
-from hybrid_retrieval import HybridRetriever
+from rag.retrieval import HybridRetriever
 from FlagEmbedding import FlagReranker
 from langsmith import traceable
 
@@ -21,9 +21,15 @@ FINAL_TOP_N = 3          # how many reranked chunks to keep for the LLM (Phase 8
 
 
 class RerankingRetriever:
-    def __init__(self, model_name: str = "BAAI/bge-reranker-base", enabled: bool = True):
-        # Reuse everything already built in Phase 6 -- BM25 index, embedding model, Qdrant connection
-        self.hybrid_retriever = HybridRetriever()
+    def __init__(
+        self,
+        model_name: str = "BAAI/bge-reranker-base",
+        enabled: bool = True,
+        hybrid_retriever: HybridRetriever | None = None,
+    ):
+        # Reuse an existing first-stage retriever (BM25 index, embedding model,
+        # vector store) if one is passed, instead of loading a second copy.
+        self.hybrid_retriever = hybrid_retriever or HybridRetriever()
         self.enabled = enabled
 
         if self.enabled:

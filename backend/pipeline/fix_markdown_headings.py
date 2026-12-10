@@ -14,8 +14,9 @@ Run this ONCE, before re-running chunk_documents_llamaindex.py.
 
 import re
 from pathlib import Path
+from rag.paths import DATA_DIR
 
-RAW_DIR = Path("data/raw")
+RAW_DIR = DATA_DIR / "raw"
 
 # Matches lines like "   ### Some Heading" -> captures the #'s and the heading text,
 # discarding the leading whitespace
@@ -46,7 +47,7 @@ def main():
         print(f"  {md_path.name}: {fixed} headings de-indented")
 
     print(f"\nDone. {total_fixed} headings fixed across {len(md_files)} files.")
-    print("You can now re-run chunk_documents_llamaindex.py")
+    print("You can now re-run python -m pipeline.chunk")
 
 
 if __name__ == "__main__":
