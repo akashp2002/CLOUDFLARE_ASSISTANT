@@ -24,6 +24,8 @@ from rag.paths import DATA_DIR
 CHUNKS_PATH = DATA_DIR / "embeddings" / "chunks_with_embeddings.json"
 EVAL_DIR = DATA_DIR / "eval"
 GENERATED_PATH = EVAL_DIR / "generated_questions.json"
+# Human verdicts on a sample of the generated questions (evaluation/review_sample.py).
+REVIEW_PATH = GENERATED_PATH.with_name("generated_review.json")
 EVAL_DIR.mkdir(parents=True, exist_ok=True)
 
 # 30 deliberately unanswerable questions to test refusal. category:
@@ -953,6 +955,10 @@ def main():
     ]
     if GENERATED_PATH.exists():
         generated = json.loads(GENERATED_PATH.read_text(encoding="utf-8"))
+        reviewed_valid = set()
+        if REVIEW_PATH.exists():
+            review = json.loads(REVIEW_PATH.read_text(encoding="utf-8"))
+            reviewed_valid = {i["question"] for i in review["items"] if i.get("verdict") == "valid"}
         definitions += [
             {
                 "doc_id": g["source_doc_id"],
@@ -960,7 +966,7 @@ def main():
                 "answer": g["ground_truth_answer"],
                 "evidence": g.get("evidence", ""),
                 "origin": f"generated:{g.get('generated_by', 'llm')}",
-                "reviewed": g.get("reviewed", False),
+                "reviewed": g.get("reviewed", False) or g["question"] in reviewed_valid,
             }
             for g in generated
         ]

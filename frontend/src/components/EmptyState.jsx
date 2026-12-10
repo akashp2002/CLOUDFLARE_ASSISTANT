@@ -21,7 +21,7 @@ const PIPELINE = [
   {
     icon: SortIcon,
     title: 'Reranking',
-    text: 'A cross-encoder re-scores the top 15 passages against your question.',
+    text: 'A cross-encoder re-scores the top 8 passages against your question.',
   },
   {
     icon: QuoteIcon,
@@ -30,7 +30,7 @@ const PIPELINE = [
   },
 ]
 
-export default function EmptyState({ draft, onDraftChange, onAsk }) {
+export default function EmptyState({ draft, onDraftChange, onAsk, warming }) {
   return (
     <div className="empty-state">
       <section className="hero">
@@ -53,6 +53,13 @@ export default function EmptyState({ draft, onDraftChange, onAsk }) {
         placeholder="e.g. What caused the February 2026 outage?"
         autoFocus
       />
+
+      {warming && (
+        <p className="warm-note" role="status">
+          <span className="badge-pulse" aria-hidden="true" />
+          Waking up the search engine. Your first answer may take a little longer.
+        </p>
+      )}
 
       <section className="examples" aria-label="Example questions">
         {EXAMPLES.map(({ tag, question }) => (

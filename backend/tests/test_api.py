@@ -1,5 +1,6 @@
 """API tests: streaming, citations, guardrails and limits, with the LLM and retriever mocked."""
 
+import asyncio
 import json
 
 import app.main as app_module
@@ -275,3 +276,68 @@ def test_trace_shows_the_rewritten_follow_up(client, fake_llm, monkeypatch):
     assert trace["rewritten"] is True
     assert trace["search_query"] == "How long did the July 2, 2019 Cloudflare outage last?"
     assert "rewrite" in trace["timings_ms"]
+
+
+def test_warm_up_loads_the_pipeline_and_runs_one_search(monkeypatch, fake_retriever, fake_llm):
+    async def load():
+        return fake_retriever
+
+    monkeypatch.setattr(app_module, "get_retriever", load)
+    monkeypatch.setitem(app_module.warm_up_state, "status", "idle")
+    asyncio.run(app_module.warm_up_pipeline())
+    assert app_module.warm_up_state["status"] == "ready"
+    assert fake_retriever.queries == [app_module.WARM_UP_QUERY]
+    assert fake_llm.calls == 0  # warming up never spends LLM quota
+
+
+def test_failed_warm_up_leaves_lazy_loading_in_place(monkeypatch):
+    async def broken():
+        raise RuntimeError("model download failed")
+
+    monkeypatch.setattr(app_module, "get_retriever", broken)
+    monkeypatch.setitem(app_module.warm_up_state, "status", "idle")
+    asyncio.run(app_module.warm_up_pipeline())  # logs, doesn't raise
+    assert app_module.warm_up_state["status"] == "failed"
+
+
+def test_health_reports_the_pipeline_state(client, monkeypatch, fake_retriever):
+    monkeypatch.setitem(app_module.retriever_holder, "retriever", None)
+    monkeypatch.setitem(app_module.warm_up_state, "status", "warming")
+    assert client.get("/health").json()["pipeline"] == "warming"
+    monkeypatch.setitem(app_module.warm_up_state, "status", "idle")
+    assert client.get("/health").json() == {"status": "ok", "pipeline_loaded": False, "pipeline": "not_loaded"}
+    monkeypatch.setitem(app_module.retriever_holder, "retriever", fake_retriever)
+    assert client.get("/health").json()["pipeline"] == "ready"
+
+
+def test_server_startup_starts_the_warm_up(monkeypatch, fake_llm):
+    from fastapi.testclient import TestClient
+
+    started = asyncio.Event()
+
+    async def warm_up():
+        started.set()
+
+    monkeypatch.setattr(app_module, "warm_up_pipeline", warm_up)
+    monkeypatch.setattr(app_module, "PRELOAD_PIPELINE", True)
+    with TestClient(app_module.app) as client:  # runs the lifespan
+        assert client.get("/health").status_code == 200
+        assert client.portal.call(started.wait) is True
+
+
+def test_question_about_a_year_no_source_covers_is_declined_before_the_llm(client, fake_llm):
+    # The fake retriever returns a 2019 post; the question asks about 2026.
+    stream = events(ask(client, "What caused the Cloudflare outage on July 2, 2026?"))
+    assert fake_llm.calls == 0
+    content = "".join(e["text"] for e in stream if e["type"] == "content")
+    assert content == app_module.date_refusal(["2026"])
+    assert stream[-1] == {"type": "citations", "citations": [], "grounded": False}
+    trace = next(e for e in stream if e["type"] == "trace")
+    assert trace["date_check"] == {"years": ["2026"]}
+    assert not any(hit["selected"] for hit in trace["reranked"])  # nothing went to the model
+
+
+def test_question_naming_a_covered_year_reaches_the_llm(client, fake_llm):
+    stream = events(ask(client, "What caused the Cloudflare outage on July 2, 2019?"))
+    assert fake_llm.calls == 1
+    assert "date_check" not in next(e for e in stream if e["type"] == "trace")
