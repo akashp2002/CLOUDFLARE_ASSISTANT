@@ -419,6 +419,11 @@ def main():
         help="Vector search backend (default: VECTOR_BACKEND env, else qdrant). "
              "'memory' searches the embeddings file directly -- no Qdrant needed.",
     )
+    parser.add_argument(
+        "--rerank-cache", type=str, default=None,
+        help="JSON file of cached cross-encoder scores. Pairs found there are reused, new pairs are "
+             "scored and added. Makes CPU runs (CI) fast; results match an uncached run.",
+    )
     args = parser.parse_args()
     results_dir = Path(args.output_dir)
     results_dir.mkdir(parents=True, exist_ok=True)
@@ -451,7 +456,7 @@ def main():
     hybrid_retriever = (
         HybridRetriever(vector_backend=args.vector_backend) if args.vector_backend else HybridRetriever()
     )
-    reranker = RerankingRetriever(hybrid_retriever=hybrid_retriever)
+    reranker = RerankingRetriever(hybrid_retriever=hybrid_retriever, score_cache_path=args.rerank_cache)
     print(f"Retriever initialized in {time.time() - t0:.2f}s.\n")
 
     print(f"Evaluating {len(eval_queries)} queries across BM25, Vector, Hybrid, and Pipeline at K={k_values}...")
@@ -467,8 +472,15 @@ def main():
             rate = idx / elapsed
             print(f"  Processed {idx}/{len(eval_queries)} queries ({rate:.1f} queries/s)...")
 
+    if reranker.score_cache is not None:
+        cache = reranker.score_cache
+        cache.save()
+        print(f"Rerank score cache: {cache.hits} reused, {cache.misses} newly scored -> {cache.path}")
+
     # Aggregate metrics
     summary = aggregate_metrics(query_eval_results, k_values)
+    if reranker.score_cache is not None:
+        summary["rerank_cache"] = {"reused": reranker.score_cache.hits, "scored": reranker.score_cache.misses}
 
     # Corpus size and per-origin breakdown (hand-written vs generated questions),
     # so results on the original question set stay comparable across corpus sizes.

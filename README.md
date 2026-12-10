@@ -218,7 +218,7 @@ The tests cover:
 | Frontend | `oxlint` and a production build |
 | **Retrieval quality gate** | Runs all 322 eval questions through BM25, vector, hybrid and reranked retrieval, then fails the build if a metric drops below its minimum in [`quality_thresholds.json`](backend/evaluation/quality_thresholds.json) |
 
-The quality gate makes retrieval quality a merge requirement. A change that hurts retrieval, such as a chunking tweak, a different embedding model or a broken fusion step, fails CI before it ships. The gate runs vector search in memory over the committed embeddings file, which holds the same vectors as the production Qdrant collection, so it needs no secrets and gives the same result on every run. On the full eval set, all 24 metrics from in-memory search match the Qdrant run to four decimal places. Results are posted to the job summary and uploaded as an artifact.
+The quality gate makes retrieval quality a merge requirement. A change that hurts retrieval, such as a chunking tweak, a different embedding model or a broken fusion step, fails CI before it ships. To fit in CI, the gate reuses cross-encoder scores from a committed cache, [`rerank_score_cache.json`](backend/data/eval/rerank_score_cache.json). Each score is keyed by model, settings, question and passage. The model is deterministic, so a cached score is exactly what it would return. Any pair not in the cache, such as new candidates after a retrieval change, is scored live, so code changes are still measured. A weekly scheduled run recomputes every score from scratch on CPU (about 90 minutes) to confirm the cache. The gate also runs vector search in memory over the committed embeddings file, which holds the same vectors as the production Qdrant collection, so it needs no secrets and gives the same result on every run. On the full eval set, all 24 metrics from in-memory search match the Qdrant run to four decimal places. Results are posted to the job summary and uploaded as an artifact.
 
 ## Project structure
 
@@ -283,7 +283,7 @@ Supporting passages are matched automatically from each answer ([`evaluation/bui
 | Passage MRR | 0.712 | 0.668 | **0.820** |
 | Passage Hit@5 | 84.5% | 86.7% | **91.6%** |
 
-The cross-encoder reranker improves top-1 passage precision by 20.5 points over hybrid retrieval. It improved MRR on 32% of questions and made it worse on 6%. Average latency is 2.1 seconds per query on CPU, about 1.7 seconds of it reranking.
+The cross-encoder reranker improves top-1 passage precision by 20.5 points over hybrid retrieval. It improved MRR on 32% of questions and made it worse on 6%. Reranking is the expensive step. Scoring 15 candidates takes about 1.8 seconds per question on a laptop GPU and about 15 seconds on 4 CPU threads. First-stage retrieval (BM25, vector search and fusion) takes about 50 ms.
 
 ### Effect of growing the corpus
 
