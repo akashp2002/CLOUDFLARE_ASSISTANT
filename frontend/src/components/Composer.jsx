@@ -2,6 +2,8 @@ import { useLayoutEffect, useRef } from 'react'
 import { ArrowUpIcon, StopIcon } from './icons'
 
 const MAX_HEIGHT = 168
+const MAX_QUESTION_CHARS = 500 // the server rejects longer questions
+const SHOW_COUNT_FROM = 400
 
 /**
  * Question input. Enter sends, Shift+Enter adds a line. While an answer is
@@ -54,9 +56,14 @@ export default function Composer({
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={handleKeyDown}
         placeholder={placeholder}
-        maxLength={1000}
+        maxLength={MAX_QUESTION_CHARS}
         autoFocus={autoFocus}
       />
+      {value.length >= SHOW_COUNT_FROM && (
+        <span className="composer-count" aria-live="polite">
+          {value.length}/{MAX_QUESTION_CHARS}
+        </span>
+      )}
       <button
         type="submit"
         className={`composer-button ${loading ? 'is-stop' : ''}`}

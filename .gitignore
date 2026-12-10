@@ -8,6 +8,14 @@ venv/
 __pycache__/
 *.pyc
 backend/__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Local evaluation output (CI uploads it as an artifact)
+backend/eval-results/
+
+# Local editor/agent settings
+.claude/
 
 # Generated data -- NOTE: backend/data/embeddings IS committed (not ignored),
 # since Railway's build has no persistent volume like local Docker Compose --

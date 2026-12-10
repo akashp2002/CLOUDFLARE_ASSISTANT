@@ -170,6 +170,14 @@
   color: var(--text-3);
 }
 
+.composer-count {
+  align-self: center;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3, var(--text-2));
+}
+
 .composer-button {
   width: 38px;
   height: 38px;

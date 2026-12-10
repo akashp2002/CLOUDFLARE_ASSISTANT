@@ -28,4 +28,4 @@ EXPOSE 8000
 # Uses shell form so ${PORT} gets substituted -- Railway (and most cloud
 # platforms) assign a dynamic port via this env var; falls back to 8000
 # for local Docker Compose use where PORT isn't set.
-CMD sh -c "uvicorn app:app --host 0.0.0.0 --port ${PORT:-8000}"
+CMD sh -c "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --no-server-header"

@@ -1,0 +1,5 @@
+pytest>=8
+ruff>=0.6
+
+# Offline pipeline only (not needed by the API or tests)
+trafilatura
