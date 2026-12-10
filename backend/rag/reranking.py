@@ -2,14 +2,16 @@
 Phase 7: Cross-encoder reranking
 ------------------------------------
 Takes the candidate chunks from Phase 6's hybrid retrieval and re-scores them
-using a cross-encoder model (BAAI/bge-reranker-v2-m3), which reads the query
+using a cross-encoder model (BAAI/bge-reranker-base), which reads the query
 and each chunk TOGETHER (unlike the bi-encoder used for vector search, which
 scores them separately). This is slower but far more precise, so we only run
-it on the small shortlist hybrid retrieval already narrowed things down to --
-not the full 290-chunk corpus.
+it on the short list hybrid retrieval already narrowed things down to.
 
-Install first:
-    pip install FlagEmbedding
+Reranking is the slowest retrieval step, so its cost is configurable and
+measured (README, "Reranker latency"):
+  RERANK_CANDIDATES  hybrid candidates to rerank (default 8)
+  RERANK_MAX_LENGTH  tokens per query+passage pair (default 512)
+  RERANK_INT8        "1" quantizes the model's linear layers to int8 (CPU only)
 """
 
 import hashlib
@@ -17,13 +19,58 @@ import json
 import os
 from pathlib import Path
 
+import torch
+from langsmith import traceable
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
 from rag.retrieval import HybridRetriever
 from rag.text import contextual_text
-from FlagEmbedding import FlagReranker
-from langsmith import traceable
 
-RERANK_CANDIDATES = 15   # how many chunks to pull from hybrid retrieval before reranking
+RERANK_MODEL = "BAAI/bge-reranker-base"
+# 8 candidates score the same as 15 on the eval set at half the cost.
+RERANK_CANDIDATES = int(os.environ.get("RERANK_CANDIDATES", "8"))
+RERANK_MAX_LENGTH = int(os.environ.get("RERANK_MAX_LENGTH", "512"))
+RERANK_INT8 = os.environ.get("RERANK_INT8", "0").strip().lower() in {"1", "true", "yes"}
 FINAL_TOP_N = 3          # how many reranked chunks to keep for the LLM (Phase 8)
+
+
+class CrossEncoder:
+    """
+    Scores (query, passage) pairs with a sequence-classification cross-encoder.
+    Same scores as FlagEmbedding's FlagReranker (within 1e-6) at about half
+    its CPU time, with control over input length and int8 quantization.
+    """
+
+    def __init__(self, model_name: str = RERANK_MODEL, max_length: int = RERANK_MAX_LENGTH,
+                 int8: bool = RERANK_INT8, device: str | None = None):
+        self.model_name = model_name
+        self.max_length = max_length
+        self.int8 = int8
+        if device is None:
+            device = os.environ.get("RERANK_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
+        model = AutoModelForSequenceClassification.from_pretrained(model_name).eval()
+        if int8:
+            # Dynamic quantization: int8 weights for the Linear layers, which
+            # dominate a BERT-style model's compute. CPU-only in PyTorch.
+            model = torch.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8)
+            device = "cpu"
+        self.device = device
+        self.model = model.to(device)
+
+    @property
+    def settings(self) -> str:
+        """Everything that changes the scores; names the evaluation score cache."""
+        return f"{self.model_name}|max_length={self.max_length}|{'int8' if self.int8 else 'fp32'}|normalize"
+
+    @torch.inference_mode()
+    def compute_score(self, pairs: list[list[str]], normalize: bool = True) -> list[float]:
+        batch = self.tokenizer(
+            [list(pair) for pair in pairs], padding=True, truncation="only_second",
+            max_length=self.max_length, return_tensors="pt",
+        ).to(self.device)
+        logits = self.model(**batch).logits.view(-1).float()
+        return (torch.sigmoid(logits) if normalize else logits).cpu().tolist()
 
 
 def passage_with_header(payload: dict) -> str:
@@ -63,7 +110,7 @@ class RerankScoreCache:
 class RerankingRetriever:
     def __init__(
         self,
-        model_name: str = "BAAI/bge-reranker-base",
+        model_name: str = RERANK_MODEL,
         enabled: bool = True,
         hybrid_retriever: HybridRetriever | None = None,
         score_cache_path: str | Path | None = None,
@@ -75,27 +122,30 @@ class RerankingRetriever:
 
         if self.enabled:
             print(f"Loading cross-encoder reranker ({model_name})...")
-            # RERANK_DEVICE pins the device ("cpu", "cuda"); unset lets FlagEmbedding choose.
-            device = os.environ.get("RERANK_DEVICE") or None
-            self.reranker = FlagReranker(model_name, use_fp16=False, devices=device)
-            print("Cross-encoder reranker ready.\n")
+            # RERANK_DEVICE pins the device ("cpu", "cuda"); unset picks CUDA if available.
+            self.reranker = CrossEncoder(model_name)
+            print(f"Cross-encoder reranker ready ({self.reranker.settings} on {self.reranker.device}, "
+                  f"{RERANK_CANDIDATES} candidates).\n")
         else:
             self.reranker = None
             print("Cross-encoder reranker disabled (passing hybrid results directly).\n")
 
         self.score_cache = None
         if self.enabled and score_cache_path:
-            namespace = f"{model_name}|max_length={getattr(self.reranker, 'max_length', 'default')}|normalize"
-            self.score_cache = RerankScoreCache(score_cache_path, namespace)
+            self.score_cache = RerankScoreCache(score_cache_path, self.reranker.settings)
             print(f"Rerank score cache: {len(self.score_cache.scores)} scores loaded from {score_cache_path}")
 
     @traceable(name="retrieve_and_rerank", run_type="chain")
     def retrieve_and_rerank(self, query: str, top_n: int = FINAL_TOP_N) -> list[dict]:
-        # Step 1: get a shortlist of candidates from hybrid retrieval (fast, approximate)
-        candidates = self.hybrid_retriever.hybrid_search(query, top_k=max(RERANK_CANDIDATES, top_n))
+        # Step 1: get a short list of candidates from hybrid retrieval (fast, approximate)
+        hybrid = self.hybrid_retriever.hybrid_search(query, top_k=max(RERANK_CANDIDATES, top_n))
 
-        if not candidates or not self.enabled or self.reranker is None:
-            return candidates[:top_n]
+        if not hybrid or not self.enabled or self.reranker is None:
+            return hybrid[:top_n]
+
+        # Only the top RERANK_CANDIDATES are reranked. If more results are asked
+        # for (evaluation asks for 10), the rest follow in hybrid order.
+        candidates, tail = hybrid[:RERANK_CANDIDATES], hybrid[RERANK_CANDIDATES:]
 
         # Step 2: build (query, chunk_text) pairs -- the cross-encoder scores each pair jointly
         # The passage is scored with its title/date/section header, so questions
@@ -111,7 +161,7 @@ class RerankingRetriever:
             candidate["rerank_score"] = float(score)
 
         reranked = sorted(candidates, key=lambda c: c["rerank_score"], reverse=True)
-        return reranked[:top_n]
+        return (reranked + tail)[:top_n]
 
     def _compute(self, pairs: list[list[str]]) -> list[float]:
         scores = self.reranker.compute_score(pairs, normalize=True)  # normalize -> scores in [0, 1]

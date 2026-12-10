@@ -98,3 +98,21 @@ def test_saved_cache_keeps_only_scores_used_in_the_run(tmp_path):
     retriever.retrieve_and_rerank("route leak", top_n=3)
     retriever.score_cache.save()
     assert len(RerankScoreCache(path, "fake|max_length=512|normalize").scores) == 3
+
+
+def test_only_the_top_candidates_are_reranked_and_the_rest_keep_hybrid_order(monkeypatch):
+    import rag.reranking as reranking
+    monkeypatch.setattr(reranking, "RERANK_CANDIDATES", 2)
+    texts = ["nothing", "route leak", "route leak lasted", "route leak lasted 25 minutes"]
+    retriever = make_retriever(texts)
+    results = retriever.retrieve_and_rerank("route leak lasted 25 minutes", top_n=4)
+    assert [r["chunk_id"] for r in results] == ["c1", "c0", "c2", "c3"]
+    assert len(retriever.reranker.scored_pairs) == 2   # c2 and c3 were not scored
+    assert "rerank_score" not in results[2]
+
+
+def test_cache_namespace_names_every_setting_that_changes_scores():
+    from rag.reranking import CrossEncoder
+    encoder = CrossEncoder.__new__(CrossEncoder)  # skip loading the model
+    encoder.model_name, encoder.max_length, encoder.int8 = "m", 384, True
+    assert encoder.settings == "m|max_length=384|int8|normalize"
