@@ -1,0 +1,25 @@
+[project]
+name = "cloudflare-incident-rag"
+version = "1.0.0"
+description = "Hybrid-retrieval RAG over Cloudflare incident postmortems, with a retrieval-eval CI quality gate."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore:.*CallSpec2.*",
+    "ignore:Using `httpx` with `starlette.testclient`.*",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["data"]
+
+[tool.ruff.lint]
+# Errors that break or silently corrupt code: syntax errors, undefined names,
+# unused imports and variables, invalid comparisons.
+select = ["E9", "F", "E711", "E712"]

@@ -1,0 +1,141 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Weekly full run: every reranker score recomputed, no cache.
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      full_rerank:
+        description: "Recompute every reranker score (about 90 minutes on CPU)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.11"
+  # Offline runs: no tracing, no telemetry, no LLM calls.
+  LANGCHAIN_TRACING_V2: "false"
+  LANGSMITH_TRACING: "false"
+  HF_HUB_DISABLE_TELEMETRY: "1"
+  TOKENIZERS_PARALLELISM: "false"
+
+jobs:
+  backend:
+    name: Backend lint and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            backend/requirements-dev.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Lint (ruff)
+        run: ruff check .
+
+      - name: Unit and API tests (LLM and vector store mocked)
+        env:
+          GROQ_API_KEY: test-key-not-used
+        run: pytest
+
+  frontend:
+    name: Frontend lint and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  retrieval-quality-gate:
+    name: Retrieval quality gate (MRR)
+    needs: backend
+    runs-on: ubuntu-latest
+    # Cached reranker scores make a normal run take a few minutes; the full
+    # run scores ~4,800 query-passage pairs on CPU (~15 s per question).
+    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.full_rerank) && 180 || 30 }}
+    env:
+      FULL_RERANK: ${{ github.event_name == 'schedule' || inputs.full_rerank }}
+      EMBED_DEVICE: cpu
+      RERANK_DEVICE: cpu
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Cache embedding and reranker models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-models-bge-small-en-v1.5-bge-reranker-base-v1
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Runs all 322 eval questions through BM25, vector, hybrid (RRF) and
+      # reranked retrieval. Vector search runs in memory over the committed
+      # embeddings file -- the same vectors as the production Qdrant
+      # collection -- so the gate needs no secrets and is reproducible.
+      # Cross-encoder scores come from a committed cache keyed by model,
+      # settings, question and passage; any pair not in it (for example,
+      # new candidates after a retrieval change) is scored live.
+      - name: Evaluate retrieval
+        run: |
+          if [ "$FULL_RERANK" = "true" ]; then
+            python -m evaluation.evaluate_retrieval --vector-backend memory --output-dir eval-results
+          else
+            cp data/eval/rerank_score_cache.json eval-results-cache.json
+            python -m evaluation.evaluate_retrieval --vector-backend memory --output-dir eval-results \
+              --rerank-cache eval-results-cache.json
+            mv eval-results-cache.json eval-results/rerank_score_cache.json
+          fi
+
+      - name: Check metrics against minimums
+        run: python -m evaluation.quality_gate --summary eval-results/retrieval_metrics_summary.json
+
+      - name: Upload evaluation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-eval-results
+          path: backend/eval-results/
+          retention-days: 30

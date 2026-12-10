@@ -32,3 +32,9 @@ data/eval/
 .idea/
 Thumbs.db
 .DS_Store
+# Development-only code: tests, offline pipeline and evaluation scripts
+tests/
+pipeline/
+evaluation/
+requirements-dev.txt
+.ruff_cache/
