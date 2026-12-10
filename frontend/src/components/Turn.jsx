@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import AnswerMarkdown from '../AnswerMarkdown'
+import RetrievalTrace from './RetrievalTrace'
 import {
   AlertIcon,
   CheckIcon,
@@ -176,6 +177,15 @@ export default function Turn({ turn, highlightedSource, onCitationClick, onRetry
             })}
           </ol>
         </section>
+      )}
+
+      {turn.trace && turn.answer && (
+        <RetrievalTrace
+          trace={turn.trace}
+          question={turn.question}
+          citedNumbers={new Set(sources.map((source) => source.number))}
+          onSourceClick={(number) => onCitationClick(turn.id, number)}
+        />
       )}
 
       {(turn.state === 'done' || turn.state === 'stopped') && turn.answer && (

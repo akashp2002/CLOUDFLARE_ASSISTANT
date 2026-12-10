@@ -21,7 +21,7 @@ class FakeHybrid:
     def __init__(self, texts):
         self.texts = texts
 
-    def hybrid_search(self, query, top_k):
+    def hybrid_search(self, query, top_k, trace=None):
         return [{"chunk_id": f"c{i}", "rrf_score": 1 / (60 + i), "payload": {"text": t}}
                 for i, t in enumerate(self.texts[:top_k])]
 
@@ -79,7 +79,7 @@ def test_cache_keys_distinguish_query_and_passage(tmp_path):
 
 def test_cross_encoder_sees_the_title_and_date_header():
     retriever = make_retriever([])
-    retriever.hybrid_retriever.hybrid_search = lambda query, top_k: [{
+    retriever.hybrid_retriever.hybrid_search = lambda query, top_k, trace=None: [{
         "chunk_id": "c0", "rrf_score": 0.1,
         "payload": {"text": "Body.", "title": "Cloudflare outage", "date": "2019-07-02", "section_heading": "Timeline"},
     }]
@@ -116,3 +116,16 @@ def test_cache_namespace_names_every_setting_that_changes_scores():
     encoder = CrossEncoder.__new__(CrossEncoder)  # skip loading the model
     encoder.model_name, encoder.max_length, encoder.int8 = "m", 384, True
     assert encoder.settings == "m|max_length=384|int8|normalize"
+
+
+def test_trace_records_hybrid_rank_rerank_score_and_selection():
+    retriever = make_retriever(TEXTS)
+    retriever.reranker.model_name = "fake-reranker"
+    trace = {"timings_ms": {}}
+    retriever.retrieve_and_rerank("how long did the route leak last", top_n=1, trace=trace)
+    first, *rest = trace["reranked"]
+    assert first["chunk_id"] == "c1" and first["hybrid_rank"] == 2 and first["selected"]
+    assert not any(hit["selected"] for hit in rest)
+    assert first["score"] == round(first["score"], 4) and first["score"] > rest[0]["score"]
+    assert trace["reranker"] == {"model": "fake-reranker", "candidates": 3, "kept": 1}
+    assert "rerank" in trace["timings_ms"]

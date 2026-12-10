@@ -17,13 +17,14 @@ measured (README, "Reranker latency"):
 import hashlib
 import json
 import os
+import time
 from pathlib import Path
 
 import torch
 from langsmith import traceable
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-from rag.retrieval import HybridRetriever
+from rag.retrieval import HybridRetriever, trace_hit
 from rag.text import contextual_text
 
 RERANK_MODEL = "BAAI/bge-reranker-base"
@@ -136,12 +137,24 @@ class RerankingRetriever:
             print(f"Rerank score cache: {len(self.score_cache.scores)} scores loaded from {score_cache_path}")
 
     @traceable(name="retrieve_and_rerank", run_type="chain")
-    def retrieve_and_rerank(self, query: str, top_n: int = FINAL_TOP_N) -> list[dict]:
+    def retrieve_and_rerank(self, query: str, top_n: int = FINAL_TOP_N, trace: dict | None = None) -> list[dict]:
+        """
+        Hybrid retrieval, then cross-encoder reranking. If trace is a dict, every
+        stage's hits, scores and timings are recorded in it.
+        """
         # Step 1: get a short list of candidates from hybrid retrieval (fast, approximate)
-        hybrid = self.hybrid_retriever.hybrid_search(query, top_k=max(RERANK_CANDIDATES, top_n))
+        hybrid = self.hybrid_retriever.hybrid_search(query, top_k=max(RERANK_CANDIDATES, top_n), trace=trace)
 
         if not hybrid or not self.enabled or self.reranker is None:
+            if trace is not None:
+                trace["reranked"] = [
+                    {**trace_hit(c, None), "hybrid_rank": i, "rrf_score": round(c["rrf_score"], 4),
+                     "selected": i <= top_n}
+                    for i, c in enumerate(hybrid, 1)
+                ][:RERANK_CANDIDATES]
+                trace["reranker"] = None
             return hybrid[:top_n]
+        rerank_start = time.perf_counter()
 
         # Only the top RERANK_CANDIDATES are reranked. If more results are asked
         # for (evaluation asks for 10), the rest follow in hybrid order.
@@ -161,6 +174,15 @@ class RerankingRetriever:
             candidate["rerank_score"] = float(score)
 
         reranked = sorted(candidates, key=lambda c: c["rerank_score"], reverse=True)
+        if trace is not None:
+            hybrid_rank = {c["chunk_id"]: i for i, c in enumerate(candidates, 1)}
+            trace["reranked"] = [
+                {**trace_hit(c, c["rerank_score"]), "hybrid_rank": hybrid_rank[c["chunk_id"]],
+                 "rrf_score": round(c["rrf_score"], 4), "selected": i <= top_n}
+                for i, c in enumerate(reranked, 1)
+            ]
+            trace["reranker"] = {"model": self.reranker.model_name, "candidates": len(candidates), "kept": top_n}
+            trace.setdefault("timings_ms", {})["rerank"] = round((time.perf_counter() - rerank_start) * 1000)
         return (reranked + tail)[:top_n]
 
     def _compute(self, pairs: list[list[str]]) -> list[float]:

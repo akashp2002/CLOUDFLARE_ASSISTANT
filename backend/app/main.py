@@ -24,6 +24,7 @@ Run with:
 """
 
 import asyncio
+import time
 import json
 import logging
 import os
@@ -291,15 +292,19 @@ async def answer_events(question: str, history: list[dict], ip: str):
     # Follow-ups are rewritten into a standalone question before retrieval,
     # so "how long did it last?" searches for the incident it refers to.
     search_query = question
+    trace: dict = {"search_query": question, "rewritten": False, "timings_ms": {}}
     if history:
         yield sse({"type": "status", "stage": "rewrite", "text": "Understanding your follow-up..."})
+        rewrite_start = time.perf_counter()
         search_query = await rewrite_query(question, history)
+        trace["timings_ms"]["rewrite"] = round((time.perf_counter() - rewrite_start) * 1000)
         if search_query != question:
+            trace.update(search_query=search_query, rewritten=True)
             yield sse({"type": "query", "text": search_query})
 
     yield sse({"type": "status", "stage": "search", "text": "Searching the knowledge base..."})
     retriever = await get_retriever()
-    chunks = await asyncio.to_thread(retriever.retrieve_and_rerank, search_query)
+    chunks = await asyncio.to_thread(retriever.retrieve_and_rerank, search_query, trace=trace)
 
     if not chunks:
         yield sse({"type": "content", "text": "No relevant information found for this question."})
@@ -307,6 +312,13 @@ async def answer_events(question: str, history: list[dict], ip: str):
         return
 
     citation_map = build_citation_map(chunks)
+    # "How this answer was found": each stage's hits and scores, with the
+    # passages given to the LLM tagged by the source number the answer cites.
+    number_by_url = {source["url"]: number for number, source in citation_map.items()}
+    for hit in trace.get("reranked", []):
+        if hit["selected"]:
+            hit["source_number"] = number_by_url.get(hit["url"])
+    yield sse({"type": "trace", **trace})
     # Only the standalone question goes into the prompt, never the raw history.
     prompt = build_prompt(build_context_block(chunks), search_query)
 
