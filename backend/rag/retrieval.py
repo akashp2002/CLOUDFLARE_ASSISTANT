@@ -25,6 +25,7 @@ from qdrant_client import QdrantClient
 from rank_bm25 import BM25Okapi
 
 from rag.paths import EMBEDDINGS_PATH
+from rag.text import contextual_text, tokenize
 
 load_dotenv()
 
@@ -36,15 +37,22 @@ QDRANT_HOST = os.environ.get("QDRANT_HOST", "localhost")  # "qdrant" when run vi
 QDRANT_PORT = 6333
 # Collection built by pipeline/upload_to_qdrant.py from data/embeddings/chunks_with_embeddings.json.
 # BM25 reads that same file, so the two must come from the same pipeline run.
-COLLECTION_NAME = os.environ.get("QDRANT_COLLECTION", "cloudflare_incidents_v2")
+COLLECTION_NAME = os.environ.get("QDRANT_COLLECTION", "cloudflare_incidents_v3")
 # "qdrant" (production) or "memory": exact cosine search over the embeddings
 # file itself -- same vectors, no Qdrant needed (CI and offline evaluation).
 VECTOR_BACKEND = os.environ.get("VECTOR_BACKEND", "qdrant").strip().lower()
 
 EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
+# bge-v1.5 is trained to embed short queries with this prefix (passages
+# without it). Measured: +4 points document P@1 for vector search.
+QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
 TOP_K_EACH = 10   # how many results to pull from EACH method before fusing
 TOP_K_FINAL = 5   # how many fused results to return at the end
 RRF_K = 60        # standard RRF damping constant -- higher = flatter weighting across ranks
+# RRF weights (vector, BM25). BM25 counts 1.5x: on this corpus of named
+# incidents, dates and figures it ranks the right post first more often than
+# vector search (see README, "Retrieval ablations").
+FUSION_WEIGHTS = (1.0, 1.5)
 
 
 def chunk_payload(chunk: dict) -> dict:
@@ -65,6 +73,7 @@ def reciprocal_rank_fusion(
     ranked_lists: Sequence[Sequence[dict]],
     k: int = RRF_K,
     top_k: int | None = None,
+    weights: Sequence[float] | None = None,
 ) -> list[dict]:
     """
     Merges ranked result lists with Reciprocal Rank Fusion. Each item scores
@@ -74,14 +83,19 @@ def reciprocal_rank_fusion(
 
     Each result is a dict with "chunk_id" and "payload". The payload kept for a
     chunk is the one from the first list it appears in. Ties keep first-seen
-    order, so earlier lists win ties.
+    order, so earlier lists win ties. weights (one per list, default 1.0)
+    scale each list's contribution.
     """
+    if weights is None:
+        weights = [1.0] * len(ranked_lists)
+    if len(weights) != len(ranked_lists):
+        raise ValueError("weights must have one entry per ranked list")
     scores: dict[str, float] = {}
     payloads: dict[str, dict] = {}
-    for results in ranked_lists:
+    for weight, results in zip(weights, ranked_lists):
         for rank, result in enumerate(results):
             chunk_id = result["chunk_id"]
-            scores[chunk_id] = scores.get(chunk_id, 0.0) + 1.0 / (k + rank)
+            scores[chunk_id] = scores.get(chunk_id, 0.0) + weight / (k + rank)
             payloads.setdefault(chunk_id, result["payload"])
 
     ranked = sorted(scores, key=lambda chunk_id: scores[chunk_id], reverse=True)
@@ -128,8 +142,9 @@ class HybridRetriever:
                 chunks = json.load(f)
         self.chunks = chunks
 
-        # BM25 needs "tokenized" text -- a simple lowercase word split is enough here.
-        self.bm25 = BM25Okapi([chunk["text"].lower().split() for chunk in self.chunks])
+        # BM25 indexes each passage with its title/date/section header (rag/text.py),
+        # the same text the stored embeddings were computed from.
+        self.bm25 = BM25Okapi([tokenize(contextual_text(chunk)) for chunk in self.chunks])
         print(f"BM25 index built over {len(self.chunks)} chunks.")
 
         if embed_model is None:
@@ -152,13 +167,13 @@ class HybridRetriever:
     @traceable(name="vector_search", run_type="retriever")
     def vector_search(self, query: str, top_k: int = TOP_K_EACH) -> list[dict]:
         """Embeds the query and returns the closest chunks."""
-        query_vector = self.embed_model.encode([query])[0].tolist()
+        query_vector = self.embed_model.encode([QUERY_INSTRUCTION + query])[0].tolist()
         return self.vector_store.search(query_vector, top_k)
 
     @traceable(name="bm25_search", run_type="retriever")
     def bm25_search(self, query: str, top_k: int = TOP_K_EACH) -> list[dict]:
         """Scores every chunk against the query using BM25 and returns the top matches."""
-        scores = self.bm25.get_scores(query.lower().split())
+        scores = self.bm25.get_scores(tokenize(query))
         scored_chunks = sorted(zip(self.chunks, scores), key=lambda pair: pair[1], reverse=True)[:top_k]
         return [{"chunk_id": chunk.get("node_id", ""), "payload": chunk_payload(chunk)} for chunk, _ in scored_chunks]
 
@@ -166,7 +181,8 @@ class HybridRetriever:
     def hybrid_search(self, query: str, top_k: int = TOP_K_FINAL) -> list[dict]:
         """Vector and BM25 results merged with Reciprocal Rank Fusion."""
         return reciprocal_rank_fusion(
-            [self.vector_search(query), self.bm25_search(query)], k=RRF_K, top_k=top_k
+            [self.vector_search(query), self.bm25_search(query)],
+            k=RRF_K, top_k=top_k, weights=FUSION_WEIGHTS,
         )
 
 

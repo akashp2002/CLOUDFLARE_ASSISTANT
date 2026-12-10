@@ -4,6 +4,8 @@ import numpy as np
 import pytest
 
 from rag.retrieval import (
+    FUSION_WEIGHTS,
+    QUERY_INSTRUCTION,
     RRF_K,
     HybridRetriever,
     InMemoryVectorStore,
@@ -72,6 +74,17 @@ def test_duplicate_within_a_list_counts_each_rank():
     assert fused[0]["rrf_score"] == pytest.approx(1 / RRF_K + 1 / (RRF_K + 1))
 
 
+def test_weights_scale_each_list():
+    fused = reciprocal_rank_fusion([results("a"), results("b")], weights=[1.0, 2.0])
+    assert [r["chunk_id"] for r in fused] == ["b", "a"]
+    assert fused[0]["rrf_score"] == pytest.approx(2.0 / RRF_K)
+
+
+def test_weights_must_match_the_lists():
+    with pytest.raises(ValueError):
+        reciprocal_rank_fusion([results("a"), results("b")], weights=[1.0])
+
+
 # --- in-memory vector store and hybrid retriever ------------------------------------
 
 def make_chunk(node_id, text, embedding, doc_id="doc"):
@@ -79,7 +92,10 @@ def make_chunk(node_id, text, embedding, doc_id="doc"):
         "node_id": node_id,
         "text": text,
         "embedding": embedding,
-        "metadata": {"doc_id": doc_id, "title": doc_id.title(), "section_heading": "S", "source_url": "u"},
+        "metadata": {
+            "doc_id": doc_id, "title": f"{doc_id.title()} incident", "date": "2019-07-02",
+            "section_heading": "S", "source_url": "u",
+        },
     }
 
 
@@ -88,6 +104,7 @@ CHUNKS = [
     make_chunk("waf-000", "A WAF regex exhausted CPU across the network.", [0.0, 1.0, 0.0], "waf"),
     make_chunk("power-000", "A data center lost power and failed over.", [0.0, 0.0, 1.0], "power"),
 ]
+CHUNKS[2]["metadata"]["date"] = "2020-11-02"
 
 
 class KeywordEmbedder:
@@ -95,7 +112,11 @@ class KeywordEmbedder:
 
     TOPICS = {"routing": [1.0, 0.0, 0.0], "cpu": [0.0, 1.0, 0.0], "electricity": [0.0, 0.0, 1.0]}
 
+    def __init__(self):
+        self.seen = []
+
     def encode(self, texts):
+        self.seen.extend(texts)
         return np.asarray([
             next((v for word, v in self.TOPICS.items() if word in t.lower()), [0.3, 0.3, 0.3])
             for t in texts
@@ -122,14 +143,35 @@ def test_bm25_catches_exact_figures(retriever):
     assert retriever.bm25_search("how many gbps were discarded? 12", top_k=1)[0]["chunk_id"] == "leak-000"
 
 
+def test_bm25_ignores_attached_punctuation(retriever):
+    # Whitespace splitting would leave "power?" and never match "power".
+    assert retriever.bm25_search("power?", top_k=1)[0]["chunk_id"] == "power-000"
+
+
+def test_bm25_matches_title_and_date_header(retriever):
+    # Neither the post title nor its date appear in the passage text itself.
+    assert retriever.bm25_search("Power incident, November 2, 2020", top_k=1)[0]["chunk_id"] == "power-000"
+    assert retriever.bm25_search("waf incident", top_k=1)[0]["chunk_id"] == "waf-000"
+
+
+def test_payload_text_stays_the_bare_passage(retriever):
+    hit = retriever.bm25_search("power", top_k=1)[0]
+    assert hit["payload"]["text"] == "A data center lost power and failed over."
+
+
 def test_vector_search_matches_meaning(retriever):
     assert retriever.vector_search("why did cpu usage spike", top_k=1)[0]["chunk_id"] == "waf-000"
+
+
+def test_queries_get_the_bge_instruction(retriever):
+    retriever.vector_search("why did cpu usage spike")
+    assert retriever.embed_model.seen[-1] == QUERY_INSTRUCTION + "why did cpu usage spike"
 
 
 def test_hybrid_search_is_rrf_of_vector_and_bm25(retriever):
     query = "electricity failure: data center lost power"
     expected = reciprocal_rank_fusion(
-        [retriever.vector_search(query), retriever.bm25_search(query)], top_k=3
+        [retriever.vector_search(query), retriever.bm25_search(query)], top_k=3, weights=FUSION_WEIGHTS
     )
     fused = retriever.hybrid_search(query, top_k=3)
     assert [r["chunk_id"] for r in fused] == [r["chunk_id"] for r in expected]
