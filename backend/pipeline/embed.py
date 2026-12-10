@@ -19,6 +19,7 @@ import os
 # from FlagEmbedding import BGEM3FlagModel
 from FlagEmbedding import FlagModel
 from rag.paths import DATA_DIR
+from rag.text import contextual_text
 
 CHUNKS_DIR = DATA_DIR / "chunks"
 EMBEDDINGS_DIR = DATA_DIR / "embeddings"
@@ -54,7 +55,9 @@ def main():
         devices=os.environ.get("EMBED_DEVICE", "cpu"),
     )
 
-    texts = [chunk["text"] for chunk in chunks]
+    # Embed each passage with its title/date/section header (rag/text.py); BM25
+    # indexes the same text. The stored "text" field stays the bare passage.
+    texts = [contextual_text(chunk) for chunk in chunks]
 
     print(f"Generating embeddings for {len(texts)} chunks (batch size {BATCH_SIZE})...")
     # output = model.encode(

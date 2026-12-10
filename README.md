@@ -6,6 +6,8 @@ A friendly, full-stack Retrieval-Augmented Generation project that answers quest
 
 Instead of guessing, the system is designed to answer only from the retrieved context and clearly say when the information is not in the dataset.
 
+**Retrieval:** the right postmortem ranks first for 96.6% of 322 evaluation questions (91.2% on the 114 hand-written ones), across 99 posts and 1,204 passages, up from 92.5% after [targeted fixes](#retrieval-ablations-fixing-what-the-larger-corpus-exposed). A CI quality gate fails any change that drops these metrics.
+
 ## Why this project matters
 
 This project combines:
@@ -134,7 +136,7 @@ cp backend/.env.example backend/.env
 
 3. Fill in your API keys and environment variables for Groq and LangSmith
    - Set `ENABLE_RERANKING=false` on Railway to skip loading the reranker model and reduce memory use. It defaults to `true`.
-   - `QDRANT_COLLECTION` selects the Qdrant collection (default `cloudflare_incidents_v2`). It must match the `chunks_with_embeddings.json` that BM25 reads, because both come from the same pipeline run.
+   - `QDRANT_COLLECTION` selects the Qdrant collection (default `cloudflare_incidents_v3`). It must match the `chunks_with_embeddings.json` that BM25 reads, because both come from the same pipeline run.
 4. Start the stack:
 
 ```bash
@@ -276,31 +278,51 @@ Supporting passages are matched automatically from each answer ([`evaluation/bui
 
 | All 322 questions | BM25 | Hybrid (BM25 + vector, RRF) | Hybrid + reranker |
 |---|---:|---:|---:|
-| Document Precision@1 | 87.3% | 84.2% | **92.5%** |
-| Document MRR | 0.908 | 0.897 | **0.958** |
-| Document NDCG@5 | 0.919 | 0.915 | **0.968** |
-| Passage Precision@1 | 60.9% | 53.7% | **74.2%** |
-| Passage MRR | 0.712 | 0.668 | **0.820** |
-| Passage Hit@5 | 84.5% | 86.7% | **91.6%** |
+| Document Precision@1 | 95.7% | 91.3% | **96.6%** |
+| Document MRR | 0.971 | 0.943 | **0.978** |
+| Document NDCG@5 | 0.976 | 0.955 | **0.982** |
+| Passage Precision@1 | 73.6% | 65.8% | **78.9%** |
+| Passage MRR | 0.817 | 0.766 | **0.858** |
+| Passage Hit@5 | 91.6% | 91.0% | **95.0%** |
 
-The cross-encoder reranker improves top-1 passage precision by 20.5 points over hybrid retrieval. It improved MRR on 32% of questions and made it worse on 6%. Reranking is the expensive step. Scoring 15 candidates takes about 1.8 seconds per question on a laptop GPU and about 15 seconds on 4 CPU threads. First-stage retrieval (BM25, vector search and fusion) takes about 50 ms.
+The cross-encoder reranker improves top-1 passage precision by 13.1 points over hybrid retrieval. It improved MRR on 24% of questions and made it worse on 8%. Reranking is the expensive step. Scoring 15 candidates takes about 1.8 seconds per question on a laptop GPU and about 15 seconds on 4 CPU threads. First-stage retrieval (BM25, vector search and fusion) takes about 50 ms.
 
 ### Effect of growing the corpus
 
-The same 114 hand-written questions, against the original 19 posts and against all 99:
+The same 114 hand-written questions, against the original 19 posts and against all 99. The last column adds the retrieval improvements described in the next section:
 
-| Hand-written questions, hybrid + reranker | 19 posts (290 passages) | 99 posts (1,204 passages) |
-|---|---:|---:|
-| Document Precision@1 | 96.5% | 86.0% |
-| Document MRR | 0.980 | 0.920 |
-| Passage Precision@1 | 81.6% | 72.8% |
-| Passage MRR | 0.868 | 0.813 |
+| Hand-written questions, hybrid + reranker | 19 posts (290 passages) | 99 posts (1,204 passages) | 99 posts, improved retrieval |
+|---|---:|---:|---:|
+| Document Precision@1 | 96.5% | 86.0% | **91.2%** |
+| Document MRR | 0.980 | 0.920 | **0.944** |
+| Passage Precision@1 | 81.6% | 72.8% | **75.4%** |
+| Passage MRR | 0.868 | 0.813 | **0.827** |
 
-The drop is expected: each question now competes with five times as many similar postmortems. The reranker matters more in the larger corpus. On these questions it adds 8.8 points of document Precision@1 over hybrid retrieval, up from 4.4 points with 19 posts.
+The drop at 99 posts is expected: each question now competes with five times as many similar postmortems. The improvements recover about half of it.
+
+### Retrieval ablations: fixing what the larger corpus exposed
+
+With 99 posts, the errors had a pattern. Questions that named an incident or a date ("What caused the July 2, 2019 outage?") often got a different year's post first. Each passage was indexed without its post's title or date, so nothing in the passage tied it to that incident. Three changes, each measured on all 322 questions:
+
+1. **Punctuation-aware BM25 tokenizer.** Splitting on whitespace left `outage?` and `2019,` as tokens that never match `outage` or `2019`. The tokenizer in [`rag/text.py`](backend/rag/text.py) keeps `1.1.1.1` and `p99` whole.
+2. **Contextual passage headers.** Each passage is indexed, embedded and reranked as `<title>. Published July 2, 2019. Section: <heading>` followed by the passage, with the date written the way questions write it. The stored passage the LLM reads is unchanged.
+3. **Query instruction and weighted fusion.** Queries get bge-v1.5's retrieval instruction, and BM25 counts 1.5× in the rank fusion.
+
+| Document Precision@1 | BM25 | Hybrid | Hybrid + reranker | Reranked, hand-written only |
+|---|---:|---:|---:|---:|
+| Before | 87.3% | 84.2% | 92.5% | 86.0% |
+| + tokenizer | 91.3% | 84.5% | – | – |
+| + headers in BM25 and embeddings, query instruction | 95.7% | 88.8% | 94.1% | 88.6% |
+| + BM25 weighted 1.5× in fusion | 95.7% | 91.3% | 94.1% | 88.6% |
+| + headers in reranker input (shipped) | 95.7% | 91.3% | **96.6%** | **91.2%** |
+
+Reranked passage Precision@1 rose from 74.2% to 78.9%. All configurations were compared on the same questions. Reranker rows come from full reranking runs, and fusion settings (RRF constant, list depth, weights) were swept on first-stage results. The weights were chosen on this same evaluation set, so the shipped 1.5× is a modest setting, not the best one found (2× scored slightly higher).
+
+What's left: 11 of 322 questions still get the wrong post first. In 4 of them the system returns the incident's own postmortem while the label names a quarterly summary or follow-up post about the same event, so those are arguably correct.
 
 Two caveats:
-- Generated questions favor BM25, because the LLM reuses the article's wording. The hand-written subset is the stricter test.
-- Hybrid retrieval currently scores slightly below BM25 alone at the top rank, because equal-weight fusion lets weaker vector results displace exact keyword matches.
+- Generated questions favor BM25, because the LLM reuses the article's wording. The hand-written subset is the stricter test, and the quality gate checks it separately.
+- BM25 alone still ranks the right post first more often than hybrid retrieval, even on hand-written questions (90.3% vs 85.1%). The reranker closes the gap, but whether vector search earns its cost here is an open question. Reranking BM25-only candidates is the next experiment.
 
 The full per-method results, including a split by question source, are in `backend/data/eval/retrieval_metrics_summary.json`. The 19-post baseline is in `backend/data/eval/baseline_19_docs/`.
 
@@ -344,6 +366,10 @@ Tests: see [Testing and CI](#testing-and-ci).
 ### Hybrid retrieval instead of pure vector search
 
 Dense retrieval is powerful, but it can blur exact numbers, dates, and names. BM25 gives the system a strong fallback for exact matching and improves reliability on factual questions.
+
+### Index passages with their post's title and date
+
+Postmortems describe similar failures in similar words, so a passage alone often can't tell which incident it belongs to. Indexing each passage with its post's title, publication date and section lets a question that names an incident or a date find the right post. Of all the changes measured, this one gained the most.
 
 ### Reranking as a quality correction step
 
