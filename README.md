@@ -6,7 +6,7 @@ A friendly, full-stack Retrieval-Augmented Generation project that answers quest
 
 Instead of guessing, the system is designed to answer only from the retrieved context and clearly say when the information is not in the dataset.
 
-**Retrieval:** the right postmortem ranks first for 96.6% of 322 evaluation questions (91.2% on the 114 hand-written ones), across 99 posts and 1,204 passages, up from 92.5% after [targeted fixes](#retrieval-ablations-fixing-what-the-larger-corpus-exposed). A CI quality gate fails any change that drops these metrics.
+**Retrieval:** the right postmortem ranks first for 96.9% of 322 evaluation questions (92.1% on the 114 hand-written ones), across 99 posts and 1,204 passages, up from 92.5% after [targeted fixes](#retrieval-ablations-fixing-what-the-larger-corpus-exposed). Retrieval takes about 4 seconds per question on CPU, down from 14, with [no loss in accuracy](#reranker-latency-on-cpu). A CI quality gate fails any change that drops these metrics.
 
 ## Why this project matters
 
@@ -105,7 +105,7 @@ sequenceDiagram
 - Backend: FastAPI + Python
 - Vector database: Qdrant
 - Dense embeddings: BAAI/bge-m3
-- Reranker: BAAI/bge-reranker-v2-m3
+- Reranker: BAAI/bge-reranker-base
 - LLM: Groq (Llama 3.3 70B)
 - Evaluation: Ragas
 - Observability: LangSmith
@@ -220,7 +220,7 @@ The tests cover:
 | Frontend | `oxlint` and a production build |
 | **Retrieval quality gate** | Runs all 322 eval questions through BM25, vector, hybrid and reranked retrieval, then fails the build if a metric drops below its minimum in [`quality_thresholds.json`](backend/evaluation/quality_thresholds.json) |
 
-The quality gate makes retrieval quality a merge requirement. A change that hurts retrieval, such as a chunking tweak, a different embedding model or a broken fusion step, fails CI before it ships. To fit in CI, the gate reuses cross-encoder scores from a committed cache, [`rerank_score_cache.json`](backend/data/eval/rerank_score_cache.json). Each score is keyed by model, settings, question and passage. The model is deterministic, so a cached score is exactly what it would return. Any pair not in the cache, such as new candidates after a retrieval change, is scored live, so code changes are still measured. A weekly scheduled run recomputes every score from scratch on CPU (about 90 minutes) to confirm the cache. The gate also runs vector search in memory over the committed embeddings file, which holds the same vectors as the production Qdrant collection, so it needs no secrets and gives the same result on every run. On the full eval set, all 24 metrics from in-memory search match the Qdrant run to four decimal places. Results are posted to the job summary and uploaded as an artifact.
+The quality gate makes retrieval quality a merge requirement. A change that hurts retrieval, such as a chunking tweak, a different embedding model or a broken fusion step, fails CI before it ships. To fit in CI, the gate reuses cross-encoder scores from a committed cache, [`rerank_score_cache.json`](backend/data/eval/rerank_score_cache.json). Each score is keyed by model, settings, question and passage. The model is deterministic, so a cached score is exactly what it would return. Any pair not in the cache, such as new candidates after a retrieval change, is scored live, so code changes are still measured. A weekly scheduled run recomputes every score from scratch on CPU (about 25 minutes) to confirm the cache. The gate also runs vector search in memory over the committed embeddings file, which holds the same vectors as the production Qdrant collection, so it needs no secrets and gives the same result on every run. On the full eval set, all 24 metrics from in-memory search match the Qdrant run to four decimal places. Results are posted to the job summary and uploaded as an artifact.
 
 ## Project structure
 
@@ -278,14 +278,14 @@ Supporting passages are matched automatically from each answer ([`evaluation/bui
 
 | All 322 questions | BM25 | Hybrid (BM25 + vector, RRF) | Hybrid + reranker |
 |---|---:|---:|---:|
-| Document Precision@1 | 95.7% | 91.3% | **96.6%** |
-| Document MRR | 0.971 | 0.943 | **0.978** |
-| Document NDCG@5 | 0.976 | 0.955 | **0.982** |
-| Passage Precision@1 | 73.6% | 65.8% | **78.9%** |
-| Passage MRR | 0.817 | 0.766 | **0.858** |
+| Document Precision@1 | 95.7% | 91.3% | **96.9%** |
+| Document MRR | 0.971 | 0.943 | **0.979** |
+| Document NDCG@5 | 0.976 | 0.955 | **0.983** |
+| Passage Precision@1 | 73.6% | 65.8% | **79.5%** |
+| Passage MRR | 0.817 | 0.766 | **0.861** |
 | Passage Hit@5 | 91.6% | 91.0% | **95.0%** |
 
-The cross-encoder reranker improves top-1 passage precision by 13.1 points over hybrid retrieval. It improved MRR on 24% of questions and made it worse on 8%. Reranking is the expensive step. Scoring 15 candidates takes about 1.8 seconds per question on a laptop GPU and about 15 seconds on 4 CPU threads. First-stage retrieval (BM25, vector search and fusion) takes about 50 ms.
+The cross-encoder reranker improves top-1 passage precision by 13.7 points over hybrid retrieval. It improved MRR on 24% of questions and made it worse on 7%. Reranking is the expensive step; its cost is covered in [Reranker latency on CPU](#reranker-latency-on-cpu). First-stage retrieval (BM25, vector search and fusion) takes about 50 ms.
 
 ### Effect of growing the corpus
 
@@ -293,10 +293,10 @@ The same 114 hand-written questions, against the original 19 posts and against a
 
 | Hand-written questions, hybrid + reranker | 19 posts (290 passages) | 99 posts (1,204 passages) | 99 posts, improved retrieval |
 |---|---:|---:|---:|
-| Document Precision@1 | 96.5% | 86.0% | **91.2%** |
-| Document MRR | 0.980 | 0.920 | **0.944** |
-| Passage Precision@1 | 81.6% | 72.8% | **75.4%** |
-| Passage MRR | 0.868 | 0.813 | **0.827** |
+| Document Precision@1 | 96.5% | 86.0% | **92.1%** |
+| Document MRR | 0.980 | 0.920 | **0.946** |
+| Passage Precision@1 | 81.6% | 72.8% | **76.3%** |
+| Passage MRR | 0.868 | 0.813 | **0.830** |
 
 The drop at 99 posts is expected: each question now competes with five times as many similar postmortems. The improvements recover about half of it.
 
@@ -314,15 +314,37 @@ With 99 posts, the errors had a pattern. Questions that named an incident or a d
 | + tokenizer | 91.3% | 84.5% | – | – |
 | + headers in BM25 and embeddings, query instruction | 95.7% | 88.8% | 94.1% | 88.6% |
 | + BM25 weighted 1.5× in fusion | 95.7% | 91.3% | 94.1% | 88.6% |
-| + headers in reranker input (shipped) | 95.7% | 91.3% | **96.6%** | **91.2%** |
+| + headers in reranker input | 95.7% | 91.3% | 96.6% | 91.2% |
+| + rerank the top 8 candidates instead of 15 (shipped) | 95.7% | 91.3% | **96.9%** | **92.1%** |
 
-Reranked passage Precision@1 rose from 74.2% to 78.9%. All configurations were compared on the same questions. Reranker rows come from full reranking runs, and fusion settings (RRF constant, list depth, weights) were swept on first-stage results. The weights were chosen on this same evaluation set, so the shipped 1.5× is a modest setting, not the best one found (2× scored slightly higher).
+Reranked passage Precision@1 rose from 74.2% to 79.5%. All configurations were compared on the same questions. Reranker rows come from full reranking runs, and fusion settings (RRF constant, list depth, weights) were swept on first-stage results. The weights were chosen on this same evaluation set, so the shipped 1.5× is a modest setting, not the best one found (2× scored slightly higher).
 
-What's left: 11 of 322 questions still get the wrong post first. In 4 of them the system returns the incident's own postmortem while the label names a quarterly summary or follow-up post about the same event, so those are arguably correct.
+What's left: 10 of 322 questions still get the wrong post first. In 4 of them the system returns the incident's own postmortem while the label names a quarterly summary or follow-up post about the same event, so those are arguably correct.
 
 Two caveats:
 - Generated questions favor BM25, because the LLM reuses the article's wording. The hand-written subset is the stricter test, and the quality gate checks it separately.
 - BM25 alone still ranks the right post first more often than hybrid retrieval, even on hand-written questions (90.3% vs 85.1%). The reranker closes the gap, but whether vector search earns its cost here is an open question. Reranking BM25-only candidates is the next experiment.
+
+### Reranker latency on CPU
+
+The deployed backend runs on CPU, where the cross-encoder was the slow part of every answer: about 14 seconds per question. Each option below was timed on the same 24 questions (4 CPU threads, mean time to rerank one question's candidates) and scored on all 322:
+
+| Reranker setup | CPU time per question | Document P@1 | Passage P@1 | Passage Hit@3 | Hand-written document P@1 |
+|---|---:|---:|---:|---:|---:|
+| FlagEmbedding `FlagReranker`, 15 candidates (before) | 13.8 s | 96.6% | 78.9% | 91.6% | 91.2% |
+| Direct `transformers` scorer, 15 candidates | 7.0 s | 96.6% | 78.9% | 91.6% | 91.2% |
+| **Direct scorer, 8 candidates (shipped)** | **3.5 s** | **96.9%** | **79.5%** | **91.9%** | **92.1%** |
+| 8 candidates, input cut to 384 tokens | 2.5 s | 96.3% | 76.1% | 90.1% | 91.2% |
+| 8 candidates, input cut to 256 tokens | 1.7 s | 96.0% | 67.7% | 82.6% | 90.4% |
+| 8 candidates, int8 dynamic quantization | 2.2 s | 95.3% | 72.0% | 89.4% | 90.4% |
+| 8 candidates, int8 + 384 tokens | 1.6 s | 95.0% | 68.9% | 88.2% | 91.2% |
+| No reranker (hybrid retrieval only) | 0 s | 91.3% | 65.8% | 83.9% | 85.1% |
+
+- **Same model, half the time.** Scoring the pairs directly with `transformers` gives the same scores as FlagEmbedding's `FlagReranker` (within 2.4e-6 on 4,612 pairs) in half the CPU time. The wrapper's overhead, not the model, was half the cost.
+- **8 candidates are enough.** Reranking hybrid retrieval's top 8 scores as well as reranking its top 15, so the extra 7 doubled the cost for nothing. At 5 candidates, passage Hit@3 starts to drop (88.5%).
+- **Faster options cost accuracy where it matters.** Shorter inputs and int8 keep document accuracy close, but lose 3 to 11 points of passage P@1. That decides which text the LLM reads, so they were not shipped. Passages average 318 tokens with their header, so a 256-token limit cuts off most of them.
+
+End to end, retrieval (hybrid search plus reranking) now takes about 4.3 seconds per question on CPU, down from about 14. Times depend on the machine; the relative costs are what carry over. `RERANK_CANDIDATES`, `RERANK_MAX_LENGTH` and `RERANK_INT8` switch between these setups without code changes.
 
 The full per-method results, including a split by question source, are in `backend/data/eval/retrieval_metrics_summary.json`. The 19-post baseline is in `backend/data/eval/baseline_19_docs/`.
 
