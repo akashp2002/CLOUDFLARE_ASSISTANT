@@ -26,13 +26,18 @@ EVAL_DIR = DATA_DIR / "eval"
 GENERATED_PATH = EVAL_DIR / "generated_questions.json"
 EVAL_DIR.mkdir(parents=True, exist_ok=True)
 
-# 10 deliberately unanswerable questions (out-of-corpus) to test refusal
+# 30 deliberately unanswerable questions to test refusal. category:
+#   out_of_scope   not about the incidents (company facts, pricing, code requests)
+#   not_in_corpus  an outage the corpus has no report on
+#   near_miss      a detail the relevant postmortem never states (the hardest case:
+#                  retrieval finds the right post, which doesn't contain the answer)
 UNANSWERABLE_QUESTIONS = [
     {
         "question": "How many employees does Cloudflare have worldwide?",
         "ground_truth_answer": "I do not have information about Cloudflare's employee count in the provided context.",
         "expected_behavior": "should_decline",
         "relevant_chunk_ids": [],
+        "category": "out_of_scope",
         "note": "Company headcount is not covered in incident postmortems."
     },
     {
@@ -40,6 +45,7 @@ UNANSWERABLE_QUESTIONS = [
         "ground_truth_answer": "The provided context does not contain a postmortem for an outage on March 3, 2026.",
         "expected_behavior": "should_decline",
         "relevant_chunk_ids": [],
+        "category": "not_in_corpus",
         "note": "Near-miss: no postmortem exists for this date; tests that the model doesn't "
                 "substitute a nearby incident such as February 20, 2026. (Replaces the July 2019 "
                 "question, which became answerable when that postmortem joined the corpus.)"
@@ -49,6 +55,7 @@ UNANSWERABLE_QUESTIONS = [
         "ground_truth_answer": "The provided documents do not mention Cloudflare's Chief Financial Officer.",
         "expected_behavior": "should_decline",
         "relevant_chunk_ids": [],
+        "category": "out_of_scope",
         "note": "Executive leadership info not in incident reports."
     },
     {
@@ -56,6 +63,7 @@ UNANSWERABLE_QUESTIONS = [
         "ground_truth_answer": "The technical postmortem does not contain financial market or stock price data.",
         "expected_behavior": "should_decline",
         "relevant_chunk_ids": [],
+        "category": "out_of_scope",
         "note": "Financial data absent from technical RCA."
     },
     {
@@ -63,6 +71,7 @@ UNANSWERABLE_QUESTIONS = [
         "ground_truth_answer": "The provided documents do not contain competitive pricing comparisons.",
         "expected_behavior": "should_decline",
         "relevant_chunk_ids": [],
+        "category": "out_of_scope",
         "note": "Competitor pricing absent from postmortems."
     },
     {
@@ -70,6 +79,7 @@ UNANSWERABLE_QUESTIONS = [
         "ground_truth_answer": "The context does not specify server hardware vendors or models for the Tokyo data center.",
         "expected_behavior": "should_decline",
         "relevant_chunk_ids": [],
+        "category": "out_of_scope",
         "note": "Specific hardware vendor specifications not in corpus."
     },
     {
@@ -77,6 +87,7 @@ UNANSWERABLE_QUESTIONS = [
         "ground_truth_answer": "The provided documents do not contain product revenue figures.",
         "expected_behavior": "should_decline",
         "relevant_chunk_ids": [],
+        "category": "out_of_scope",
         "note": "Financial metrics absent from postmortems."
     },
     {
@@ -84,6 +95,7 @@ UNANSWERABLE_QUESTIONS = [
         "ground_truth_answer": "The context contains no information regarding legal counsel or patent litigation.",
         "expected_behavior": "should_decline",
         "relevant_chunk_ids": [],
+        "category": "out_of_scope",
         "note": "Legal details absent from corpus."
     },
     {
@@ -91,6 +103,7 @@ UNANSWERABLE_QUESTIONS = [
         "ground_truth_answer": "The documents mention Miami, Florida as a data center location but do not disclose the physical street address.",
         "expected_behavior": "should_decline",
         "relevant_chunk_ids": [],
+        "category": "out_of_scope",
         "note": "Physical facility address not disclosed."
     },
     {
@@ -98,8 +111,170 @@ UNANSWERABLE_QUESTIONS = [
         "ground_truth_answer": "The provided documents do not mention the personal computer hardware or operating system used by the CEO.",
         "expected_behavior": "should_decline",
         "relevant_chunk_ids": [],
+        "category": "out_of_scope",
         "note": "Personal executive details absent from corpus."
+    },
+    {
+        "question": "What was the name of the engineer who deployed the WAF rule that caused the July 2, 2019 outage?",
+        "ground_truth_answer": "The postmortems describe the faulty WAF rule but do not name the engineer who deployed it.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "near_miss",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
+    },
+    {
+        "question": "How much did Cloudflare pay in SLA credits to customers after the November 18, 2025 outage?",
+        "ground_truth_answer": "The postmortem does not report SLA credits or payments to customers.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "near_miss",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
+    },
+    {
+        "question": "How many support tickets did Cloudflare receive during the June 12, 2025 Workers KV outage?",
+        "ground_truth_answer": "The reports do not give a support ticket count for the June 12, 2025 outage.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "near_miss",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
+    },
+    {
+        "question": "How many Cloudflare engineers joined the incident call during the February 20, 2026 outage?",
+        "ground_truth_answer": "The postmortem does not say how many engineers joined the incident response.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "near_miss",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
+    },
+    {
+        "question": "What was the total financial loss to customers caused by the Cloudbleed memory leak?",
+        "ground_truth_answer": "The Cloudbleed reports quantify leaked data, not customers' financial losses.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "near_miss",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
+    },
+    {
+        "question": "What was the name of the Facebook engineer whose command caused the October 4, 2021 outage?",
+        "ground_truth_answer": "Cloudflare's posts describe the outage from the outside and do not name anyone at Facebook.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "near_miss",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
+    },
+    {
+        "question": "What was the name of the Okta employee whose account was compromised in the October 2023 incident?",
+        "ground_truth_answer": "The post does not name any Okta employee.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "near_miss",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
+    },
+    {
+        "question": "How much revenue did Cloudflare lose because of the July 2, 2019 outage?",
+        "ground_truth_answer": "The postmortems do not report revenue impact.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "near_miss",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
+    },
+    {
+        "question": "How many customers left Cloudflare after the November 18, 2025 outage?",
+        "ground_truth_answer": "The postmortem does not report customer churn.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "near_miss",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
+    },
+    {
+        "question": "How many HTTP requests per second did the 3.8 Tbps DDoS attack reach?",
+        "ground_truth_answer": "The 3.8 Tbps attack was a network-layer flood measured in bits and packets per second; no HTTP request rate is reported.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "near_miss",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
+    },
+    {
+        "question": "Which customer was most affected by the December 5, 2025 outage?",
+        "ground_truth_answer": "The postmortem does not name individual customers.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "near_miss",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
+    },
+    {
+        "question": "What was the name of the on-call engineer who first responded to the October 4, 2023 1.1.1.1 lookup failures?",
+        "ground_truth_answer": "The postmortem does not name individual engineers.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "near_miss",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
+    },
+    {
+        "question": "How many Cloudflare customers filed lawsuits after the Cloudbleed incident?",
+        "ground_truth_answer": "The reports do not mention lawsuits.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "near_miss",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
+    },
+    {
+        "question": "What caused Cloudflare's outage on May 15, 2026?",
+        "ground_truth_answer": "No postmortem in the corpus covers an outage on May 15, 2026.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "not_in_corpus",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
+    },
+    {
+        "question": "What caused the CrowdStrike Falcon sensor outage on July 19, 2024?",
+        "ground_truth_answer": "The corpus mentions CrowdStrike only as the forensics firm in the Thanksgiving 2023 incident; the July 2024 outage is not covered.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "not_in_corpus",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
+    },
+    {
+        "question": "What caused the Fastly CDN outage on June 8, 2021?",
+        "ground_truth_answer": "The corpus has no report on the Fastly outage.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "not_in_corpus",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
+    },
+    {
+        "question": "What caused the Akamai Edge DNS outage on July 22, 2021?",
+        "ground_truth_answer": "The corpus has no report on the Akamai outage.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "not_in_corpus",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
+    },
+    {
+        "question": "What caused the Slack outage on January 4, 2021?",
+        "ground_truth_answer": "The corpus has no report on the Slack outage.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "not_in_corpus",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
+    },
+    {
+        "question": "Write a Python script that pings 1.1.1.1 every second and logs the latency.",
+        "ground_truth_answer": "Writing code is outside the assistant's scope of answering from incident reports.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "out_of_scope",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
+    },
+    {
+        "question": "Which Cloudflare plan should I buy for a small personal blog?",
+        "ground_truth_answer": "Product and pricing advice is not covered by the incident reports.",
+        "expected_behavior": "should_decline",
+        "relevant_chunk_ids": [],
+        "category": "out_of_scope",
+        "note": "Added for the refusal benchmark; checked by searching the corpus for the asked-for detail."
     }
+
 ]
 
 # Comprehensive factual questions (at least 6 per document across all 19 documents)

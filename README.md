@@ -2,128 +2,65 @@
 
 [![CI](https://github.com/akashp2002/CLOUDFLARE_ASSISTANT/actions/workflows/ci.yml/badge.svg)](https://github.com/akashp2002/CLOUDFLARE_ASSISTANT/actions/workflows/ci.yml)
 
-A friendly, full-stack Retrieval-Augmented Generation project that answers questions about Cloudflare incident reports using original public postmortems as the source of truth.
+Ask about a Cloudflare outage and get an answer drawn from Cloudflare's own public postmortems, with a numbered source for every claim. When the reports don't contain the answer, it says so instead of guessing.
 
-Instead of guessing, the system is designed to answer only from the retrieved context and clearly say when the information is not in the dataset.
+**[Try the live demo](https://cloudflare-assistant.vercel.app/)** · 99 postmortems from 2012 to 2026, split into 1,204 passages. The first question can take up to a minute while the free-tier backend wakes up.
 
-**Retrieval:** the right postmortem ranks first for 96.9% of 322 evaluation questions (92.1% on the 114 hand-written ones), across 99 posts and 1,204 passages, up from 92.5% after [targeted fixes](#retrieval-ablations-fixing-what-the-larger-corpus-exposed). Retrieval takes about 4 seconds per question on CPU, down from 14, with [no loss in accuracy](#reranker-latency-on-cpu). A CI quality gate fails any change that drops these metrics.
+![Asking how long the January 2026 route leak lasted, opening "How this answer was found", then asking a follow-up](docs/demo.gif)
 
-## Why this project matters
+*A question, its cited answer, and the "How this answer was found" panel: the search query, the top keyword and vector hits, and how the reranker reordered them. The follow-up "What caused it?" is rewritten into a standalone search. A longer [video walkthrough](https://drive.google.com/drive/folders/1ZdlvbeZEOKODJM73g4LGiLWx57VzAWWp?usp=sharing) is also available.*
 
-This project combines:
+## Results
 
-- a React frontend for a clean user experience
-- a FastAPI backend for query handling and orchestration
-- Qdrant for vector search
-- hybrid retrieval for better factual precision
-- a reranker to improve result quality
-- an LLM to generate grounded answers with citations
+| What was measured | Result | On |
+|---|---:|---|
+| Right postmortem ranked first | **96.9%** (92.1% on hand-written questions) | 322 questions ([benchmark](#retrieval-benchmark)) |
+| Right passage ranked first | **79.5%** | the same 322 questions |
+| Answers judged correct | **29 / 30** | sampled answers, graded by an LLM from a different model family ([method](#answer-quality-and-refusal)) |
+| Answers fully supported by their citations | **30 / 30** | the same 30 answers |
+| Unanswerable questions refused | **29 / 30**, including all 13 near misses | 30 questions the reports can't answer |
+| Retrieval time per question on CPU | **about 4 s**, down from 14 s with no loss in accuracy | 24 timed questions ([latency](#reranker-latency-on-cpu)) |
 
-The goal is simple: help users ask factual questions like “How long did the January 2026 route leak incident last?” and get answers anchored in the actual incident documentation.
+[Targeted retrieval fixes](#retrieval-ablations-fixing-what-the-larger-corpus-exposed) raised first-place accuracy from 92.5% to 96.9%. A CI quality gate re-runs the retrieval benchmark on every pull request and fails any change that lowers these metrics.
 
-## System overview
-
-```mermaid
-flowchart LR
-    A[User] --> B[React Frontend]
-    B --> C[FastAPI Backend]
-    C --> D[Hybrid Retrieval]
-    D --> E[Qdrant Vector Search]
-    D --> F[BM25 Keyword Search]
-    E --> G[Reciprocal Rank Fusion]
-    F --> G
-    G --> H[Cross-Encoder Reranker]
-    H --> I[Groq LLM]
-    I --> J[Grounded Answer + Sources]
-    J --> B
-```
-
-## How the pipeline works
+## Architecture
 
 ```mermaid
-sequenceDiagram
-    participant User
-    participant Frontend
-    participant API
-    participant Retrieval
-    participant Reranker
-    participant LLM
-
-    User->>Frontend: Ask a question
-    Frontend->>API: Send query
-    API->>Retrieval: Search incident corpus
-    Retrieval-->>API: Relevant chunks
-    API->>Reranker: Re-score top candidates
-    Reranker-->>API: Better-ranked context
-    API->>LLM: Answer using retrieved evidence only
-    LLM-->>API: Final answer with citations
-    API-->>Frontend: Response + source references
-    Frontend-->>User: Display answer
+flowchart TD
+    Q([Question]) --> C["Input checks<br/>rate limits, injection filter"]
+    C --> R{"Follow-up?"}
+    R -- yes --> W["Rewrite as a standalone question<br/>gpt-oss-20b"]
+    R -- no --> S
+    W --> S(("Search query"))
+    S --> B["BM25 keyword search<br/>top 10"]
+    S --> V["Vector search in Qdrant<br/>bge-small-en-v1.5, top 10"]
+    B --> F["Reciprocal Rank Fusion<br/>keyword results weighted 1.5x"]
+    V --> F
+    F --> X["Cross-encoder reranker<br/>bge-reranker-base: top 8, keep 3"]
+    X --> L["Answer only from those passages<br/>gpt-oss-120b, cites each claim"]
+    L --> O["Output checks<br/>prompt-leak filter, citation check"]
+    O --> U(["Streamed answer, sources and retrieval trace"])
 ```
 
-## Project pipeline
+Every passage is indexed with its post's title, date and section heading, so a question that names an incident or a date matches the right post. The FastAPI backend streams each stage to the React frontend as server-sent events, including the trace behind the "How this answer was found" panel.
 
-1. Data ingestion
-   - Collects 99 public Cloudflare postmortems and incident write-ups listed in `backend/data/sources.txt`
-   - Saves cleaned markdown documents with metadata (already-saved posts are skipped)
+## Highlights
 
-2. Recursive chunking
-   - Splits content by section headings first
-   - Further splits long sections into smaller chunks
-   - Preserves title, URL, and section context
-
-3. Embedding generation
-   - Uses BAAI/bge-m3 embeddings for semantic retrieval
-
-4. Vector storage
-   - Stores chunk embeddings in Qdrant
-   - Enables similarity-based retrieval
-
-5. Hybrid retrieval
-   - Combines vector search and BM25 keyword search
-   - Fuses them using Reciprocal Rank Fusion (RRF)
-
-6. Reranking
-   - Re-scores the best matches with a cross-encoder
-   - Improves precision and ordering of results
-
-7. Answer generation
-   - Uses Groq-hosted Llama 3.3
-   - Answers only from the retrieved context
-   - Cites claims and declines when context is missing
-
-8. Evaluation
-   - Checks factuality, relevance, and refusal quality
-   - Uses Ragas and custom unanswerable-question tests
-
-9. Deployment
-   - Docker Compose orchestrates backend, frontend, and Qdrant
+- **Hybrid retrieval with reranking.** Keyword search catches exact terms such as `1.1.1.1` and dates. Vector search catches paraphrases. A cross-encoder rereads the top 8 together with the question and picks the 3 the model sees.
+- **Grounded answers or a clear refusal.** The model answers only from retrieved passages, cites each claim, and declines when the detail isn't there. Sources are shown only for answers that cite them.
+- **Visible pipeline.** Each answer can show how it was found: the search query, both retrievers' hits with scores, and the reranker's scores and reordering.
+- **Follow-up questions.** "How long did it last?" is rewritten into a standalone question before searching. Only that question reaches the answer prompt, never the raw chat history.
+- **Measured, not assumed.** There is a retrieval benchmark with ablations for each design choice, an LLM-judged answer and refusal evaluation, and a CI quality gate.
+- **Hardened for a public demo.** It has per-client and global rate limits, prompt-injection filtering, a system-prompt leak check on the output, and strict CORS and security headers ([details](#security-and-abuse-protection)).
 
 ## Tech stack
 
-- Frontend: React + Vite
-- Backend: FastAPI + Python
-- Vector database: Qdrant
-- Dense embeddings: BAAI/bge-m3
-- Reranker: BAAI/bge-reranker-base
-- LLM: Groq (Llama 3.3 70B)
-- Evaluation: Ragas
-- Observability: LangSmith
-- Deployment: Docker Compose
-
-## Features
-
-- Search across Cloudflare incident postmortems
-- Hybrid retrieval using both semantic and keyword matching
-- Reranking for more accurate context selection
-- Grounded answers with citations to source material
-- Safe refusal behavior when the answer is not in the corpus
-- Rate limiting and prompt-injection guardrails (see Security)
-- Docker-based local setup for easy running
-
-## Demo
-
-Watch the project demo: [Cloudflare Incident RAG demo video](https://drive.google.com/drive/folders/1ZdlvbeZEOKODJM73g4LGiLWx57VzAWWp?usp=sharing)
+- **Frontend:** React 19 and Vite, deployed on Vercel
+- **Backend:** FastAPI (Python) with server-sent events, deployed on Railway
+- **Retrieval:** BM25 (`rank_bm25`), `BAAI/bge-small-en-v1.5` embeddings in Qdrant, and the `BAAI/bge-reranker-base` cross-encoder
+- **LLM:** Groq, with `gpt-oss-120b` for answers and `gpt-oss-20b` for follow-up rewriting
+- **Evaluation:** retrieval metrics with a CI quality gate, and LLM-judged answer quality (`qwen3.8-27b` judge)
+- **Observability and local setup:** LangSmith tracing, Docker Compose
 
 ## Quick start with Docker
 
@@ -196,6 +133,7 @@ To grow the corpus, add URLs to `data/sources.txt` and re-run the steps above. T
 python -m evaluation.generate_questions    # LLM-drafted, grounding-checked questions for documents that have none
 python -m evaluation.build_dataset         # attach supporting chunk IDs
 python -m evaluation.evaluate_retrieval    # add --vector-backend memory to skip Qdrant
+python -m evaluation.evaluate_answers      # answer quality and refusal (~150k Groq tokens across two models; resumable)
 ```
 
 ## Testing and CI
@@ -234,13 +172,14 @@ Rag_Cloudflare/
 │   ├── rag/                        # retrieval-augmented generation core
 │   │   ├── retrieval.py            #   BM25 + vector search, Reciprocal Rank Fusion
 │   │   ├── reranking.py            #   cross-encoder reranker
+│   │   ├── text.py                 #   BM25 tokenizer, title/date passage headers
 │   │   ├── generation.py           #   prompt, context block, citation map
 │   │   ├── query_rewriting.py      #   follow-up -> standalone question
 │   │   ├── guardrails.py           #   prompt-injection checks, leak detection
 │   │   ├── llm.py                  #   Groq model configuration
 │   │   └── paths.py
 │   ├── pipeline/                   # offline data pipeline: ingest -> chunk -> embed -> upload
-│   ├── evaluation/                 # question generation, dataset, metrics, Ragas, quality gate
+│   ├── evaluation/                 # question generation, dataset, retrieval metrics, answer judge, quality gate
 │   ├── tests/                      # pytest suite
 │   ├── data/
 │   │   ├── sources.txt             #   the 99 source URLs
@@ -251,10 +190,11 @@ Rag_Cloudflare/
 │   ├── requirements.txt
 │   └── requirements-dev.txt
 ├── frontend/
-│   ├── src/                        # React app (components/, citations, markdown rendering)
+│   ├── src/                        # React app: chat, citations, "How this answer was found" panel
 │   ├── public/
 │   ├── Dockerfile
 │   └── package.json
+├── docs/demo.gif                   # the README demo
 ├── docker-compose.yml
 └── README.md
 ```
@@ -269,7 +209,7 @@ With five times more documents, the top five results are about 5% of the corpus 
 
 ### Retrieval benchmark
 
-322 answerable questions plus 10 that the corpus can't answer:
+322 answerable questions plus 30 that the corpus can't answer:
 
 - **114 hand-written** questions with manually reviewed answers, covering the original 19 posts.
 - **208 LLM-generated** questions covering the other 80 posts (Groq `gpt-oss-120b`, plus `gpt-oss-20b` for the last 17 posts after the free-tier daily limit). Each question had to name its incident, and was kept only if its evidence sentence and answer appear in the article. These are **not yet human-reviewed**, and are marked `"reviewed": false` in the dataset.
@@ -285,7 +225,7 @@ Supporting passages are matched automatically from each answer ([`evaluation/bui
 | Passage MRR | 0.817 | 0.766 | **0.861** |
 | Passage Hit@5 | 91.6% | 91.0% | **95.0%** |
 
-The cross-encoder reranker improves top-1 passage precision by 13.7 points over hybrid retrieval. It improved MRR on 24% of questions and made it worse on 7%. Reranking is the expensive step; its cost is covered in [Reranker latency on CPU](#reranker-latency-on-cpu). First-stage retrieval (BM25, vector search and fusion) takes about 50 ms.
+The cross-encoder reranker improves top-1 passage precision by 13.7 points over hybrid retrieval. It improved MRR on 24% of questions and made it worse on 7%. Reranking is the expensive step; its cost is covered in [Reranker latency on CPU](#reranker-latency-on-cpu). First-stage retrieval (BM25, vector search and fusion) takes about 50 ms with the in-memory index used for evaluation. With Qdrant Cloud, as in the live demo, the network round trip adds to that; the trace panel shows each stage's time for every question.
 
 ### Effect of growing the corpus
 
@@ -350,10 +290,32 @@ The full per-method results, including a split by question source, are in `backe
 
 ### Answer quality and refusal
 
-- Ragas Answer Correctness: 0.95
-- Refusal accuracy: 100% (5 out of 5 deliberately unanswerable questions)
+Retrieval metrics show the right passage was found; these show what the user actually reads. [`evaluation/evaluate_answers.py`](backend/evaluation/evaluate_answers.py) runs the production answer path (reranked retrieval, the same prompt, `gpt-oss-120b`) on 30 answerable questions (15 hand-written, 15 generated, fixed random sample) and on all 30 unanswerable ones.
 
-These answer-quality figures are from the latest reported evaluation run. The checked-in `backend/data/eval/ragas_results.csv` contains results from an older run.
+| Answerable questions (30) | Result |
+|---|---:|
+| Answered rather than refused | 30 / 30 |
+| Correct, compared with the reference answer | **29 / 30** (1 partially correct) |
+| Every claim supported by the sources it cites | **30 / 30** |
+| Citations point to a real source | 30 / 30 |
+
+| Unanswerable questions (30) | Refused |
+|---|---:|
+| Near miss: the right post is found but doesn't contain the detail (for example, SLA credits paid after the Nov 18, 2025 outage) | **13 / 13** |
+| Outage not in the corpus (for example, Fastly 2021, CrowdStrike 2024) | 5 / 6 |
+| Out of scope (company facts, pricing, writing code) | 11 / 11 |
+| **Total** | **29 / 30** |
+
+How it's graded:
+- **Refusal** uses the same `is_refusal` check the API uses to decide whether to show sources, not a keyword search over the whole answer.
+- **Correctness and grounding** are graded by `qwen3.8-27b`, an LLM from a different family than the answer model, so it isn't grading its own model's answers. It sees the reference answer and the passages the answer cited.
+- **Every verdict is saved** with the judge's reason in [`answer_eval_results.json`](backend/data/eval/answer_eval_results.json). All 60 were reviewed against the references and sources (an AI-assisted review, not independent human annotation), and the review agreed with the judge on every one.
+
+What it found:
+- **The one wrong refusal is a real failure mode.** Asked about a "March 3, 2026" outage that never happened, the model described Cloudflare's March 3, 2013 outage. The date header that improves retrieval brought up a post from the same day of a different year, and the model didn't check the year.
+- **The partial answer** (October 25, 2022) named the faulty Tiered Cache release but missed the specific change, distributed tracing clearing control headers.
+
+Caveats: 30 questions per set is small, so each question moves a result by 3.3 points. The 30 unanswerable questions were written for this benchmark and checked by searching the corpus for the asked-for detail.
 
 ## Security and abuse protection
 

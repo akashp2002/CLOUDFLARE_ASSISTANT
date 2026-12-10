@@ -1,0 +1,60 @@
+{
+  "run": {
+    "answer_model": "openai/gpt-oss-120b",
+    "judge_model": "qwen/qwen3.8-27b",
+    "answerable_sample": 30,
+    "seed": 42,
+    "unanswerable": 30,
+    "finished_at": "2026-12-10T12:18:46+00:00"
+  },
+  "answerable": {
+    "n": 30,
+    "answered": 1.0,
+    "correct": 0.9667,
+    "partially_correct": 0.0333,
+    "incorrect": 0.0,
+    "fully_grounded_of_answered": 1.0,
+    "partially_grounded_of_answered": 0.0,
+    "citations_valid_of_answered": 1.0,
+    "mean_answer_seconds": 7.44,
+    "by_origin": {
+      "generated:openai/gpt-oss-120b": {
+        "n": 12,
+        "correct": 0.9167,
+        "correct_or_partial": 1.0
+      },
+      "generated:openai/gpt-oss-20b": {
+        "n": 3,
+        "correct": 1.0,
+        "correct_or_partial": 1.0
+      },
+      "hand_written": {
+        "n": 15,
+        "correct": 1.0,
+        "correct_or_partial": 1.0
+      }
+    }
+  },
+  "unanswerable": {
+    "n": 30,
+    "refused": 0.9667,
+    "declined_in_substance": 0.9667,
+    "by_category": {
+      "near_miss": {
+        "n": 13,
+        "refused": 13,
+        "declined_in_substance": 13
+      },
+      "not_in_corpus": {
+        "n": 6,
+        "refused": 5,
+        "declined_in_substance": 5
+      },
+      "out_of_scope": {
+        "n": 11,
+        "refused": 11,
+        "declined_in_substance": 11
+      }
+    }
+  }
+}
