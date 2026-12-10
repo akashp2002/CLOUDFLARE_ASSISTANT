@@ -75,3 +75,26 @@ def test_cache_is_ignored_when_the_model_or_settings_change(tmp_path):
 def test_cache_keys_distinguish_query_and_passage(tmp_path):
     cache = RerankScoreCache(tmp_path / "s.json", "ns")
     assert cache.key("ab", "c") != cache.key("a", "bc")
+
+
+def test_cross_encoder_sees_the_title_and_date_header():
+    retriever = make_retriever([])
+    retriever.hybrid_retriever.hybrid_search = lambda query, top_k: [{
+        "chunk_id": "c0", "rrf_score": 0.1,
+        "payload": {"text": "Body.", "title": "Cloudflare outage", "date": "2019-07-02", "section_heading": "Timeline"},
+    }]
+    results = retriever.retrieve_and_rerank("q", top_n=1)
+    assert retriever.reranker.scored_pairs == [["q", "Cloudflare outage. Published July 2, 2019. Section: Timeline\n\nBody."]]
+    assert results[0]["payload"]["text"] == "Body."  # the LLM still gets the bare passage
+
+
+def test_saved_cache_keeps_only_scores_used_in_the_run(tmp_path):
+    path = tmp_path / "scores.json"
+    stale = RerankScoreCache(path, "fake|max_length=512|normalize")
+    stale.scores[stale.key("old question", "old passage")] = 0.9
+    stale.save()
+
+    retriever = make_retriever(TEXTS, path)
+    retriever.retrieve_and_rerank("route leak", top_n=3)
+    retriever.score_cache.save()
+    assert len(RerankScoreCache(path, "fake|max_length=512|normalize").scores) == 3
