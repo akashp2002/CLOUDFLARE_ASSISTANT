@@ -195,7 +195,7 @@ def two_document_chunks():
 
 
 def test_only_cited_documents_are_returned_as_sources(client, fake_llm, fake_retriever, monkeypatch):
-    monkeypatch.setattr(fake_retriever, "retrieve_and_rerank", lambda q: two_document_chunks())
+    monkeypatch.setattr(fake_retriever, "retrieve_and_rerank", lambda q, **kwargs: two_document_chunks())
     fake_llm.answer = "The leak lasted 25 minutes [2]."
     citations = events(ask(client))[-1]
     assert citations["grounded"] is True
@@ -204,7 +204,7 @@ def test_only_cited_documents_are_returned_as_sources(client, fake_llm, fake_ret
 
 
 def test_chunks_of_one_document_share_a_citation_number(client, fake_llm, fake_retriever, monkeypatch):
-    monkeypatch.setattr(fake_retriever, "retrieve_and_rerank", lambda q: two_document_chunks())
+    monkeypatch.setattr(fake_retriever, "retrieve_and_rerank", lambda q, **kwargs: two_document_chunks())
     fake_llm.answer = "A WAF rule exhausted CPU and traffic dropped 82% [1]."
     source = events(ask(client))[-1]["citations"][0]
     assert source["number"] == 1
@@ -223,7 +223,7 @@ def test_answer_citing_a_missing_source_is_not_grounded(client, fake_llm):
 
 
 def test_no_retrieval_results(client, fake_llm, fake_retriever, monkeypatch):
-    monkeypatch.setattr(fake_retriever, "retrieve_and_rerank", lambda q: [])
+    monkeypatch.setattr(fake_retriever, "retrieve_and_rerank", lambda q, **kwargs: [])
     stream = events(ask(client))
     assert stream[-1]["grounded"] is False
     assert fake_llm.calls == 0
@@ -249,3 +249,29 @@ def test_health(client):
     response = client.get("/health")
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
+
+
+def test_retrieval_trace_is_sent_before_the_answer(client, fake_llm):
+    stream = events(ask(client))
+    types = [e["type"] for e in stream]
+    assert types.index("trace") < types.index("content")
+    trace = next(e for e in stream if e["type"] == "trace")
+    assert trace["search_query"] == QUESTION and trace["rewritten"] is False
+    assert trace["vector"][0]["score"] == 0.81 and trace["bm25"][0]["score"] == 21.5
+    # The passage given to the LLM is tagged with the source number the answer cites.
+    assert trace["reranked"][0]["selected"] and trace["reranked"][0]["source_number"] == 1
+    assert set(trace["timings_ms"]) == {"vector", "bm25", "rerank"}
+    assert "text" not in trace["reranked"][0]  # titles and scores only, no passage text
+
+
+def test_trace_shows_the_rewritten_follow_up(client, fake_llm, monkeypatch):
+    async def rewrite(question, history):
+        return "How long did the July 2, 2019 Cloudflare outage last?"
+
+    monkeypatch.setattr(app_module, "rewrite_query", rewrite)
+    history = [{"role": "user", "content": "What caused the July 2, 2019 outage?"},
+               {"role": "assistant", "content": "A WAF rule [1]."}]
+    trace = next(e for e in events(ask(client, "How long did it last?", history)) if e["type"] == "trace")
+    assert trace["rewritten"] is True
+    assert trace["search_query"] == "How long did the July 2, 2019 Cloudflare outage last?"
+    assert "rewrite" in trace["timings_ms"]

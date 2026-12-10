@@ -182,3 +182,15 @@ def test_hybrid_search_is_rrf_of_vector_and_bm25(retriever):
 def test_unknown_vector_backend_is_rejected():
     with pytest.raises(ValueError):
         HybridRetriever(vector_backend="pinecone", embed_model=KeywordEmbedder(), chunks=CHUNKS)
+
+
+def test_hybrid_search_trace_records_each_retriever_with_scores(retriever):
+    trace = {}
+    fused = retriever.hybrid_search("electricity failure: data center lost power", top_k=3, trace=trace)
+    assert trace["vector"][0]["chunk_id"] == "power-000" and trace["vector"][0]["score"] > 0.9
+    assert trace["bm25"][0]["chunk_id"] == "power-000" and trace["bm25"][0]["score"] > 0
+    assert trace["bm25"][0]["title"] == "Power incident" and "text" not in trace["bm25"][0]
+    assert trace["fusion"]["weights"] == {"vector": FUSION_WEIGHTS[0], "bm25": FUSION_WEIGHTS[1]}
+    assert set(trace["timings_ms"]) == {"vector", "bm25"}
+    assert trace["passages"] == len(retriever.chunks)
+    assert fused == retriever.hybrid_search("electricity failure: data center lost power", top_k=3)

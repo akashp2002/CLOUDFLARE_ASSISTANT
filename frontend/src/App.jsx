@@ -117,6 +117,7 @@ function App() {
         answer: '',
         citations: null,
         grounded: null,
+        trace: null,
         error: '',
         slow: false,
       },
@@ -146,6 +147,8 @@ function App() {
           updateTurn(id, { stage: event.stage || 'search' })
         } else if (event.type === 'query') {
           updateTurn(id, { searchQuery: event.text })
+        } else if (event.type === 'trace') {
+          updateTurn(id, { trace: event })
         } else if (event.type === 'content') {
           answer += event.text
           updateTurn(id, { answer, stage: 'generate', slow: false })
