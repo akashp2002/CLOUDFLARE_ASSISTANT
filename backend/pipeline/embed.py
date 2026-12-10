@@ -14,13 +14,14 @@ Install first:
 """
 
 import json
-from pathlib import Path
+import os
 
 # from FlagEmbedding import BGEM3FlagModel
 from FlagEmbedding import FlagModel
+from rag.paths import DATA_DIR
 
-CHUNKS_DIR = Path("data/chunks")
-EMBEDDINGS_DIR = Path("data/embeddings")
+CHUNKS_DIR = DATA_DIR / "chunks"
+EMBEDDINGS_DIR = DATA_DIR / "embeddings"
 EMBEDDINGS_DIR.mkdir(parents=True, exist_ok=True)
 
 BATCH_SIZE = 12  # how many chunks to embed at once -- tune down if you hit GPU memory errors
@@ -45,9 +46,12 @@ def main():
     # print("Model loaded.")
     print("Loading BGE-small model...")
 
+    # CPU by default: the API embeds queries on CPU in production, and this
+    # machine's GPU raised CUDA kernel errors. Set EMBED_DEVICE=cuda to use a GPU.
     model = FlagModel(
-    "BAAI/bge-small-en-v1.5",
-    use_fp16=False
+        "BAAI/bge-small-en-v1.5",
+        use_fp16=False,
+        devices=os.environ.get("EMBED_DEVICE", "cpu"),
     )
 
     texts = [chunk["text"] for chunk in chunks]
@@ -74,7 +78,7 @@ def main():
                 batch
             )
             dense_vectors.extend(embeddings)
-        except Exception as e:
+        except Exception:
             print(f"\nError in batch starting at index {i}")
             for j, text in enumerate(batch):
                 print(f"Chunk {i+j}: length={len(text)}")

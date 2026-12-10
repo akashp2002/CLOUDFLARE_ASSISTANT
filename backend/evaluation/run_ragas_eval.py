@@ -16,7 +16,6 @@ Install first:
 
 import json
 import time
-from pathlib import Path
 
 from datasets import Dataset
 from ragas import evaluate
@@ -33,15 +32,16 @@ from ragas.embeddings import LangchainEmbeddingsWrapper
 from langchain_groq import ChatGroq
 from langchain_huggingface import HuggingFaceEmbeddings
 
-from reranking import RerankingRetriever
+from rag.reranking import RerankingRetriever
 # DECLINE_INDICATORS: phrases that indicate the model appropriately declined to
 # answer -- used only for the "should_decline" questions, to check the refusal
 # actually happened.
-from generate_answer import build_context_block, SYSTEM_PROMPT, DECLINE_INDICATORS
-from llm_config import llm as project_llm, GROQ_API_KEY
+from rag.generation import build_context_block, SYSTEM_PROMPT, DECLINE_INDICATORS
+from rag.llm import llm as project_llm, GROQ_API_KEY
+from rag.paths import DATA_DIR
 
-EVAL_DATASET_PATH = Path("data/eval/eval_dataset.json")
-RESULTS_DIR = Path("data/eval")
+EVAL_DATASET_PATH = DATA_DIR / "eval/eval_dataset.json"
+RESULTS_DIR = DATA_DIR / "eval"
 
 # Groq tracks token-per-day limits SEPARATELY per model. Using a different,
 # smaller model for the Ragas judge than your main pipeline (llama-3.3-70b)
@@ -167,7 +167,7 @@ def evaluate_decline_questions(rows: list[dict]) -> None:
         print("No unanswerable (should_decline) questions to evaluate.")
         return
 
-    print(f"\n=== Refusal check (should_decline questions) ===")
+    print("\n=== Refusal check (should_decline questions) ===")
     correct_refusals = 0
 
     for r in rows:

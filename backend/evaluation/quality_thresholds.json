@@ -1,0 +1,12 @@
+{
+  "description": "Minimum retrieval metrics on data/eval/eval_dataset.json (322 answerable questions, 99 documents). Baselines are from the run that set these thresholds; minimums sit about 2 points below to absorb CPU numeric noise while still catching real regressions. Raise them when retrieval improves.",
+  "min_queries": 300,
+  "checks": [
+    {"name": "Reranked passage MRR", "path": ["chunk_level", "Reranked", "MRR"], "min": 0.80, "baseline": 0.8195},
+    {"name": "Reranked document MRR", "path": ["doc_level", "Reranked", "MRR"], "min": 0.94, "baseline": 0.9579},
+    {"name": "Reranked passage Hit@5", "path": ["chunk_level", "Reranked", "Hit@5"], "min": 0.89, "baseline": 0.9161},
+    {"name": "Hybrid passage MRR", "path": ["chunk_level", "Hybrid", "MRR"], "min": 0.65, "baseline": 0.668},
+    {"name": "Hybrid document MRR", "path": ["doc_level", "Hybrid", "MRR"], "min": 0.88, "baseline": 0.8967},
+    {"name": "BM25 passage MRR", "path": ["chunk_level", "BM25", "MRR"], "min": 0.69, "baseline": 0.7121}
+  ]
+}

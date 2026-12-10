@@ -39,11 +39,12 @@ from pathlib import Path
 os.environ["LANGCHAIN_TRACING_V2"] = "false"
 os.environ["LANGSMITH_TRACING"] = "false"
 
-from hybrid_retrieval import HybridRetriever
-from reranking import RerankingRetriever
+from rag.retrieval import HybridRetriever
+from rag.reranking import RerankingRetriever
+from rag.paths import DATA_DIR
 
-EVAL_DATASET_PATH = Path("data/eval/eval_dataset.json")
-RESULTS_DIR = Path("data/eval")
+EVAL_DATASET_PATH = DATA_DIR / "eval/eval_dataset.json"
+RESULTS_DIR = DATA_DIR / "eval"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 DEFAULT_K_VALUES = [1, 3, 5, 10]
@@ -409,7 +410,18 @@ def main():
     parser.add_argument("--sample", type=int, default=None, help="Sample size of queries to evaluate (default: all).")
     parser.add_argument("--k", type=str, default="1,3,5,10", help="Comma-separated K cutoffs (e.g. 1,3,5,10).")
     parser.add_argument("--dataset", type=str, default=str(EVAL_DATASET_PATH), help="Path to evaluation dataset JSON.")
+    parser.add_argument(
+        "--output-dir", type=str, default=str(RESULTS_DIR),
+        help="Where to write the metrics summary and per-query diagnostics.",
+    )
+    parser.add_argument(
+        "--vector-backend", choices=["qdrant", "memory"], default=None,
+        help="Vector search backend (default: VECTOR_BACKEND env, else qdrant). "
+             "'memory' searches the embeddings file directly -- no Qdrant needed.",
+    )
     args = parser.parse_args()
+    results_dir = Path(args.output_dir)
+    results_dir.mkdir(parents=True, exist_ok=True)
 
     k_values = [int(k.strip()) for k in args.k.split(",") if k.strip().isdigit()]
     max_k = max(k_values) if k_values else 10
@@ -436,8 +448,10 @@ def main():
 
     print("Initializing HybridRetriever and RerankingRetriever...")
     t0 = time.time()
-    hybrid_retriever = HybridRetriever()
-    reranker = RerankingRetriever()
+    hybrid_retriever = (
+        HybridRetriever(vector_backend=args.vector_backend) if args.vector_backend else HybridRetriever()
+    )
+    reranker = RerankingRetriever(hybrid_retriever=hybrid_retriever)
     print(f"Retriever initialized in {time.time() - t0:.2f}s.\n")
 
     print(f"Evaluating {len(eval_queries)} queries across BM25, Vector, Hybrid, and Pipeline at K={k_values}...")
@@ -445,8 +459,6 @@ def main():
     start_eval = time.time()
 
     for idx, item in enumerate(eval_queries, start=1):
-        q_text = item["question"]
-        doc_id = item["source_doc_id"]
         res = evaluate_query(item, hybrid_retriever, reranker, k_values=k_values, max_k=max_k)
         query_eval_results.append(res)
 
@@ -457,6 +469,31 @@ def main():
 
     # Aggregate metrics
     summary = aggregate_metrics(query_eval_results, k_values)
+
+    # Corpus size and per-origin breakdown (hand-written vs generated questions),
+    # so results on the original question set stay comparable across corpus sizes.
+    summary["corpus"] = {
+        "documents": len({c["metadata"].get("doc_id") for c in hybrid_retriever.chunks}),
+        "chunks": len(hybrid_retriever.chunks),
+    }
+    origins = sorted({item.get("origin", "hand_written") for item in eval_queries})
+    if len(origins) > 1:
+        summary["by_origin"] = {}
+        for origin in origins:
+            subset = [
+                result for result, item in zip(query_eval_results, eval_queries)
+                if item.get("origin", "hand_written") == origin
+            ]
+            origin_summary = aggregate_metrics(subset, k_values)
+            summary["by_origin"][origin] = origin_summary
+            print(format_table(
+                f"DOCUMENT-LEVEL METRICS — {origin} ({len(subset)} queries)",
+                origin_summary["doc_level"], k_values,
+            ))
+            print(format_table(
+                f"CHUNK-LEVEL METRICS — {origin} ({len(subset)} queries)",
+                origin_summary["chunk_level"], k_values,
+            ))
 
     # Print tables
     chunk_table = format_table("CHUNK-LEVEL METRICS (Exact Passage Retrieval)", summary["chunk_level"], k_values)
@@ -483,23 +520,23 @@ def main():
 
     # Hard queries analysis
     hard_queries = find_hard_queries(query_eval_results, threshold_mrr=0.5)
-    print(f"\n=== DIAGNOSTICS ===")
+    print("\n=== DIAGNOSTICS ===")
     print(f"Total queries evaluated: {len(query_eval_results)}")
     print(f"Queries with Hybrid Chunk MRR < 0.5: {len(hard_queries)} ({100 * len(hard_queries) / len(query_eval_results):.1f}%)")
 
     # Save summary JSON
-    summary_json_path = RESULTS_DIR / "retrieval_metrics_summary.json"
+    summary_json_path = results_dir / "retrieval_metrics_summary.json"
     with open(summary_json_path, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
     print(f"\nSaved metrics summary to {summary_json_path}")
 
     # Save summary CSV
-    summary_csv_path = RESULTS_DIR / "retrieval_metrics_summary.csv"
+    summary_csv_path = results_dir / "retrieval_metrics_summary.csv"
     export_summary_csv(summary, summary_csv_path)
     print(f"Saved metrics CSV to {summary_csv_path}")
 
     # Save per-query diagnostics
-    diag_path = RESULTS_DIR / "retrieval_query_diagnostics.json"
+    diag_path = results_dir / "retrieval_query_diagnostics.json"
     with open(diag_path, "w", encoding="utf-8") as f:
         json.dump({
             "summary": summary,

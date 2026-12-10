@@ -19,9 +19,10 @@ from pathlib import Path
 
 from llama_index.core import Document
 from llama_index.core.node_parser import MarkdownNodeParser
+from rag.paths import DATA_DIR
 
-RAW_DIR = Path("data/raw")
-CHUNKS_DIR = Path("data/chunks")
+RAW_DIR = DATA_DIR / "raw"
+CHUNKS_DIR = DATA_DIR / "chunks"
 CHUNKS_DIR.mkdir(parents=True, exist_ok=True)
 
 # Matches the first markdown heading line in a chunk, e.g. "### Root Cause" -> "Root Cause"
@@ -111,7 +112,7 @@ def load_documents(manifest: list[dict]) -> list[Document]:
     documents = []
 
     for entry in manifest:
-        md_path = Path(entry["file"])
+        md_path = RAW_DIR / Path(entry["file"]).name
         if not md_path.exists():
             print(f"  Skipping missing file: {md_path}")
             continue
@@ -165,6 +166,10 @@ def main():
     node_dicts = []
     chunk_counter = 0
     oversized_count = 0
+    # Stable, readable chunk IDs ("<doc_id>-007") instead of LlamaIndex's random
+    # UUIDs, so re-chunking produces the same IDs for the same content and the
+    # eval dataset's relevant_chunk_ids stay meaningful across runs.
+    per_doc_counter: dict[str, int] = {}
 
     for node in nodes:
         content = node.get_content()
@@ -179,8 +184,12 @@ def main():
             metadata["section_heading"] = section_heading
             metadata["part"] = f"{part_num + 1}/{len(sub_pieces)}"  # e.g. "2/3", helps trace split-up sections
 
+            doc_id = metadata.get("doc_id", "doc")
+            index_in_doc = per_doc_counter.get(doc_id, 0)
+            per_doc_counter[doc_id] = index_in_doc + 1
+
             node_dicts.append({
-                "node_id": f"{node.node_id}_{part_num}" if len(sub_pieces) > 1 else node.node_id,
+                "node_id": f"{doc_id}-{index_in_doc:03d}",
                 "chunk_index": chunk_counter,
                 "text": piece,
                 "metadata": metadata,
