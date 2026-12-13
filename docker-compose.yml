@@ -24,9 +24,9 @@ services:
       # embeddings file is large and regeneratable, so it doesn't belong
       # inside a versioned Docker image; it's provided at runtime instead.
       - ./backend/data:/app/data
-      # Host's Hugging Face cache, reused instead of re-downloading models
-      # inside the container.
-      - C:/Users/Asus/.cache/huggingface:/app/model_cache:rw
+      # Keeps downloaded model weights between restarts. Set HF_CACHE_DIR to
+      # an existing Hugging Face cache folder to reuse it instead.
+      - ${HF_CACHE_DIR:-model_cache}:/app/model_cache
     depends_on:
       - qdrant
     environment:
@@ -53,3 +53,6 @@ services:
     command: ["npm", "run", "preview", "--", "--host", "0.0.0.0", "--port", "5173"]
     depends_on:
       - backend
+
+volumes:
+  model_cache:

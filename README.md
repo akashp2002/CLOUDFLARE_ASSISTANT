@@ -87,7 +87,7 @@ docker compose up --build
 
 5. Open these in your browser after startup:
 
-- Frontend: http://localhost:3000
+- Frontend: http://localhost:5173
 - Backend docs: http://localhost:8000/docs
 - Qdrant dashboard: http://localhost:6333/dashboard
 
@@ -379,7 +379,7 @@ The API is public and every answer spends LLM quota and CPU, so it is protected 
 
 **Prompt-injection guardrails**
 - Input is normalized: Unicode NFKC, with zero-width and control characters stripped. This catches tricks like "ignore" split by a hidden zero-width character or full-width letters.
-- Pattern checks catch attempts to override instructions, extract the system prompt, switch persona or jailbreak, and fake role or delimiter markers. Blocked requests never reach the LLM. The patterns are kept narrow so security questions about the corpus still pass: none of the 332 eval questions are flagged.
+- Pattern checks catch attempts to override instructions, extract the system prompt, switch persona or jailbreak, and fake role or delimiter markers. Blocked requests never reach the LLM. The patterns are kept narrow so security questions about the corpus still pass: none of the 352 eval questions are flagged.
 - Conversation history is sent by the client, so it's checked too, and it never enters the answer prompt. It's only used to rewrite a follow-up into a standalone question, which is checked again.
 - The prompt fences sources and the question off as untrusted data, and limits answers to the corpus. A paraphrased attack that gets past the patterns is still refused by the model.
 - If an answer starts reproducing the system prompt, it is withheld mid-stream.
