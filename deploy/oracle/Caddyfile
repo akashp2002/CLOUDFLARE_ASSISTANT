@@ -1,0 +1,9 @@
+{$API_DOMAIN} {
+	header -Server
+	# Caddy replaces any X-Forwarded-For sent by the client with its real
+	# address, which the rate limiter relies on.
+	reverse_proxy backend:8000 {
+		# Send each server-sent event on immediately.
+		flush_interval -1
+	}
+}

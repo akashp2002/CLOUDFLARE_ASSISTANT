@@ -431,6 +431,8 @@ Now the work happens before anyone asks:
 
 Model weights (about 1.5 GB) download when a container first starts, because baking them into the image would make it much larger. On a host that starts fresh containers, a volume mounted at `HF_HOME` keeps them between restarts.
 
+The backend also runs on a free ARM server: [deploy/oracle](deploy/oracle/README.md) has a Compose file with automatic HTTPS, a server setup script and the steps.
+
 ## Try these on the live demo
 
 - **A fact with a citation:** How long did the January 22, 2026 route leak last?

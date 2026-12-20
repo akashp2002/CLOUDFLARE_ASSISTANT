@@ -1,0 +1,52 @@
+# Backend on one Oracle Cloud Always Free ARM server (see README.md here).
+# Vectors stay in Qdrant Cloud and the LLM on Groq, so this runs only the API
+# and Caddy, which gets and renews the HTTPS certificate by itself.
+name: cloudflare-assistant
+
+services:
+  backend:
+    build: ../../backend
+    restart: unless-stopped
+    env_file: ../../backend/.env
+    environment:
+      # Turns off /docs, allows only the production site, and reads the client
+      # IP from the one proxy in front (Caddy).
+      ENVIRONMENT: production
+      TRUSTED_PROXY_HOPS: "1"
+      HF_HOME: /models
+    volumes:
+      # About 1.5 GB of model weights, downloaded on the first start only.
+      - models:/models
+    # Not published: only Caddy can reach it.
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+    mem_limit: 4g
+    logging: &logging
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?set API_DOMAIN in deploy/oracle/.env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    logging: *logging
+
+volumes:
+  models:
+  caddy_data:

@@ -1,6 +1,10 @@
 # Secrets -- never commit this
 backend/.env
 
+# Server address and local overrides for the Oracle deployment
+deploy/oracle/.env
+deploy/oracle/docker-compose.override.yml
+
 # Python virtual environment
 venv/
 
