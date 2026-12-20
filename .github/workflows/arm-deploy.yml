@@ -1,0 +1,80 @@
+name: Oracle (ARM) deployment
+
+# Runs the deploy/oracle stack on a real ARM machine: build the image, start
+# it behind Caddy, and run searches through HTTPS. No secrets: vectors are
+# searched in memory and the Groq key is fake, so each request ends in an
+# error after the search, which is the part being tested.
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "deploy/oracle/**"
+      - "backend/Dockerfile"
+      - "backend/requirements.txt"
+      - ".github/workflows/arm-deploy.yml"
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  arm-stack:
+    name: Build and run on ARM
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: deploy/oracle
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test settings
+        run: |
+          echo "API_DOMAIN=localhost" > .env
+          printf 'GROQ_API_KEY=not-a-real-key\nVECTOR_BACKEND=memory\nLANGCHAIN_TRACING_V2=false\n' > ../../backend/.env
+          # Two cores, like the free server.
+          printf 'services:\n  backend:\n    cpuset: "0,1"\n' > docker-compose.override.yml
+
+      - name: Check the server script
+        run: shellcheck setup.sh
+
+      - name: Build and start
+        run: docker compose up -d --build
+
+      - name: Wait for the models to load
+        run: |
+          for _ in $(seq 1 120); do
+            health=$(curl -ks --max-time 5 https://localhost/health || true)
+            case "$health" in *'"pipeline":"ready"'*) echo "$health"; exit 0 ;; *'"not_loaded"'*) break ;; esac
+            sleep 5
+          done
+          echo "Not ready: $health"; exit 1
+
+      - name: Search through HTTPS
+        run: |
+          for question in "How long did the January 22, 2026 route leak last?" "What caused the July 2, 2019 outage?" "What caused the November 18, 2025 outage?"; do
+            curl -ksN --max-time 90 https://localhost/query -H "Content-Type: application/json" \
+              -H "X-Forwarded-For: 203.0.113.9" -d "{\"question\": \"$question\"}" > response.txt
+            python3 - <<'PY'
+          import json
+          events = [json.loads(line[6:]) for line in open("response.txt") if line.startswith("data: ")]
+          trace = next(e for e in events if e["type"] == "trace")
+          print(trace["timings_ms"], trace["reranked"][0]["title"])
+          PY
+          done
+
+      - name: Forged client IPs are ignored, docs are off
+        run: |
+          docker compose logs backend | grep "Query from"
+          if docker compose logs backend | grep -q "Query from 203.0.113.9"; then
+            echo "A client could choose its own IP address"; exit 1
+          fi
+          test "$(curl -ks -o /dev/null -w '%{http_code}' https://localhost/docs)" = 404
+
+      - name: Logs and memory
+        if: always()
+        run: |
+          docker stats --no-stream
+          docker compose logs --tail 60
